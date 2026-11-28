@@ -1,29 +1,248 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a"><title>AI Prompt Studio | MY CLOUD AI</title>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY CLOUD AI - Prompt Studio</title>
 <style>
-:root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}[data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial}header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}header,main,footer{max-width:950px;margin:auto}main{padding:20px 14px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}nav a{color:white;text-decoration:none;padding:7px 10px;border:1px solid #ffffff55;border-radius:9px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}label{display:block;font-weight:600;margin:12px 0 5px}input,select,textarea,button{font:inherit;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);max-width:100%}input,select,textarea{width:100%}textarea{min-height:100px;resize:vertical}button{cursor:pointer;background:var(--accent);color:white;border:0;width:auto}.secondary{background:#64748b}.danger{background:#b42318}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;align-items:center}.muted,small{color:var(--muted)}#output{min-height:210px}.saved-item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.saved-item h3{margin:0 0 5px;font-size:16px}.saved-item p{margin:4px 0;color:var(--muted);overflow-wrap:anywhere}.saved-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.saved-actions button{font-size:14px;padding:8px 10px}footer{text-align:center;padding:22px;color:var(--muted)}.status{min-height:1.5em;color:var(--muted)}
-</style></head><body><header><h1>✍️ AI Prompt Studio</h1><p>Create, save and reuse structured prompts in this browser.</p><nav><a href="index.html">⌂ Home</a><a href="AI-Workspace.html">Workspace</a><a href="AI-Video-Studio.html">Video</a><a href="AI-Image-Studio.html">Image</a></nav></header>
-<main><section class="panel"><b>Prompt builder</b><p class="muted">This tool creates text prompts locally. It does not call an AI model or generate media.</p>
-<label for="type">Prompt type</label><select id="type"><option value="video">AI Video</option><option value="image">AI Image</option><option value="chat">AI Chat / Research</option><option value="voice">AI Voice</option><option value="writing">Writing / Content</option><option value="code">Coding</option></select>
-<label for="subject">Main idea / subject</label><textarea id="subject" placeholder="Describe what you want to create…"></textarea><label for="style">Style / tone</label><input id="style" placeholder="e.g. cinematic, realistic, friendly, professional"><label for="details">Important details</label><textarea id="details" placeholder="Scene, audience, duration, format, constraints, language…"></textarea><div class="row"><button id="make" type="button">Build prompt</button><button id="clear" class="secondary" type="button">Clear</button></div></section>
-<section class="panel"><b>Your prompt</b><label for="promptTitle">Prompt name (for saving)</label><input id="promptTitle" maxlength="80" placeholder="e.g. Chiku Piku episode video prompt"><label for="output">Generated prompt</label><textarea id="output" placeholder="Your generated prompt will appear here…"></textarea><div class="row"><button id="copy" type="button">Copy prompt</button><button id="save" type="button">Save prompt</button><span id="status" class="status" aria-live="polite"></span></div></section>
-<section class="panel"><b>Saved Prompts</b><p class="muted">Saved prompts stay in this browser on this device. They are not synced to Supabase or other devices.</p><input id="savedSearch" placeholder="Search saved prompts…"><div class="row"><button id="export" class="secondary" type="button">Export backup</button><button id="importBtn" class="secondary" type="button">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><div id="savedList" aria-live="polite"></div></section></main><footer>MY CLOUD AI • Local prompt builder and browser storage.</footer>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#172033}
+header{background:#172b4d;color:white;padding:20px;text-align:center}
+header h1{margin:0 0 8px}
+header p{margin:0;color:#dce6f7}
+main{max-width:850px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:18px;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 14px #0000000c}
+h2{font-size:19px;margin-top:0}
+label{display:block;font-weight:bold;margin:13px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:9px;font-size:15px;background:white;color:#172033}
+textarea{min-height:110px;resize:vertical}
+button{border:0;border-radius:9px;padding:12px 16px;font-size:15px;font-weight:bold;cursor:pointer;margin:7px 5px 0 0;background:#2457d6;color:white}
+button.secondary{background:#64748b}
+button.danger{background:#c0392b}
+.prompt{min-height:150px}
+.saved-item{border:1px solid #dce2ec;border-radius:10px;padding:12px;margin:10px 0}
+.saved-item h3{margin:0 0 8px;font-size:16px}
+.saved-item p{white-space:pre-wrap;overflow-wrap:anywhere}
+.small{font-size:13px;color:#64748b}
+footer{text-align:center;padding:22px;color:#64748b}
+body.dark{background:#101827;color:#edf2fa}
+body.dark .card{background:#1c293b}
+body.dark input,body.dark select,body.dark textarea{background:#101827;color:white;border-color:#45536a}
+body.dark .saved-item{border-color:#45536a}
+body.dark .small{color:#b4c1d4}
+</style>
+</head>
+<body>
+<header>
+<h1>✨ MY CLOUD AI</h1>
+<p>AI Prompt Studio - अपना AI Prompt बनाएं और सेव करें</p>
+</header>
+
+<main>
+<section class="card">
+<h2>🛠️ Prompt Builder</h2>
+
+<label>Prompt Category</label>
+<select id="category">
+<option>AI Video</option>
+<option>AI Image</option>
+<option>AI Chat / Research</option>
+<option>AI Voice</option>
+<option>Writing / Content</option>
+<option>Coding</option>
+</select>
+
+<label>आपका Main Idea</label>
+<textarea id="idea" placeholder="उदाहरण: सूर्यास्त के समय एक सुंदर गांव..."></textarea>
+
+<label>Style / Tone</label>
+<select id="style">
+<option>Professional</option>
+<option>Cinematic</option>
+<option>Realistic</option>
+<option>Creative</option>
+<option>Detailed</option>
+<option>Simple</option>
+<option>3D Animation</option>
+</select>
+
+<label>Additional Details</label>
+<textarea id="details" placeholder="रंग, कैमरा एंगल, भाषा, अवधि या अन्य जानकारी..."></textarea>
+
+<button onclick="buildPrompt()">✨ Build Prompt</button>
+<button class="secondary" onclick="clearBuilder()">Clear</button>
+</section>
+
+<section class="card">
+<h2>📝 Generated Prompt</h2>
+<label>Prompt Title</label>
+<input id="promptTitle" placeholder="अपने Prompt का नाम लिखें">
+
+<label>आपका Prompt</label>
+<textarea id="output" class="prompt" placeholder="आपका तैयार Prompt यहां दिखाई देगा..."></textarea>
+
+<button onclick="copyPrompt()">📋 Copy Prompt</button>
+<button onclick="savePrompt()">💾 Save Prompt</button>
+</section>
+
+<section class="card">
+<h2>📚 Saved Prompts</h2>
+<input id="search" placeholder="Saved Prompts खोजें..." oninput="showSaved()">
+<div id="savedList"></div>
+<button class="secondary" onclick="exportBackup()">Export Backup JSON</button>
+<button class="secondary" onclick="document.getElementById('importFile').click()">Import Backup JSON</button>
+<input type="file" id="importFile" accept=".json,application/json" hidden onchange="importBackup(event)">
+<p class="small">आपके Prompts इसी ब्राउज़र और डिवाइस में सेव होते हैं।</p>
+</section>
+
+<section class="card">
+<h2>⚙️ Settings</h2>
+<button class="secondary" onclick="toggleTheme()">🌙 Toggle Theme</button>
+<p class="small">यह एक Prompt बनाने और सेव करने वाला टूल है। यह स्वयं AI से उत्तर या वीडियो/इमेज जनरेट नहीं करता।</p>
+</section>
+</main>
+
+<footer>MY CLOUD AI © 2026</footer>
+
 <script>
-(()=>{
- const $=id=>document.getElementById(id), KEY='mycloud-saved-prompts-v1';
- const templates={video:'Create a high-quality video based on the following brief. Describe the subject, action, setting, camera movement, lighting, composition, pacing and visual continuity. Avoid unwanted text, logos and visual glitches.',image:'Create a detailed image based on the following brief. Specify subject, composition, environment, lighting, color palette, camera or art direction, aspect ratio and quality. Keep anatomy and object details coherent.',chat:'Act as a knowledgeable assistant. Address the request accurately, explain assumptions, organize the answer clearly, distinguish verified facts from uncertainty, and ask a clarification only if essential.',voice:'Generate a natural voice performance for the following brief. Follow the requested language, accent, pace, emotion, pronunciation and pauses. Keep delivery clear and consistent.',writing:'Write polished content for the intended audience. Use the requested tone and structure, keep it clear and original, and avoid unsupported claims.',code:'Act as a senior software engineer. Propose a secure, maintainable solution. Explain assumptions, provide complete working code, handle errors and edge cases, and include setup and testing steps.'};
- let editingId=null; const say=m=>$('status').textContent=m;
- function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
- function write(items){try{localStorage.setItem(KEY,JSON.stringify(items));return true}catch(e){say('Could not save: browser storage may be full or disabled.');return false}}
- function render(){const q=$('savedSearch').value.trim().toLowerCase(), items=read().filter(x=>(x.title+' '+x.prompt).toLowerCase().includes(q));const box=$('savedList');box.replaceChildren();if(!items.length){const p=document.createElement('p');p.className='muted';p.textContent='No saved prompts found.';box.append(p);return}items.sort((a,b)=>b.updated-a.updated).forEach(item=>{const card=document.createElement('article');card.className='saved-item';const h=document.createElement('h3');h.textContent=item.title||'Untitled prompt';const p=document.createElement('p');p.textContent=(item.prompt||'').slice(0,180)+(item.prompt&&item.prompt.length>180?'…':'');const actions=document.createElement('div');actions.className='saved-actions';[['Open','open'],['Delete','delete']].forEach(([label,act])=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(act==='delete')b.className='danger';b.onclick=()=>act==='open'?load(item.id):remove(item.id);actions.append(b)});card.append(h,p,actions);box.append(card)})}
- function load(id){const x=read().find(v=>v.id===id);if(!x)return;$('promptTitle').value=x.title;$('output').value=x.prompt;editingId=id;say('Prompt opened. Save to update it.');window.scrollTo({top:0,behavior:'smooth'})}
- function remove(id){if(!confirm('Delete this saved prompt?'))return;const next=read().filter(v=>v.id!==id);if(write(next)){if(editingId===id)editingId=null;render();say('Prompt deleted.')}}
- $('make').onclick=()=>{const subject=$('subject').value.trim();if(!subject){say('Please enter your main idea first.');return}const style=$('style').value.trim()||'clear and high quality',details=$('details').value.trim()||'No additional constraints provided.';$('output').value=templates[$('type').value]+'\n\nMAIN IDEA:\n'+subject+'\n\nSTYLE / TONE:\n'+style+'\n\nADDITIONAL DETAILS:\n'+details+'\n\nOUTPUT REQUIREMENTS:\nBe specific, consistent and avoid inventing missing facts.';if(!$('promptTitle').value.trim())$('promptTitle').value=subject.slice(0,70);editingId=null;say('Prompt ready. You can copy or save it.')};
- $('copy').onclick=async()=>{const v=$('output').value;if(!v){say('Build or enter a prompt first.');return}try{await navigator.clipboard.writeText(v);say('Copied.')}catch{$('output').focus();$('output').select();say('Select and copy the text manually.')}};
- $('save').onclick=()=>{const prompt=$('output').value.trim();if(!prompt){say('Build or enter a prompt first.');return}const items=read(),now=Date.now(),title=$('promptTitle').value.trim()||'Untitled prompt';if(editingId&&items.some(x=>x.id===editingId)){const i=items.findIndex(x=>x.id===editingId);items[i]={...items[i],title,prompt,updated:now}}else{const id=(crypto&&crypto.randomUUID)?crypto.randomUUID():String(now)+'-'+Math.random().toString(36).slice(2);items.push({id,title,prompt,created:now,updated:now});editingId=id}if(write(items)){render();say('Prompt saved on this device.')}};
- $('clear').onclick=()=>{['subject','style','details','output','promptTitle'].forEach(id=>$(id).value='');editingId=null;say('Builder cleared. Saved prompts are unchanged.')};$('savedSearch').addEventListener('input',render);
- $('export').onclick=()=>{const blob=new Blob([JSON.stringify(read(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-cloud-ai-prompts-backup.json';a.click();URL.revokeObjectURL(url);say('Backup exported.')};
- $('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!Array.isArray(parsed)||parsed.some(x=>!x||typeof x.prompt!=='string'))throw Error('Invalid file');const merged=read();parsed.forEach(x=>{const id=x.id||String(Date.now())+Math.random();if(!merged.some(y=>y.id===id))merged.push({id,title:String(x.title||'Imported prompt'),prompt:x.prompt,created:Number(x.created)||Date.now(),updated:Number(x.updated)||Date.now()})});if(write(merged)){render();say('Prompts imported.')}}catch(err){say('Import failed: choose a valid MY CLOUD AI prompt backup.')}e.target.value=''};
- try{if(localStorage.getItem('mycloud-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}render();
-})();
-</script></body></html>
+const STORAGE_KEY="mycloud-prompt-studio";
+let saved=[];
+
+try{
+saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+if(!Array.isArray(saved))saved=[];
+}catch(e){saved=[];}
+
+function buildPrompt(){
+const category=document.getElementById("category").value;
+const idea=document.getElementById("idea").value.trim();
+const style=document.getElementById("style").value;
+const details=document.getElementById("details").value.trim();
+
+if(!idea){
+alert("कृपया पहले अपना Main Idea लिखें।");
+return;
+}
+
+const prompt=`Category: ${category}
+
+Main Idea:
+${idea}
+
+Style / Tone:
+${style}
+
+Additional Details:
+${details||"Use your creativity and provide suitable details."}
+
+Instructions:
+Create a high-quality, clear, detailed and professional result. Follow the main idea and selected style carefully.`;
+document.getElementById("output").value=prompt;
+
+if(!document.getElementById("promptTitle").value.trim()){
+document.getElementById("promptTitle").value=idea.slice(0,45);
+}
+}
+
+function clearBuilder(){
+document.getElementById("idea").value="";
+document.getElementById("details").value="";
+document.getElementById("output").value="";
+document.getElementById("promptTitle").value="";
+}
+
+async function copyPrompt(){
+const text=document.getElementById("output").value;
+if(!text){alert("पहले Prompt बनाएं।");return;}
+try{
+await navigator.clipboard.writeText(text);
+alert("Prompt Copy हो गया!");
+}catch(e){
+document.getElementById("output").select();
+alert("Prompt Select हो गया है। अब Copy करें।");
+}
+}
+
+function savePrompt(){
+const prompt=document.getElementById("output").value.trim();
+const title=document.getElementById("promptTitle").value.trim()||"Untitled Prompt";
+if(!prompt){alert("पहले Prompt बनाएं।");return;}
+saved.unshift({id:Date.now(),title,prompt,date:new Date().toLocaleString("hi-IN")});
+localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
+showSaved();
+alert("Prompt सेव हो गया!");
+}
+
+function showSaved(){
+const query=document.getElementById("search").value.toLowerCase();
+const list=document.getElementById("savedList");
+list.innerHTML="";
+const filtered=saved.filter(x=>(x.title+" "+x.prompt).toLowerCase().includes(query));
+
+if(!filtered.length){
+list.innerHTML='<p class="small">अभी कोई Saved Prompt नहीं मिला।</p>';
+return;
+}
+
+filtered.forEach(item=>{
+const div=document.createElement("div");
+div.className="saved-item";
+const h=document.createElement("h3");
+h.textContent=item.title;
+const date=document.createElement("div");
+date.className="small";
+date.textContent=item.date||"";
+const p=document.createElement("p");
+p.textContent=item.prompt;
+const open=document.createElement("button");
+open.textContent="Open";
+open.onclick=()=>{document.getElementById("promptTitle").value=item.title;document.getElementById("output").value=item.prompt;window.scrollTo({top:0,behavior:"smooth"});};
+const del=document.createElement("button");
+del.textContent="Delete";
+del.className="danger";
+del.onclick=()=>{if(confirm("इस Prompt को Delete करें?")){saved=saved.filter(x=>x.id!==item.id);localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));showSaved();}};
+div.append(h,date,p,open,del);
+list.appendChild(div);
+});
+}
+
+function exportBackup(){
+const blob=new Blob([JSON.stringify(saved,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="my-cloud-ai-prompts-backup.json";
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function importBackup(event){
+const file=event.target.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const data=JSON.parse(reader.result);
+if(!Array.isArray(data))throw new Error("Invalid");
+const valid=data.filter(x=>x&&typeof x.title==="string"&&typeof x.prompt==="string");
+saved=[...valid,...saved];
+localStorage.setItem(STORAGE_KEY,JSON.stringify(saved));
+showSaved();
+alert("Backup Import हो गया!");
+}catch(e){alert("यह सही Backup JSON फाइल नहीं है।");}
+event.target.value="";
+};
+reader.readAsText(file);
+}
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+
+if(localStorage.getItem("mycloud-theme")==="dark"){
+document.body.classList.add("dark");
+}
+showSaved();
+</script>
+</body>
+</html>
