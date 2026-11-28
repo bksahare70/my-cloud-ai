@@ -1,36 +1,156 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a"><title>AI Image Studio | MY CLOUD AI</title><style>
-:root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14285a">
+<title>AI Image Studio | MY CLOUD AI</title>
+<style>
+:root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#635bff;--line:#dce5f2}
 [data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
-header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
-header .wrap,main,.foot{max-width:1100px;margin:auto}h1{margin:0;font-size:clamp(24px,5vw,36px)}header p{margin:6px 0 0;color:#e4edff}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a,.btn{color:white;background:#ffffff22;border:1px solid #ffffff44;padding:8px 12px;border-radius:10px;text-decoration:none}
-main{padding:20px 14px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-input{flex:1;min-width:180px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
-button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none;min-height:100px}
-.card:hover{border-color:var(--accent);transform:translateY(-1px)}.card[hidden],.search-empty[hidden]{display:none!important}.search-empty{padding:12px;margin:10px 0;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}.card b{display:block;font-size:16px}.card small{color:var(--muted)}
-section{margin:20px 0}.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted)}
-footer{padding:20px 14px;text-align:center;color:var(--muted)}a{color:var(--accent)}
-@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:11px}}
-</style></head><body><header><div class="wrap"><h1>☁️ AI Image Studio</h1><p>Generate, edit and enhance images using external services.</p><nav><a href="index.html">⌂ Home</a><a href="AI-Video-Studio.html">Video</a><a href="AI-Image-Studio.html">Image</a><a href="AI-Chat-Studio.html">Chat</a><a href="AI-Audio-Studio.html">Audio</a><a href="GPU-Cloud.html">Cloud</a></nav></div></header><main><div class="toolbar"><input id="search" placeholder="Search on this page…"><p id="searchStatus" class="search-empty" aria-live="polite" hidden></p><button id="theme">🌙 / ☀️ Theme</button></div><p class="note">Generate, edit and enhance images using external services. These are external links; availability, free plans and account requirements are set by each provider.</p><div class="grid"><a class="card" data-search="ideogram" href="https://ideogram.ai/" target="_blank" rel="noopener noreferrer"><b>Ideogram</b><small>Open official website ↗</small></a><a class="card" data-search="leonardo ai" href="https://leonardo.ai/" target="_blank" rel="noopener noreferrer"><b>Leonardo AI</b><small>Open official website ↗</small></a><a class="card" data-search="playground" href="https://playground.com/" target="_blank" rel="noopener noreferrer"><b>Playground</b><small>Open official website ↗</small></a><a class="card" data-search="recraft" href="https://www.recraft.ai/" target="_blank" rel="noopener noreferrer"><b>Recraft</b><small>Open official website ↗</small></a><a class="card" data-search="adobe firefly" href="https://firefly.adobe.com/" target="_blank" rel="noopener noreferrer"><b>Adobe Firefly</b><small>Open official website ↗</small></a><a class="card" data-search="canva" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer"><b>Canva</b><small>Open official website ↗</small></a><a class="card" data-search="pixlr" href="https://pixlr.com/" target="_blank" rel="noopener noreferrer"><b>Pixlr</b><small>Open official website ↗</small></a><a class="card" data-search="photopea" href="https://www.photopea.com/" target="_blank" rel="noopener noreferrer"><b>Photopea</b><small>Open official website ↗</small></a><a class="card" data-search="remove.bg" href="https://www.remove.bg/" target="_blank" rel="noopener noreferrer"><b>Remove.bg</b><small>Open official website ↗</small></a><a class="card" data-search="clipdrop" href="https://clipdrop.co/" target="_blank" rel="noopener noreferrer"><b>Clipdrop</b><small>Open official website ↗</small></a></div></main><footer>MY CLOUD AI • Tool directory • External services have their own terms and limits.</footer><script>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
+header{padding:25px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
+.wrap,main{max-width:1100px;margin:auto}
+h1{margin:0;font-size:clamp(25px,5vw,36px)}
+header p{margin:7px 0;color:#e4edff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+nav a{color:white;background:#ffffff22;border:1px solid #ffffff44;padding:8px 12px;border-radius:10px;text-decoration:none}
+main{padding:20px 14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input{flex:1;min-width:180px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:15px}
+button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel);color:var(--ink)}
+.section{margin:25px 0}
+h2{font-size:21px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;color:var(--ink);text-decoration:none;min-height:170px}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card[hidden],.section[hidden],.empty[hidden]{display:none!important}
+.emoji{font-size:29px}
+.card b{font-size:17px}
+.card small{color:var(--muted);font-size:14px;flex:1}
+.open{display:block;text-align:center;background:var(--accent);color:white;padding:9px;border-radius:9px;font-weight:bold}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;color:var(--muted);margin:22px 0}
+.empty{padding:12px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+footer{text-align:center;padding:22px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:11px;min-height:175px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>🖼️ MY CLOUD AI - Image Studio</h1>
+<p>AI इमेज बनाएं, एडिट करें और बेहतर बनाएं। सभी टूल्स एक जगह।</p>
+<nav>
+<a href="index.html">🏠 Home</a>
+<a href="AI-Video-Studio.html">🎬 Video</a>
+<a href="AI-Image-Studio.html">🖼️ Image</a>
+<a href="AI-Chat-Studio.html">💬 Chat</a>
+<a href="AI-Audio-Studio.html">🎵 Audio</a>
+<a href="GPU-Cloud.html">☁️ Cloud</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="toolbar">
+<input id="search" type="search" placeholder="🔍 AI Image Tool खोजें...">
+<button id="theme" type="button">🌙 Dark / ☀️ Light</button>
+</div>
+<p id="status" class="empty" aria-live="polite" hidden></p>
+
+<section class="section">
+<h2>✍️ 1. Text to Image</h2>
+<div class="grid">
+<a class="card" data-search="ideogram text image ai" href="https://ideogram.ai/" target="_blank" rel="noopener noreferrer"><span class="emoji">🎨</span><b>Ideogram</b><small>टेक्स्ट से AI इमेज और डिजाइन बनाएं।</small><span class="open">Open Ideogram ↗</span></a>
+<a class="card" data-search="leonardo ai image generator" href="https://leonardo.ai/" target="_blank" rel="noopener noreferrer"><span class="emoji">🖌️</span><b>Leonardo AI</b><small>क्रिएटिव AI इमेज जनरेशन।</small><span class="open">Open Leonardo ↗</span></a>
+<a class="card" data-search="playground image generator" href="https://playground.com/" target="_blank" rel="noopener noreferrer"><span class="emoji">🛝</span><b>Playground</b><small>AI इमेज और विजुअल डिजाइन।</small><span class="open">Open Playground ↗</span></a>
+<a class="card" data-search="recraft vector image design" href="https://www.recraft.ai/" target="_blank" rel="noopener noreferrer"><span class="emoji">✨</span><b>Recraft</b><small>AI इमेज, आइकन और वेक्टर डिजाइन।</small><span class="open">Open Recraft ↗</span></a>
+<a class="card" data-search="adobe firefly text image" href="https://firefly.adobe.com/" target="_blank" rel="noopener noreferrer"><span class="emoji">🔥</span><b>Adobe Firefly</b><small>AI इमेज जनरेशन और क्रिएटिव टूल्स।</small><span class="open">Open Firefly ↗</span></a>
+</div>
+</section>
+
+<section class="section">
+<h2>🪄 2. AI Image Editing</h2>
+<div class="grid">
+<a class="card" data-search="pixlr image photo editor" href="https://pixlr.com/" target="_blank" rel="noopener noreferrer"><span class="emoji">🖼️</span><b>Pixlr</b><small>ऑनलाइन फोटो एडिटिंग और डिजाइन।</small><span class="open">Open Pixlr ↗</span></a>
+<a class="card" data-search="photopea photoshop editor" href="https://www.photopea.com/" target="_blank" rel="noopener noreferrer"><span class="emoji">📷</span><b>Photopea</b><small>ब्राउज़र में फोटो एडिटिंग।</small><span class="open">Open Photopea ↗</span></a>
+<a class="card" data-search="clipdrop image editing cleanup" href="https://clipdrop.co/" target="_blank" rel="noopener noreferrer"><span class="emoji">🧹</span><b>Clipdrop</b><small>AI इमेज एडिटिंग और इमेज टूल्स।</small><span class="open">Open Clipdrop ↗</span></a>
+<a class="card" data-search="canva photo editing design" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer"><span class="emoji">🎯</span><b>Canva</b><small>फोटो एडिटिंग और ग्राफिक डिजाइन।</small><span class="open">Open Canva ↗</span></a>
+</div>
+</section>
+
+<section class="section">
+<h2>✂️ 3. Background Removal</h2>
+<div class="grid">
+<a class="card" data-search="remove bg background remover" href="https://www.remove.bg/" target="_blank" rel="noopener noreferrer"><span class="emoji">✂️</span><b>Remove.bg</b><small>फोटो का बैकग्राउंड हटाने का टूल।</small><span class="open">Open Remove.bg ↗</span></a>
+<a class="card" data-search="clipdrop background remove" href="https://clipdrop.co/" target="_blank" rel="noopener noreferrer"><span class="emoji">🪄</span><b>Clipdrop</b><small>AI बैकग्राउंड और इमेज टूल्स।</small><span class="open">Open Clipdrop ↗</span></a>
+<a class="card" data-search="canva background remover" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer"><span class="emoji">🌈</span><b>Canva</b><small>डिजाइन और उपलब्ध बैकग्राउंड टूल्स।</small><span class="open">Open Canva ↗</span></a>
+</div>
+</section>
+
+<section class="section">
+<h2>💎 4. Image Upscaling</h2>
+<div class="grid">
+<a class="card" data-search="upscale media image upscaler" href="https://www.upscale.media/" target="_blank" rel="noopener noreferrer"><span class="emoji">⬆️</span><b>Upscale.media</b><small>इमेज रिजॉल्यूशन बढ़ाने का टूल।</small><span class="open">Open Upscale ↗</span></a>
+<a class="card" data-search="clipdrop image upscale enhance" href="https://clipdrop.co/" target="_blank" rel="noopener noreferrer"><span class="emoji">💠</span><b>Clipdrop</b><small>AI इमेज एन्हांसमेंट टूल्स।</small><span class="open">Open Clipdrop ↗</span></a>
+<a class="card" data-search="adobe firefly image enhance" href="https://firefly.adobe.com/" target="_blank" rel="noopener noreferrer"><span class="emoji">🔥</span><b>Adobe Firefly</b><small>AI इमेज क्रिएशन और उपलब्ध एडिटिंग फीचर्स।</small><span class="open">Open Firefly ↗</span></a>
+</div>
+</section>
+
+<section class="section">
+<h2>🎨 5. AI Design & Graphics</h2>
+<div class="grid">
+<a class="card" data-search="canva graphic design poster" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer"><span class="emoji">🎨</span><b>Canva</b><small>पोस्टर, लोगो, थंबनेल और ग्राफिक्स।</small><span class="open">Open Canva ↗</span></a>
+<a class="card" data-search="recraft vector logo graphics" href="https://www.recraft.ai/" target="_blank" rel="noopener noreferrer"><span class="emoji">🔷</span><b>Recraft</b><small>वेक्टर आर्ट और ग्राफिक डिजाइन।</small><span class="open">Open Recraft ↗</span></a>
+<a class="card" data-search="ideogram typography poster" href="https://ideogram.ai/" target="_blank" rel="noopener noreferrer"><span class="emoji">📝</span><b>Ideogram</b><small>टेक्स्ट और क्रिएटिव डिजाइन वाली इमेज।</small><span class="open">Open Ideogram ↗</span></a>
+<a class="card" data-search="adobe express graphics design" href="https://www.adobe.com/express/" target="_blank" rel="noopener noreferrer"><span class="emoji">🌟</span><b>Adobe Express</b><small>ग्राफिक्स और सोशल मीडिया डिजाइन।</small><span class="open">Open Adobe Express ↗</span></a>
+</div>
+</section>
+
+<div class="note">
+<strong>ℹ️ जरूरी जानकारी:</strong><br>
+ये बाहरी वेबसाइटों के टूल हैं। MY CLOUD AI खुद इमेज जनरेट या एडिट नहीं करता। हर प्लेटफॉर्म की मुफ्त सुविधाएँ, क्रेडिट और सीमाएँ अलग हो सकती हैं। कुछ सुविधाओं के लिए अकाउंट या भुगतान जरूरी हो सकता है।
+</div>
+</main>
+
+<footer>© MY CLOUD AI | AI Image Studio</footer>
+
+<script>
 (()=>{
- 'use strict';
- const root=document.documentElement;
- const safeGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
- const safeSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
- if(safeGet('mycloud-theme')==='dark')root.dataset.theme='dark';
- const theme=document.getElementById('theme');
- if(theme)theme.addEventListener('click',()=>{const dark=root.dataset.theme!=='dark';root.dataset.theme=dark?'dark':'light';safeSet('mycloud-theme',dark?'dark':'light')});
- const input=document.getElementById('search'),status=document.getElementById('searchStatus');
- const cards=[...document.querySelectorAll('a.card[data-search]')];
- function filter(){
-   const q=(input?.value||'').toLowerCase().trim();let count=0;
-   cards.forEach(card=>{const hay=(card.dataset.search+' '+card.textContent).toLowerCase();const match=!q||hay.includes(q);card.hidden=!match;if(match)count++});
-   if(status){status.hidden=!q||count>0;status.textContent=count===0?'No matching tools found. Try another word.':'';}
- }
- if(input)input.addEventListener('input',filter);
- filter();
+'use strict';
+const root=document.documentElement;
+const get=(k)=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+if(get('mycloud-theme')==='dark')root.dataset.theme='dark';
+const theme=document.getElementById('theme');
+theme.addEventListener('click',()=>{
+const dark=root.dataset.theme!=='dark';
+root.dataset.theme=dark?'dark':'light';
+set('mycloud-theme',dark?'dark':'light');
+});
+const input=document.getElementById('search');
+const status=document.getElementById('status');
+const cards=[...document.querySelectorAll('.card[data-search]')];
+const sections=[...document.querySelectorAll('.section')];
+function filter(){
+const q=input.value.toLowerCase().trim();
+let total=0;
+sections.forEach(section=>{
+let count=0;
+section.querySelectorAll('.card').forEach(card=>{
+const match=!q||(card.dataset.search+' '+card.textContent).toLowerCase().includes(q);
+card.hidden=!match;
+if(match){count++;total++}
+});
+section.hidden=count===0;
+});
+status.hidden=!q||total>0;
+status.textContent=total===0?'कोई टूल नहीं मिला। दूसरा नाम लिखकर देखें।':'';
+}
+input.addEventListener('input',filter);
+filter();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
