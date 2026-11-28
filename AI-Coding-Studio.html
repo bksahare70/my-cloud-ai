@@ -1,36 +1,164 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a"><title>AI Coding Studio | MY CLOUD AI</title><style>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14285a">
+<title>AI Coding Studio | MY CLOUD AI</title>
+<style>
 :root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
 [data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
 header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
-header .wrap,main,.foot{max-width:1100px;margin:auto}h1{margin:0;font-size:clamp(24px,5vw,36px)}header p{margin:6px 0 0;color:#e4edff}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a,.btn{color:white;background:#ffffff22;border:1px solid #ffffff44;padding:8px 12px;border-radius:10px;text-decoration:none}
-main{padding:20px 14px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.wrap,main{max-width:1100px;margin:auto}
+h1{margin:0;font-size:clamp(24px,5vw,36px)}
+header p{margin:6px 0 0;color:#e4edff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+nav a{color:white;background:#ffffff22;border:1px solid #ffffff44;padding:8px 12px;border-radius:10px;text-decoration:none}
+main{padding:20px 14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 input{flex:1;min-width:180px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
 button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);color:var(--ink)}
+section{margin:22px 0}
+h2{font-size:19px;margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none;min-height:100px}
-.card:hover{border-color:var(--accent);transform:translateY(-1px)}.card[hidden],.search-empty[hidden]{display:none!important}.search-empty{padding:12px;margin:10px 0;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}.card b{display:block;font-size:16px}.card small{color:var(--muted)}
-section{margin:20px 0}.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted)}
-footer{padding:20px 14px;text-align:center;color:var(--muted)}a{color:var(--accent)}
+.card:hover{border-color:var(--accent)}
+.card[hidden]{display:none!important}
+.card b{display:block;font-size:16px}
+.card small{color:var(--muted)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted)}
+.empty{color:var(--muted);padding:12px}
+footer{padding:20px 14px;text-align:center;color:var(--muted)}
 @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:11px}}
-</style></head><body><header><div class="wrap"><h1>☁️ AI Coding Studio</h1><p>Coding assistants and app-building platforms.</p><nav><a href="index.html">⌂ Home</a><a href="AI-Video-Studio.html">Video</a><a href="AI-Image-Studio.html">Image</a><a href="AI-Chat-Studio.html">Chat</a><a href="AI-Audio-Studio.html">Audio</a><a href="GPU-Cloud.html">Cloud</a></nav></div></header><main><div class="toolbar"><input id="search" placeholder="Search on this page…"><p id="searchStatus" class="search-empty" aria-live="polite" hidden></p><button id="theme">🌙 / ☀️ Theme</button></div><p class="note">Coding assistants and app-building platforms. These are external links; availability, free plans and account requirements are set by each provider.</p><div class="grid"><a class="card" data-search="github" href="https://github.com/" target="_blank" rel="noopener noreferrer"><b>GitHub</b><small>Open official website ↗</small></a><a class="card" data-search="replit" href="https://replit.com/" target="_blank" rel="noopener noreferrer"><b>Replit</b><small>Open official website ↗</small></a><a class="card" data-search="google ai studio" href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer"><b>Google AI Studio</b><small>Open official website ↗</small></a><a class="card" data-search="bolt" href="https://bolt.new/" target="_blank" rel="noopener noreferrer"><b>Bolt</b><small>Open official website ↗</small></a><a class="card" data-search="lovable" href="https://lovable.dev/" target="_blank" rel="noopener noreferrer"><b>Lovable</b><small>Open official website ↗</small></a><a class="card" data-search="codeium" href="https://codeium.com/" target="_blank" rel="noopener noreferrer"><b>Codeium</b><small>Open official website ↗</small></a></div></main><footer>MY CLOUD AI • Tool directory • External services have their own terms and limits.</footer><script>
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<h1>💻 AI Coding Studio</h1>
+<p>AI Coding, Website Building और Developer Tools एक जगह</p>
+<nav>
+<a href="index.html">⌂ Home</a>
+<a href="AI-Chat-Studio.html">Chat</a>
+<a href="AI-Image-Studio.html">Image</a>
+<a href="AI-Video-Studio.html">Video</a>
+<a href="AI-Audio-Studio.html">Audio</a>
+<a href="AI-Voice-Studio.html">Voice</a>
+<a href="GPU-Cloud.html">Cloud</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="toolbar">
+<input id="search" placeholder="Search Coding Tools..." aria-label="Search Coding Tools">
+<button id="theme">🌙 / ☀️ Theme</button>
+</div>
+
+<p class="note">
+AI Coding Studio में कोड लिखने, वेबसाइट और ऐप बनाने,
+कोड टेस्ट करने तथा डेवलपमेंट के लिए उपयोगी प्लेटफॉर्म मिलेंगे।
+</p>
+
+<section>
+<h2>🤖 1. AI Code Generation</h2>
+<div class="grid">
+<a class="card" data-search="google ai studio coding gemini" href="https://aistudio.google.com/" target="_blank" rel="noopener"><b>Google AI Studio</b><small>AI Coding Assistant ↗</small></a>
+<a class="card" data-search="github copilot code assistant" href="https://github.com/features/copilot" target="_blank" rel="noopener"><b>GitHub Copilot</b><small>AI Code Assistant ↗</small></a>
+<a class="card" data-search="cursor ai code editor" href="https://cursor.com/" target="_blank" rel="noopener"><b>Cursor</b><small>AI Code Editor ↗</small></a>
+<a class="card" data-search="windsurf ai coding" href="https://windsurf.com/" target="_blank" rel="noopener"><b>Windsurf</b><small>AI Coding Platform ↗</small></a>
+<a class="card" data-search="codeium ai coding" href="https://codeium.com/" target="_blank" rel="noopener"><b>Codeium</b><small>AI Coding Tools ↗</small></a>
+</div>
+</section>
+
+<section>
+<h2>🌐 2. Website & App Builder</h2>
+<div class="grid">
+<a class="card" data-search="bolt new website app builder" href="https://bolt.new/" target="_blank" rel="noopener"><b>Bolt</b><small>AI Website & App Builder ↗</small></a>
+<a class="card" data-search="lovable website app creation" href="https://lovable.dev/" target="_blank" rel="noopener"><b>Lovable</b><small>AI App Builder ↗</small></a>
+<a class="card" data-search="replit app website coding" href="https://replit.com/" target="_blank" rel="noopener"><b>Replit</b><small>Online App Development ↗</small></a>
+<a class="card" data-search="v0 vercel website ui builder" href="https://v0.app/" target="_blank" rel="noopener"><b>Vercel v0</b><small>AI UI & Website Builder ↗</small></a>
+<a class="card" data-search="firebase studio app builder" href="https://studio.firebase.google.com/" target="_blank" rel="noopener"><b>Firebase Studio</b><small>App Development Platform ↗</small></a>
+</div>
+</section>
+
+<section>
+<h2>⌨️ 3. Online Code Editor</h2>
+<div class="grid">
+<a class="card" data-search="codepen html css javascript editor" href="https://codepen.io/" target="_blank" rel="noopener"><b>CodePen</b><small>HTML CSS JavaScript Editor ↗</small></a>
+<a class="card" data-search="jsfiddle online code editor" href="https://jsfiddle.net/" target="_blank" rel="noopener"><b>JSFiddle</b><small>Online Code Playground ↗</small></a>
+<a class="card" data-search="stackblitz online ide" href="https://stackblitz.com/" target="_blank" rel="noopener"><b>StackBlitz</b><small>Online Development IDE ↗</small></a>
+<a class="card" data-search="codesandbox online editor" href="https://codesandbox.io/" target="_blank" rel="noopener"><b>CodeSandbox</b><small>Online Coding Workspace ↗</small></a>
+<a class="card" data-search="one compiler online coding" href="https://onecompiler.com/" target="_blank" rel="noopener"><b>OneCompiler</b><small>Multi-language Code Editor ↗</small></a>
+</div>
+</section>
+
+<section>
+<h2>🐞 4. Debugging & Code Review</h2>
+<div class="grid">
+<a class="card" data-search="sonarqube code quality review" href="https://www.sonarsource.com/products/sonarqube/" target="_blank" rel="noopener"><b>SonarQube</b><small>Code Quality & Review ↗</small></a>
+<a class="card" data-search="snyk code security scan" href="https://snyk.io/" target="_blank" rel="noopener"><b>Snyk</b><small>Code Security Checking ↗</small></a>
+<a class="card" data-search="eslint javascript debugging" href="https://eslint.org/" target="_blank" rel="noopener"><b>ESLint</b><small>JavaScript Code Checking ↗</small></a>
+<a class="card" data-search="code rabbit ai code review" href="https://www.coderabbit.ai/" target="_blank" rel="noopener"><b>CodeRabbit</b><small>AI Code Review ↗</small></a>
+<a class="card" data-search="debugging stack overflow" href="https://stackoverflow.com/" target="_blank" rel="noopener"><b>Stack Overflow</b><small>Developer Questions & Answers ↗</small></a>
+</div>
+</section>
+
+<section>
+<h2>🐙 5. GitHub & Developer Tools</h2>
+<div class="grid">
+<a class="card" data-search="github repositories code hosting" href="https://github.com/" target="_blank" rel="noopener"><b>GitHub</b><small>Code Hosting & Projects ↗</small></a>
+<a class="card" data-search="gitlab code repository" href="https://gitlab.com/" target="_blank" rel="noopener"><b>GitLab</b><small>Code & DevOps Platform ↗</small></a>
+<a class="card" data-search="netlify website deployment" href="https://www.netlify.com/" target="_blank" rel="noopener"><b>Netlify</b><small>Website Deployment ↗</small></a>
+<a class="card" data-search="vercel website hosting deployment" href="https://vercel.com/" target="_blank" rel="noopener"><b>Vercel</b><small>Web Hosting & Deployment ↗</small></a>
+<a class="card" data-search="github pages free hosting" href="https://pages.github.com/" target="_blank" rel="noopener"><b>GitHub Pages</b><small>Static Website Hosting ↗</small></a>
+</div>
+</section>
+
+<p id="empty" class="empty" hidden>कोई टूल नहीं मिला। दूसरा शब्द लिखकर खोजें।</p>
+
+<p class="note">
+ध्यान दें: ये बाहरी प्लेटफॉर्म के लिंक हैं। उनके Free Plans,
+खाते की जरूरत और उपयोग की सीमाएँ अलग-अलग हो सकती हैं।
+MY CLOUD AI स्वयं इन सेवाओं का विकल्प नहीं है।
+</p>
+</main>
+
+<footer>MY CLOUD AI • AI Coding Studio</footer>
+
+<script>
 (()=>{
- 'use strict';
- const root=document.documentElement;
- const safeGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
- const safeSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
- if(safeGet('mycloud-theme')==='dark')root.dataset.theme='dark';
- const theme=document.getElementById('theme');
- if(theme)theme.addEventListener('click',()=>{const dark=root.dataset.theme!=='dark';root.dataset.theme=dark?'dark':'light';safeSet('mycloud-theme',dark?'dark':'light')});
- const input=document.getElementById('search'),status=document.getElementById('searchStatus');
- const cards=[...document.querySelectorAll('a.card[data-search]')];
- function filter(){
-   const q=(input?.value||'').toLowerCase().trim();let count=0;
-   cards.forEach(card=>{const hay=(card.dataset.search+' '+card.textContent).toLowerCase();const match=!q||hay.includes(q);card.hidden=!match;if(match)count++});
-   if(status){status.hidden=!q||count>0;status.textContent=count===0?'No matching tools found. Try another word.':'';}
- }
- if(input)input.addEventListener('input',filter);
- filter();
+'use strict';
+const root=document.documentElement;
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+if(get('mycloud-theme')==='dark')root.dataset.theme='dark';
+
+document.getElementById('theme').addEventListener('click',()=>{
+const dark=root.dataset.theme!=='dark';
+root.dataset.theme=dark?'dark':'light';
+set('mycloud-theme',dark?'dark':'light');
+});
+
+const input=document.getElementById('search');
+const cards=[...document.querySelectorAll('.card')];
+const empty=document.getElementById('empty');
+
+input.addEventListener('input',()=>{
+const q=input.value.toLowerCase().trim();
+let count=0;
+cards.forEach(card=>{
+const match=(card.dataset.search+' '+card.textContent).toLowerCase().includes(q);
+card.hidden=!match;
+if(match)count++;
+});
+empty.hidden=count!==0;
+});
 })();
-</script></body></html>
+</script>
+</body>
+</html>
