@@ -1,36 +1,141 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a"><title>AI Video Studio | MY CLOUD AI</title><style>
-:root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
-[data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
-header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
-header .wrap,main,.foot{max-width:1100px;margin:auto}h1{margin:0;font-size:clamp(24px,5vw,36px)}header p{margin:6px 0 0;color:#e4edff}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a,.btn{color:white;background:#ffffff22;border:1px solid #ffffff44;padding:8px 12px;border-radius:10px;text-decoration:none}
-main{padding:20px 14px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-input{flex:1;min-width:180px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
-button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none;min-height:100px}
-.card:hover{border-color:var(--accent);transform:translateY(-1px)}.card[hidden],.search-empty[hidden]{display:none!important}.search-empty{padding:12px;margin:10px 0;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}.card b{display:block;font-size:16px}.card small{color:var(--muted)}
-section{margin:20px 0}.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted)}
-footer{padding:20px 14px;text-align:center;color:var(--muted)}a{color:var(--accent)}
-@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:11px}}
-</style></head><body><header><div class="wrap"><h1>☁️ AI Video Studio</h1><p>Create and edit videos with external AI services.</p><nav><a href="index.html">⌂ Home</a><a href="AI-Video-Studio.html">Video</a><a href="AI-Image-Studio.html">Image</a><a href="AI-Chat-Studio.html">Chat</a><a href="AI-Audio-Studio.html">Audio</a><a href="GPU-Cloud.html">Cloud</a></nav></div></header><main><div class="toolbar"><input id="search" placeholder="Search on this page…"><p id="searchStatus" class="search-empty" aria-live="polite" hidden></p><button id="theme">🌙 / ☀️ Theme</button></div><p class="note">Create and edit videos with external AI services. These are external links; availability, free plans and account requirements are set by each provider.</p><div class="grid"><a class="card" data-search="runway" href="https://runwayml.com/" target="_blank" rel="noopener noreferrer"><b>Runway</b><small>Open official website ↗</small></a><a class="card" data-search="pika" href="https://pika.art/" target="_blank" rel="noopener noreferrer"><b>Pika</b><small>Open official website ↗</small></a><a class="card" data-search="luma dream machine" href="https://lumalabs.ai/dream-machine" target="_blank" rel="noopener noreferrer"><b>Luma Dream Machine</b><small>Open official website ↗</small></a><a class="card" data-search="kling ai" href="https://klingai.com/" target="_blank" rel="noopener noreferrer"><b>Kling AI</b><small>Open official website ↗</small></a><a class="card" data-search="haiper" href="https://haiper.ai/" target="_blank" rel="noopener noreferrer"><b>Haiper</b><small>Open official website ↗</small></a><a class="card" data-search="veed" href="https://www.veed.io/" target="_blank" rel="noopener noreferrer"><b>VEED</b><small>Open official website ↗</small></a><a class="card" data-search="capcut" href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer"><b>CapCut</b><small>Open official website ↗</small></a><a class="card" data-search="canva video" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer"><b>Canva Video</b><small>Open official website ↗</small></a><a class="card" data-search="invideo ai" href="https://invideo.io/" target="_blank" rel="noopener noreferrer"><b>InVideo AI</b><small>Open official website ↗</small></a><a class="card" data-search="adobe express" href="https://www.adobe.com/express/" target="_blank" rel="noopener noreferrer"><b>Adobe Express</b><small>Open official website ↗</small></a></div></main><footer>MY CLOUD AI • Tool directory • External services have their own terms and limits.</footer><script>
-(()=>{
- 'use strict';
- const root=document.documentElement;
- const safeGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
- const safeSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
- if(safeGet('mycloud-theme')==='dark')root.dataset.theme='dark';
- const theme=document.getElementById('theme');
- if(theme)theme.addEventListener('click',()=>{const dark=root.dataset.theme!=='dark';root.dataset.theme=dark?'dark':'light';safeSet('mycloud-theme',dark?'dark':'light')});
- const input=document.getElementById('search'),status=document.getElementById('searchStatus');
- const cards=[...document.querySelectorAll('a.card[data-search]')];
- function filter(){
-   const q=(input?.value||'').toLowerCase().trim();let count=0;
-   cards.forEach(card=>{const hay=(card.dataset.search+' '+card.textContent).toLowerCase();const match=!q||hay.includes(q);card.hidden=!match;if(match)count++});
-   if(status){status.hidden=!q||count>0;status.textContent=count===0?'No matching tools found. Try another word.':'';}
- }
- if(input)input.addEventListener('input',filter);
- filter();
-})();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY CLOUD AI - Video Studio</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#172033;--muted:#64748b;--accent:#635bff;--border:#e2e8f0}
+body.dark{--bg:#101522;--card:#1b2435;--text:#f1f5f9;--muted:#aab6c8;--border:#334155}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
+header{padding:22px 16px;background:linear-gradient(120deg,#282078,#655cff);color:white}
+.header-inner{max-width:1100px;margin:auto}
+header h1{margin:0 0 8px;font-size:27px}
+header p{margin:0;color:#e3e1ff}
+.top{max-width:1100px;margin:15px auto;padding:0 14px;display:flex;gap:10px;flex-wrap:wrap}
+button,.nav a{border:0;border-radius:10px;padding:11px 14px;background:var(--card);color:var(--text);cursor:pointer;text-decoration:none;font-weight:bold}
+button:hover,.nav a:hover{outline:2px solid var(--accent)}
+#search{flex:1;min-width:190px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:15px}
+.nav{max-width:1100px;margin:8px auto 18px;padding:0 14px;display:flex;gap:8px;flex-wrap:wrap}
+.nav a{font-size:13px}
+main{max-width:1100px;margin:auto;padding:0 14px 30px}
+.section-title{margin:25px 0 12px;font-size:21px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:17px;display:flex;flex-direction:column;gap:9px;min-height:180px}
+.card .emoji{font-size:30px}
+.card h3{margin:0;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;flex:1}
+.card a{display:block;text-align:center;text-decoration:none;background:var(--accent);color:white;padding:10px;border-radius:9px;font-weight:bold}
+.notice{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:15px;margin:22px 0;color:var(--muted);font-size:14px;line-height:1.6}
+footer{text-align:center;padding:22px;color:var(--muted);border-top:1px solid var(--border)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<div class="header-inner">
+<h1>🎬 MY CLOUD AI - Video Studio</h1>
+<p>AI वीडियो बनाने, एडिट करने और बेहतर बनाने के टूल्स एक ही जगह।</p>
+</div>
+</header>
+
+<div class="top">
+<input id="search" type="search" placeholder="🔍 AI टूल खोजें...">
+<button id="themeBtn" type="button">🌙 Theme</button>
+</div>
+
+<nav class="nav">
+<a href="index.html">🏠 Home</a>
+<a href="AI-Video-Studio.html">🎬 Video</a>
+<a href="AI-Image-Studio.html">🖼️ Image</a>
+<a href="AI-Chat-Studio.html">💬 Chat</a>
+<a href="AI-Audio-Studio.html">🎵 Audio</a>
+<a href="Storage-Cloud.html">☁️ Cloud</a>
+</nav>
+
+<main>
+<section class="category">
+<h2 class="section-title">✍️ 1. Text to Video</h2>
+<div class="cards">
+<div class="card"><div class="emoji">🎥</div><h3>Runway</h3><p>टेक्स्ट प्रॉम्प्ट से AI वीडियो बनाने का प्लेटफॉर्म।</p><a href="https://runwayml.com/" target="_blank" rel="noopener">Open Runway ↗</a></div>
+<div class="card"><div class="emoji">✨</div><h3>Pika</h3><p>टेक्स्ट और क्रिएटिव आइडिया से वीडियो बनाएं।</p><a href="https://pika.art/" target="_blank" rel="noopener">Open Pika ↗</a></div>
+<div class="card"><div class="emoji">🌌</div><h3>Luma Dream Machine</h3><p>AI की मदद से सिनेमैटिक वीडियो बनाने का टूल।</p><a href="https://lumalabs.ai/dream-machine" target="_blank" rel="noopener">Open Luma ↗</a></div>
+<div class="card"><div class="emoji">🎞️</div><h3>Kling AI</h3><p>टेक्स्ट से वीडियो जनरेशन और क्रिएटिव वीडियो टूल्स।</p><a href="https://klingai.com/" target="_blank" rel="noopener">Open Kling ↗</a></div>
+</div>
+</section>
+
+<section class="category">
+<h2 class="section-title">🖼️ 2. Image to Video</h2>
+<div class="cards">
+<div class="card"><div class="emoji">🪄</div><h3>Pika</h3><p>अपनी तस्वीर को AI वीडियो में बदलने के लिए।</p><a href="https://pika.art/" target="_blank" rel="noopener">Open Pika ↗</a></div>
+<div class="card"><div class="emoji">🌠</div><h3>Luma Dream Machine</h3><p>इमेज से मूवमेंट वाला वीडियो बनाने के लिए।</p><a href="https://lumalabs.ai/dream-machine" target="_blank" rel="noopener">Open Luma ↗</a></div>
+<div class="card"><div class="emoji">🎬</div><h3>Kling AI</h3><p>फोटो को एनिमेट करके वीडियो बनाने के लिए।</p><a href="https://klingai.com/" target="_blank" rel="noopener">Open Kling ↗</a></div>
+<div class="card"><div class="emoji">🚀</div><h3>Haiper</h3><p>AI वीडियो और इमेज-आधारित क्रिएशन।</p><a href="https://haiper.ai/" target="_blank" rel="noopener">Open Haiper ↗</a></div>
+</div>
+</section>
+
+<section class="category">
+<h2 class="section-title">✂️ 3. AI Video Editing</h2>
+<div class="cards">
+<div class="card"><div class="emoji">🎬</div><h3>VEED</h3><p>ऑनलाइन वीडियो एडिटिंग, सबटाइटल और AI टूल्स।</p><a href="https://www.veed.io/" target="_blank" rel="noopener">Open VEED ↗</a></div>
+<div class="card"><div class="emoji">📱</div><h3>CapCut</h3><p>वीडियो एडिटिंग, इफेक्ट्स और क्रिएटिव टूल्स।</p><a href="https://www.capcut.com/" target="_blank" rel="noopener">Open CapCut ↗</a></div>
+<div class="card"><div class="emoji">🎨</div><h3>Canva Video</h3><p>टेम्पलेट और डिजाइन की मदद से वीडियो बनाएं।</p><a href="https://www.canva.com/video-editor/" target="_blank" rel="noopener">Open Canva ↗</a></div>
+<div class="card"><div class="emoji">🤖</div><h3>InVideo AI</h3><p>स्क्रिप्ट और आइडिया से वीडियो बनाने और एडिट करने के टूल्स।</p><a href="https://invideo.io/" target="_blank" rel="noopener">Open InVideo ↗</a></div>
+<div class="card"><div class="emoji">🖥️</div><h3>Adobe Express</h3><p>वीडियो और सोशल मीडिया कंटेंट एडिटिंग।</p><a href="https://www.adobe.com/express/" target="_blank" rel="noopener">Open Adobe Express ↗</a></div>
+</div>
+</section>
+
+<section class="category">
+<h2 class="section-title">🎭 4. AI Animation</h2>
+<div class="cards">
+<div class="card"><div class="emoji">🧸</div><h3>Pika</h3><p>क्रिएटिव और एनिमेटेड वीडियो बनाने के लिए।</p><a href="https://pika.art/" target="_blank" rel="noopener">Open Pika ↗</a></div>
+<div class="card"><div class="emoji">🌈</div><h3>Runway</h3><p>AI वीडियो और विजुअल इफेक्ट्स के लिए।</p><a href="https://runwayml.com/" target="_blank" rel="noopener">Open Runway ↗</a></div>
+<div class="card"><div class="emoji">🎨</div><h3>Adobe Express</h3><p>एनिमेटेड डिजाइन और वीडियो कंटेंट के लिए।</p><a href="https://www.adobe.com/express/" target="_blank" rel="noopener">Open Adobe Express ↗</a></div>
+</div>
+</section>
+
+<section class="category">
+<h2 class="section-title">🔍 5. Video Upscaling</h2>
+<div class="cards">
+<div class="card"><div class="emoji">⬆️</div><h3>CapCut</h3><p>वीडियो एडिटिंग और उपलब्ध गुणवत्ता सुधार विकल्प।</p><a href="https://www.capcut.com/" target="_blank" rel="noopener">Open CapCut ↗</a></div>
+<div class="card"><div class="emoji">💎</div><h3>Runway</h3><p>AI वीडियो प्रोसेसिंग और उपलब्ध एन्हांसमेंट टूल्स।</p><a href="https://runwayml.com/" target="_blank" rel="noopener">Open Runway ↗</a></div>
+<div class="card"><div class="emoji">🛠️</div><h3>VEED</h3><p>वीडियो एडिटिंग और एक्सपोर्ट विकल्प देखें।</p><a href="https://www.veed.io/" target="_blank" rel="noopener">Open VEED ↗</a></div>
+</div>
+</section>
+
+<div class="notice">
+<strong>ℹ️ जरूरी जानकारी:</strong><br>
+ये सभी टूल बाहरी वेबसाइटों के लिंक हैं। MY CLOUD AI खुद वीडियो जनरेट या अपस्केल नहीं करता। हर प्लेटफॉर्म की मुफ्त सुविधा, क्रेडिट और उपयोग की सीमाएं अलग हो सकती हैं। कुछ सुविधाओं के लिए अकाउंट या भुगतान जरूरी हो सकता है।
+</div>
+</main>
+
+<footer>© MY CLOUD AI | AI Video Studio</footer>
+
+<script>
+const search=document.getElementById("search");
+search.addEventListener("input",function(){
+const q=this.value.toLowerCase().trim();
+document.querySelectorAll(".category").forEach(section=>{
+let count=0;
+section.querySelectorAll(".card").forEach(card=>{
+const match=card.innerText.toLowerCase().includes(q);
+card.classList.toggle("hidden",!match);
+if(match)count++;
+});
+section.classList.toggle("hidden",count===0);
+});
+});
+const themeBtn=document.getElementById("themeBtn");
+function setTheme(mode){
+document.body.classList.toggle("dark",mode==="dark");
+themeBtn.textContent=mode==="dark"?"☀️ Light":"🌙 Dark";
+localStorage.setItem("mycloud-theme",mode);
+}
+setTheme(localStorage.getItem("mycloud-theme")||"light");
+themeBtn.addEventListener("click",()=>{
+setTheme(document.body.classList.contains("dark")?"light":"dark");
+});
+</script>
+</body>
+</html>
