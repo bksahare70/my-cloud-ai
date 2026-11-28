@@ -1,116 +1,225 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MY CLOUD AI - Chat Studio</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;background:#0b1220;color:#eaf0ff;font-family:Arial,sans-serif}
-    header{padding:18px;background:#111c31;border-bottom:1px solid #263650}
-    header h2{margin:0;font-size:21px}
-    header p{margin:7px 0 0;color:#9eacc5;font-size:13px}
-    #chat{height:calc(100dvh - 160px);overflow-y:auto;padding:16px;max-width:850px;margin:auto}
-    .msg{padding:12px 15px;margin:12px 0;border-radius:14px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
-    .user{background:#2457a7;margin-left:auto}
-    .ai{background:#1b2940;margin-right:auto}
-    .system{color:#ffcf75;text-align:center;font-size:13px;margin:12px}
-    footer{position:fixed;bottom:0;left:0;right:0;padding:12px;background:#111c31;border-top:1px solid #263650}
-    .inputrow{display:flex;gap:8px;max-width:850px;margin:auto}
-    textarea{flex:1;resize:none;height:48px;border:1px solid #40516d;border-radius:12px;padding:13px;background:#0b1220;color:white;font-size:15px}
-    button{border:0;border-radius:12px;padding:0 19px;background:#3978e8;color:white;font-weight:bold;font-size:15px}
-    button:disabled{opacity:.5}
-    .hint{max-width:850px;margin:7px auto 0;color:#8292ad;font-size:11px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY CLOUD AI - Chat Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#eaf0ff;font-family:Arial,sans-serif}
+header{padding:15px;background:#111c31;border-bottom:1px solid #263650}
+header h2{margin:0;font-size:20px}
+header p{margin:6px 0 0;color:#9eacc5;font-size:12px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:10px;max-width:850px;margin:auto}
+.toolbar button{flex:1;min-width:90px}
+button{border:0;border-radius:10px;padding:11px;background:#3978e8;color:white;font-weight:bold}
+button:disabled{opacity:.5}
+#chat{height:calc(100dvh - 220px);min-height:250px;overflow-y:auto;padding:14px;max-width:850px;margin:auto}
+.msg{padding:12px 15px;margin:12px 0;border-radius:14px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.user{background:#2457a7;margin-left:auto}
+.ai{background:#1b2940;margin-right:auto}
+.system{color:#ffcf75;text-align:center;font-size:13px;margin:12px}
+footer{position:fixed;bottom:0;left:0;right:0;padding:12px;background:#111c31;border-top:1px solid #263650}
+.inputrow{display:flex;gap:8px;max-width:850px;margin:auto}
+textarea{flex:1;resize:none;height:48px;border:1px solid #40516d;border-radius:12px;padding:13px;background:#0b1220;color:white;font-size:15px}
+.hint{text-align:center;margin-top:7px;color:#8292ad;font-size:11px}
+</style>
 </head>
 <body>
-  <header>
-    <h2>🤖 MY CLOUD AI — Chat Studio</h2>
-    <p>Powered by Gemini AI</p>
-  </header>
+<header>
+<h2>🤖 MY CLOUD AI — Chat Studio</h2>
+<p>Powered by Gemini AI</p>
+</header>
 
-  <main id="chat">
-    <div class="msg ai">नमस्ते! 👋 मैं MY CLOUD AI हूँ। आप मुझसे हिंदी या English में कुछ भी पूछ सकते हैं।</div>
-  </main>
+<div class="toolbar">
+<button id="newChat">＋ New Chat</button>
+<button id="copyLast">Copy Reply</button>
+<button id="clearChat">Clear Chat</button>
+</div>
 
-  <footer>
-    <div class="inputrow">
-      <textarea id="message" placeholder="अपना सवाल लिखें..." rows="1"></textarea>
-      <button id="send">Send</button>
-    </div>
-    <div class="hint">Enter = Send · Shift + Enter = नई लाइन</div>
-  </footer>
+<main id="chat"></main>
 
-  <script src="./config.js"></script>
-  <script>
-    const chat = document.getElementById("chat");
-    const input = document.getElementById("message");
-    const send = document.getElementById("send");
+<footer>
+<div class="inputrow">
+<textarea id="message" placeholder="अपना सवाल लिखें..." rows="1"></textarea>
+<button id="send">Send</button>
+</div>
+<div class="hint">Enter = Send · Shift + Enter = नई लाइन</div>
+</footer>
 
-    const FUNCTION_URL =
-      "https://qxmgcywzdzbfrhmcdclf.supabase.co/functions/v1/Gemini-chat";
+<script src="./config.js"></script>
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("message");
+const send=document.getElementById("send");
 
-    function addMessage(text, type) {
-      const div = document.createElement("div");
-      div.className = "msg " + type;
-      div.textContent = text;
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
-      return div;
-    }
+const FUNCTION_URL="https://qxmgcywzdzbfrhmcdclf.supabase.co/functions/v1/Gemini-chat";
+const STORAGE_KEY="my_cloud_chat_sessions";
 
-    async function sendMessage() {
-      const message = input.value.trim();
-      if (!message || send.disabled) return;
+let sessions=[];
+let currentId=null;
+let lastReply="";
 
-      const config = window.MY_CLOUD_CONFIG;
-      if (!config || !config.supabaseAnonKey) {
-        addMessage("Error: config.js या Supabase configuration नहीं मिली।", "system");
-        return;
-      }
+function save(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(sessions));}
+ catch(e){addSystem("History सेव नहीं हो पाई।");}
+}
 
-      addMessage(message, "user");
-      input.value = "";
-      send.disabled = true;
-      send.textContent = "...";
-      const waiting = addMessage("AI जवाब तैयार कर रहा है...", "ai");
+function newSession(){
+ const session={id:Date.now().toString(),messages:[]};
+ sessions.push(session);
+ currentId=session.id;
+ lastReply="";
+ save();
+ render();
+}
 
-      try {
-        const response = await fetch(FUNCTION_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "apikey": config.supabaseAnonKey
-          },
-          body: JSON.stringify({ message })
-        });
+function currentSession(){
+ return sessions.find(s=>s.id===currentId);
+}
 
-        const data = await response.json();
-        if (!response.ok) {
-          throw new Error(data.error || data.message || ("HTTP " + response.status));
-        }
-        if (!data.success || !data.reply) {
-          throw new Error(data.error || "AI से जवाब नहीं मिला।");
-        }
-        waiting.textContent = data.reply;
-      } catch (error) {
-        waiting.textContent = "समस्या: " + error.message +
-          "\nकृपया इंटरनेट या Supabase Function configuration जाँचें।";
-      } finally {
-        send.disabled = false;
-        send.textContent = "Send";
-        input.focus();
-      }
-    }
+function addSystem(text){
+ const div=document.createElement("div");
+ div.className="system";
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
 
-    send.addEventListener("click", sendMessage);
-    input.addEventListener("keydown", function(event) {
-      if (event.key === "Enter" && !event.shiftKey) {
-        event.preventDefault();
-        sendMessage();
-      }
-    });
-  </script>
+function addMessage(text,type,store=true){
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+
+ if(store){
+  const session=currentSession();
+  if(session){
+   session.messages.push({text,type});
+   save();
+  }
+ }
+ return div;
+}
+
+function render(){
+ chat.innerHTML="";
+ const session=currentSession();
+ if(!session||session.messages.length===0){
+  addMessage("नमस्ते! 👋 मैं MY CLOUD AI हूँ। आप मुझसे हिंदी या English में सवाल पूछ सकते हैं।","ai",false);
+  return;
+ }
+ session.messages.forEach(m=>addMessage(m.text,m.type,false));
+ const replies=session.messages.filter(m=>m.type==="ai");
+ lastReply=replies.length?replies[replies.length-1].text:"";
+}
+
+async function sendMessage(){
+ const message=input.value.trim();
+ if(!message||send.disabled)return;
+
+ const config=window.MY_CLOUD_CONFIG;
+ if(!config||!config.supabaseAnonKey){
+  addSystem("Error: Supabase configuration नहीं मिली।");
+  return;
+ }
+
+ addMessage(message,"user");
+ input.value="";
+ send.disabled=true;
+ send.textContent="...";
+
+ const waiting=addMessage("AI जवाब तैयार कर रहा है...","ai");
+
+ try{
+  const response=await fetch(FUNCTION_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "apikey":config.supabaseAnonKey
+   },
+   body:JSON.stringify({message})
+  });
+
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||data.message||("HTTP "+response.status));
+  if(!data.success||!data.reply)throw new Error(data.error||"AI से जवाब नहीं मिला।");
+
+  waiting.textContent=data.reply;
+  const session=currentSession();
+  if(session){
+   const item=session.messages[session.messages.length-1];
+   if(item&&item.text==="AI जवाब तैयार कर रहा है..."){
+    item.text=data.reply;
+    save();
+   }
+  }
+  lastReply=data.reply;
+ }catch(error){
+  const errorText="समस्या: "+error.message;
+  waiting.textContent=errorText;
+  const session=currentSession();
+  if(session){
+   const item=session.messages[session.messages.length-1];
+   if(item&&item.text==="AI जवाब तैयार कर रहा है..."){
+    item.text=errorText;
+    save();
+   }
+  }
+ }finally{
+  send.disabled=false;
+  send.textContent="Send";
+  input.focus();
+ }
+}
+
+document.getElementById("newChat").addEventListener("click",()=>{
+ newSession();
+});
+
+document.getElementById("clearChat").addEventListener("click",()=>{
+ const session=currentSession();
+ if(!session)return;
+ if(confirm("इस Chat की History साफ करें?")){
+  session.messages=[];
+  lastReply="";
+  save();
+  render();
+ }
+});
+
+document.getElementById("copyLast").addEventListener("click",async()=>{
+ if(!lastReply){addSystem("कॉपी करने के लिए कोई जवाब नहीं है।");return;}
+ try{
+  await navigator.clipboard.writeText(lastReply);
+  addSystem("AI का जवाब कॉपी हो गया।");
+ }catch(e){
+  addSystem("कॉपी नहीं हुआ। कृपया जवाब को दबाकर Copy करें।");
+ }
+});
+
+send.addEventListener("click",sendMessage);
+
+input.addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&!event.shiftKey){
+  event.preventDefault();
+  sendMessage();
+ }
+});
+
+try{
+ const saved=localStorage.getItem(STORAGE_KEY);
+ if(saved)sessions=JSON.parse(saved);
+}catch(e){sessions=[];}
+
+if(!Array.isArray(sessions))sessions=[];
+if(sessions.length){
+ currentId=sessions[sessions.length-1].id;
+ render();
+}else{
+ newSession();
+}
+</script>
 </body>
 </html>
