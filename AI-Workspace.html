@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#14285a">
+
+<script src="config.js"></script>
+<script src="cloud-client.js" defer></script>
+<script src="mycloud-files.js" defer></script>
+
 <title>AI Workspace | MY CLOUD AI</title>
 <style>
 :root{--bg:#f3f6fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
@@ -49,6 +54,12 @@ section{margin:24px 0}
 #empty{display:none;text-align:center;padding:25px;color:var(--muted);background:var(--panel);border-radius:12px}
 #resultCount{color:var(--muted);margin:8px 0}
 .note{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;color:var(--muted)}
+.cloud-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:20px 0}
+.cloud-panel h2{margin:0 0 6px;font-size:21px}
+.cloud-panel p{color:var(--muted);margin:6px 0}
+.cloud-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cloud-links a{display:inline-block;padding:9px 13px;border-radius:9px;background:var(--accent);color:white;text-decoration:none}
+#myCloudStorageStatus{font-weight:600}
 footer{text-align:center;padding:25px 14px;color:var(--muted)}
 a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -101,6 +112,18 @@ main{padding:15px 11px}
 <div class="stat"><strong id="pinnedCount">0</strong><span>📌 Pinned</span></div>
 <div class="stat"><strong id="recentCount">0</strong><span>🕘 Recently Opened</span></div>
 </div>
+
+<!-- Shared My All Files panel -->
+<section class="cloud-panel">
+<h2>📁 My All Files — Shared Storage</h2>
+<p>Chat, Image, Video, Voice और Workspace की फाइलों के लिए एक साझा जगह।</p>
+<p id="myCloudStorageStatus">Cloud कनेक्शन जाँच रहे हैं...</p>
+<div class="cloud-links">
+<a href="My-Files.html">📁 Open My All Files</a>
+<a href="Login.html">🔐 Login</a>
+<a href="index.html">⌂ Dashboard</a>
+</div>
+</section>
 
 <div class="filters">
 <button class="filter-btn active" data-filter="all">सभी</button>
@@ -459,5 +482,36 @@ filterCards();
 
 })();
 </script>
+
+<!-- Cloud login status -->
+<script>
+(function(){
+function updateCloudStatus(){
+const status=document.getElementById('myCloudStorageStatus');
+if(!status)return;
+
+const cloud=window.MY_CLOUD;
+
+if(!cloud || !cloud.ready){
+status.textContent='Cloud setup उपलब्ध नहीं है। config.js और Cloud connection जाँचें।';
+return;
+}
+
+if(cloud.user){
+status.textContent='✓ Cloud connected — आप Login हैं।';
+}else{
+status.textContent='Login required — Private Storage इस्तेमाल करने के लिए Login करें।';
+}
+}
+
+document.addEventListener('mycloud-ready',updateCloudStatus);
+document.addEventListener('DOMContentLoaded',updateCloudStatus);
+window.addEventListener('focus',updateCloudStatus);
+setTimeout(updateCloudStatus,1500);
+setTimeout(updateCloudStatus,3500);
+})();
+</script>
+
 </body>
   </html>
+  
