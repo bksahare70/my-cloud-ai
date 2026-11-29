@@ -1,46 +1,151 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a"><title>Cloud Notebooks | MY CLOUD AI</title><style>
-:root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
-[data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
-header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
-header .wrap,main,.foot{max-width:1100px;margin:auto}h1{margin:0;font-size:clamp(24px,5vw,36px)}header p{margin:6px 0 0;color:#e4edff}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a,.btn{color:white;background:#ffffff22;border:1px solid #ffffff44;padding:8px 12px;border-radius:10px;text-decoration:none}
-main{padding:20px 14px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-input{flex:1;min-width:180px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
-button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none;min-height:100px}
-.card:hover{border-color:var(--accent);transform:translateY(-1px)}.card[hidden]{display:none!important}.card b{display:block;font-size:16px}.card small{color:var(--muted)}
-section{margin:20px 0}.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted)}
-footer{padding:20px 14px;text-align:center;color:var(--muted)}a{color:var(--accent)}
-@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:11px}}
-</style></head><body><header><div class="wrap"><h1>☁️ Cloud Notebooks</h1><p>Run code in browser-based notebook services.</p><nav><a href="index.html">⌂ Home</a><a href="AI-Video-Studio.html">Video</a><a href="AI-Image-Studio.html">Image</a><a href="AI-Chat-Studio.html">Chat</a><a href="AI-Audio-Studio.html">Audio</a><a href="GPU-Cloud.html">Cloud</a></nav></div></header><main><div class="toolbar"><input id="search" placeholder="Search on this page…"><button id="theme">🌙 / ☀️ Theme</button></div><p class="note">Run code in browser-based notebook services. These are external links; availability, free plans and account requirements are set by each provider.</p><div class="grid"><a class="card" data-search="google colab" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer"><b>Google Colab</b><small>Open official website ↗</small></a><a class="card" data-search="kaggle" href="https://www.kaggle.com/code" target="_blank" rel="noopener noreferrer"><b>Kaggle</b><small>Open official website ↗</small></a><a class="card" data-search="deepnote" href="https://deepnote.com/" target="_blank" rel="noopener noreferrer"><b>Deepnote</b><small>Open official website ↗</small></a><a class="card" data-search="jupyter" href="https://jupyter.org/" target="_blank" rel="noopener noreferrer"><b>Jupyter</b><small>Open official website ↗</small></a></div><p id="searchStatus" class="note" role="status" aria-live="polite">Showing all options.</p></main><footer>MY CLOUD AI • Tool directory • External services have their own terms and limits.</footer><script>
-(function(){
-  'use strict';
-  var root=document.documentElement;
-  var themeButton=document.getElementById('theme');
-  var search=document.getElementById('search');
-  var cards=Array.prototype.slice.call(document.querySelectorAll('.grid .card'));
-  var status=document.getElementById('searchStatus');
-  try { if(localStorage.getItem('mycloud-theme')==='dark') root.dataset.theme='dark'; } catch(e) {}
-  if(themeButton) themeButton.addEventListener('click',function(){
-    var dark=root.dataset.theme!=='dark';
-    root.dataset.theme=dark?'dark':'light';
-    try { localStorage.setItem('mycloud-theme',dark?'dark':'light'); } catch(e) {}
-  });
-  function filterCards(){
-    var q=(search && search.value ? search.value : '').toLowerCase().trim();
-    var shown=0;
-    cards.forEach(function(card){
-      var haystack=((card.getAttribute('data-search')||'')+' '+(card.textContent||'')).toLowerCase();
-      var match=!q || haystack.indexOf(q)!==-1;
-      card.hidden=!match;
-      if(match) shown++;
-    });
-    if(status){
-      status.textContent=!q?'Showing all options.':(shown===0?'No matching option found.':('Showing '+shown+' matching option'+(shown===1?'':'s')+'.'));
-    }
-  }
-  if(search){search.addEventListener('input',filterCards);filterCards();}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14285a">
+<title>Cloud Notebook | MY CLOUD AI</title>
+<style>
+:root{--bg:#f1f5fb;--panel:#fff;--ink:#17233d;--muted:#64748b;--line:#dce5f2;--accent:#2563eb}
+[data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--line:#293957;--accent:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Arial}
+.wrap{max-width:1000px;margin:auto;padding:14px}
+header{padding:23px 17px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white;border-radius:15px}
+header h1{margin:0}
+header p{color:#e2eaff}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+nav a{color:white;text-decoration:none;border:1px solid #ffffff66;border-radius:8px;padding:7px 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin:15px 0}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+input,select{padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+input{flex:1;min-width:180px}
+button{padding:10px 13px;border:0;border-radius:9px;background:var(--accent);color:white;font:inherit;cursor:pointer}
+button.secondary{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.card a{color:var(--accent);font-weight:700;text-decoration:none}
+.tag{font-size:12px;color:var(--muted)}
+.muted{color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>☁️ Cloud Notebook</h1>
+<p>Online Coding, Python Notebooks और Cloud Compute Platforms।</p>
+<nav>
+<a href="index.html">⌂ Home</a>
+<a href="AI-Workspace.html">Workspace</a>
+<a href="GPU-Cloud.html">GPU Cloud</a>
+<a href="AI-Coding-Studio.html">Coding Studio</a>
+<a href="Integration-Center.html">Integrations</a>
+</nav>
+</header>
+
+<section class="panel">
+<div class="row" style="justify-content:space-between;align-items:center">
+<h2>📓 Notebook Directory</h2>
+<button class="secondary" id="theme">🌙 / ☀️ Theme</button>
+</div>
+<p class="muted">अपनी जरूरत के अनुसार Notebook Platform खोजें और खोलें।</p>
+<div class="row">
+<input id="search" placeholder="Search: Colab, Kaggle, Python...">
+<select id="category">
+<option value="all">All Categories</option>
+<option value="notebook">Online Notebooks</option>
+<option value="python">Python Coding</option>
+<option value="data">Data Science</option>
+<option value="cloud">Cloud Development</option>
+</select>
+</div>
+<p id="count" class="muted"></p>
+</section>
+
+<section class="panel">
+<h2>🚀 Available Platforms</h2>
+<div class="grid" id="platforms"></div>
+<p id="empty" class="muted" hidden>कोई Platform नहीं मिला। दूसरा Search करें।</p>
+</section>
+
+<section class="panel">
+<h2>💡 Notebook कैसे शुरू करें?</h2>
+<ol>
+<li>किसी Platform का Visit Website लिंक खोलें।</li>
+<li>जरूरत हो तो Free Account बनाएँ।</li>
+<li>New Notebook या New Project चुनें।</li>
+<li>अपना Python Code लिखें और Run करें।</li>
+<li>अपना काम Save या Download करें।</li>
+</ol>
+</section>
+
+<section class="panel">
+<h2>⚠️ Free Plan Information</h2>
+<p class="muted">इन Platforms की Free Usage Limits, GPU Availability, Session Time और Account Requirements अलग-अलग हैं। MY CLOUD AI इनकी सेवाओं को नियंत्रित नहीं करता और Unlimited GPU का वादा नहीं करता।</p>
+</section>
+
+<footer>MY CLOUD AI • Cloud Notebook Directory</footer>
+</div>
+
+<script>
+(()=>{
+const tools=[
+{name:'Google Colab',category:'notebook',description:'Browser में Python Notebooks चलाएँ। उपलब्ध GPU और Free Usage की Limits लागू होती हैं।',url:'https://colab.research.google.com/'},
+{name:'Kaggle Notebooks',category:'data',description:'Datasets, Python Notebooks और Machine Learning Projects।',url:'https://www.kaggle.com/code'},
+{name:'Deepnote',category:'notebook',description:'Collaborative Data Science Notebooks।',url:'https://deepnote.com/'},
+{name:'Jupyter',category:'python',description:'Open Source Interactive Python Notebook Environment।',url:'https://jupyter.org/'},
+{name:'Lightning AI',category:'cloud',description:'Cloud में AI Development और Notebook Workflows।',url:'https://lightning.ai/'},
+{name:'Replit',category:'python',description:'Browser-based Coding और Python Development।',url:'https://replit.com/'},
+{name:'GitHub Codespaces',category:'cloud',description:'Cloud Development Environment और Code Editor।',url:'https://github.com/features/codespaces'},
+{name:'Observable',category:'data',description:'Data Visualization और Interactive Notebooks।',url:'https://observablehq.com/'}
+];
+
+const $=id=>document.getElementById(id);
+function render(){
+const q=$('search').value.toLowerCase().trim();
+const cat=$('category').value;
+const filtered=tools.filter(t=>(cat==='all'||t.category===cat)&&(t.name+' '+t.description).toLowerCase().includes(q));
+$('platforms').innerHTML='';
+filtered.forEach(t=>{
+const card=document.createElement('div');
+card.className='card';
+const tag=document.createElement('span');
+tag.className='tag';
+tag.textContent=t.category.toUpperCase();
+const title=document.createElement('h3');
+title.textContent=t.name;
+const desc=document.createElement('p');
+desc.textContent=t.description;
+const link=document.createElement('a');
+link.href=t.url;
+link.target='_blank';
+link.rel='noopener noreferrer';
+link.textContent='Visit Website ↗';
+card.append(tag,title,desc,link);
+$('platforms').append(card);
+});
+$('count').textContent=filtered.length+' Platforms दिखाई जा रहे हैं।';
+$('empty').hidden=filtered.length!==0;
+}
+$('search').addEventListener('input',render);
+$('category').addEventListener('change',render);
+
+function applyTheme(){
+try{
+document.documentElement.dataset.theme=localStorage.getItem('mycloud-theme')==='dark'?'dark':'light';
+}catch(e){}
+}
+$('theme').onclick=()=>{
+const dark=document.documentElement.dataset.theme!=='dark';
+document.documentElement.dataset.theme=dark?'dark':'light';
+try{localStorage.setItem('mycloud-theme',dark?'dark':'light')}catch(e){}
+};
+applyTheme();
+render();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
