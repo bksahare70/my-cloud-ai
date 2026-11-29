@@ -1,17 +1,529 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a">
-<title>MY CLOUD AI • Audio Studio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14285a">
+<title>MY CLOUD AI - Audio Studio</title>
+
+<script src="./config.js"></script>
+<script src="./cloud-client.js" defer></script>
+<script src="./mycloud-files.js" defer></script>
+
 <style>
-:root{--bg:#f3f6fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
-[data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}header{padding:22px 16px;color:white;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8)}.wrap,main{max-width:900px;margin:auto}main{padding:20px 14px}h1{margin:0;font-size:clamp(24px,5vw,35px)}header p{margin:6px 0;color:#e4edff}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;margin:16px 0}a,button{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--ink);background:var(--panel);text-decoration:none;font:inherit}a.primary{background:var(--accent);color:white;border-color:var(--accent)}.muted{color:var(--muted)}footer{text-align:center;padding:20px;color:var(--muted)}
-</style></head><body>
-<header><div class="wrap"><h1>🎧 MY CLOUD AI Audio Studio</h1><p>Built-in Audio Editing • Recording • Cloud Save</p></div></header>
+:root{
+--bg:#f3f6fc;--panel:#fff;--ink:#17233d;
+--muted:#64748b;--accent:#2563eb;--line:#dce5f2
+}
+[data-theme="dark"]{
+--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;
+--muted:#aab8d0;--accent:#60a5fa;--line:#293957
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.5 system-ui,Arial,sans-serif
+}
+header{
+padding:22px 15px;color:white;
+background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8)
+}
+.wrap,main{max-width:950px;margin:auto}
+header h1{margin:0;font-size:clamp(24px,5vw,34px)}
+header p{margin:6px 0;color:#e4edff}
+nav,.actions{display:flex;gap:9px;flex-wrap:wrap}
+nav{margin-top:14px}
+nav a{
+color:white;text-decoration:none;padding:8px 11px;
+border-radius:9px;background:#ffffff22
+}
+main{padding:18px 14px}
+.panel{
+background:var(--panel);border:1px solid var(--line);
+border-radius:16px;padding:17px;margin:16px 0
+}
+h2{font-size:19px;margin:0 0 12px}
+p{color:var(--muted)}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input[type=file],input[type=number]{
+width:100%;padding:11px;border:1px solid var(--line);
+border-radius:10px;background:var(--bg);color:var(--ink);
+font:inherit
+}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:12px
+}
+button{
+border:1px solid var(--line);border-radius:10px;
+padding:11px 14px;background:var(--panel);
+color:var(--ink);font:inherit;cursor:pointer
+}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+audio{width:100%;margin-top:12px}
+.status,.note{
+padding:11px;border-radius:10px;background:var(--bg);
+border:1px solid var(--line);color:var(--muted);
+margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere
+}
+.actions{margin-top:12px}
+footer{text-align:center;padding:22px;color:var(--muted)}
+@media(max-width:480px){
+.panel{padding:13px}
+.actions button{flex:1}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="wrap">
+<h1>🎧 MY CLOUD AI Audio Studio</h1>
+<p>Audio Editor • Trim • Speed • Volume • WAV Export • Cloud Save</p>
+<nav>
+<a href="index.html">🏠 Home</a>
+<a href="AI-Voice-Studio.html">🎙️ Voice</a>
+<a href="AI-Video-Studio.html">🎬 Video</a>
+<a href="AI-Chat-Studio.html">💬 Chat</a>
+<a href="My-Files.html">📁 My All Files</a>
+</nav>
+</div>
+</header>
+
 <main>
-<section class="panel"><h2>🎚️ Built-in Audio Editor</h2><p>Audio trim, playback speed, volume control और WAV export की सुविधा Voice Studio में उपलब्ध है। Processing आपके browser/device पर होती है।</p><a class="primary" href="AI-Voice-Studio.html">Open Built-in Voice & Audio Editor</a></section>
-<section class="panel"><h2>🎙️ Voice Recording & Text to Speech</h2><p>डिवाइस की उपलब्ध आवाज़ों से Text पढ़ें, microphone से रिकॉर्ड करें और रिकॉर्डिंग My All Files में सेव करें।</p><a class="primary" href="AI-Voice-Studio.html">Open Voice Studio</a></section>
-<section class="panel"><h2>☁️ Shared Storage</h2><p>अपनी saved recordings और edited audio देखने के लिए My All Files खोलें। Login आवश्यक है।</p><a href="My-Files.html">Open My All Files</a></section>
-<p class="muted">Free-use note: यह built-in editor कोई paid API या credits नहीं मांगता। Supported audio formats browser पर निर्भर हैं। Browser TTS का raw audio सीधे export नहीं किया जा सकता; microphone recording से आवाज़ रिकॉर्ड की जा सकती है।</p>
-</main><footer>MY CLOUD AI • Audio Studio</footer></body></html>
+<div class="actions">
+<button id="themeBtn">🌙 / ☀️ Theme</button>
+<a href="My-Files.html">Open My All Files</a>
+</div>
+
+<section class="panel">
+<h2>🎵 1. Select Audio</h2>
+<p>अपने फोन या डिवाइस से Audio File चुनें।</p>
+<input id="audioFile" type="file" accept="audio/*">
+<audio id="sourcePlayer" controls hidden></audio>
+<div class="status" id="fileStatus">
+अभी कोई Audio नहीं चुना गया है।
+</div>
+</section>
+
+<section class="panel">
+<h2>✂️ 2. Audio Trim</h2>
+<p>Audio का Start और End Time सेट करें।</p>
+<div class="grid">
+<div>
+<label for="trimStart">Start Time (Seconds)</label>
+<input id="trimStart" type="number" min="0" step="0.1" value="0">
+</div>
+<div>
+<label for="trimEnd">End Time (Seconds)</label>
+<input id="trimEnd" type="number" min="0" step="0.1" value="0">
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>🎚️ 3. Speed और Volume</h2>
+<div class="grid">
+<div>
+<label>Speed: <span id="speedValue">1</span>x</label>
+<input id="speed" type="range" min="0.5" max="2" step="0.1" value="1">
+</div>
+<div>
+<label>Volume: <span id="volumeValue">100</span>%</label>
+<input id="volume" type="range" min="0" max="2" step="0.05" value="1">
+</div>
+</div>
+<p class="note">
+Speed बदलने से Audio की अवधि और Pitch भी बदल सकती है।
+Volume 0% से 200% तक सेट कर सकते हैं।
+</p>
+</section>
+
+<section class="panel">
+<h2>▶️ 4. Preview और Export</h2>
+<div class="actions">
+<button class="primary" id="previewBtn" disabled>▶ Preview Edited Audio</button>
+<button id="downloadBtn" disabled>⬇ Download WAV</button>
+<button id="saveBtn" disabled>☁ Save to My All Files</button>
+</div>
+<audio id="editedPlayer" controls hidden></audio>
+<div class="status" id="editStatus">
+पहले Audio File चुनें।
+</div>
+</section>
+
+<section class="panel">
+<h2>☁️ 5. My All Files</h2>
+<p>
+Edited Audio को अपने Private Cloud में सेव करें।
+इसके लिए MY CLOUD AI में Login होना जरूरी है।
+</p>
+<a href="My-Files.html">📁 Open My All Files</a>
+<div class="status" id="cloudStatus">
+Cloud Save के लिए Login करें।
+</div>
+</section>
+
+<div class="note">
+<strong>₹0 Free जानकारी:</strong>
+यह Audio Editor ब्राउज़र के Web Audio API से चलता है।
+किसी Paid API या AI Credit की जरूरत नहीं है।
+Audio Processing आपके फोन या कंप्यूटर पर होगी।
+बड़ी Audio Files में अधिक RAM लग सकती है।
+Supported Audio Formats आपके Browser पर निर्भर हैं।
+WAV Export उपलब्ध है; यह MP3 Export नहीं करता।
+</div>
+
+</main>
+
+<footer>© MY CLOUD AI • Audio Studio</footer>
+
+<script>
+(function(){
+"use strict";
+
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+
+function getTheme(){
+try{return localStorage.getItem("mycloud-theme")||"light"}
+catch(e){return "light"}
+}
+
+function setTheme(mode){
+root.dataset.theme=mode;
+$("themeBtn").textContent=mode==="dark"?"☀️ Light":"🌙 Dark";
+try{localStorage.setItem("mycloud-theme",mode)}catch(e){}
+}
+
+setTheme(getTheme());
+
+$("themeBtn").onclick=()=>{
+setTheme(root.dataset.theme==="dark"?"light":"dark");
+};
+
+function status(id,message){
+$(id).textContent=message;
+}
+
+let sourceBuffer=null;
+let sourceName="MY-CLOUD-Audio";
+let sourceUrl=null;
+let editedBlob=null;
+let editedUrl=null;
+let audioDuration=0;
+
+const audioFile=$("audioFile");
+const sourcePlayer=$("sourcePlayer");
+const editedPlayer=$("editedPlayer");
+
+function enableEditor(enabled){
+$("previewBtn").disabled=!enabled;
+$("downloadBtn").disabled=!enabled;
+$("saveBtn").disabled=!enabled;
+}
+
+audioFile.addEventListener("change",async()=>{
+const file=audioFile.files&&audioFile.files[0];
+
+sourceBuffer=null;
+editedBlob=null;
+enableEditor(false);
+
+if(editedUrl){
+URL.revokeObjectURL(editedUrl);
+editedUrl=null;
+}
+
+editedPlayer.pause();
+editedPlayer.removeAttribute("src");
+editedPlayer.hidden=true;
+
+if(sourceUrl){
+URL.revokeObjectURL(sourceUrl);
+sourceUrl=null;
+}
+
+if(!file){
+status("fileStatus","कोई Audio नहीं चुना गया।");
+return;
+}
+
+if(!file.type.startsWith("audio/")){
+audioFile.value="";
+status("fileStatus","कृपया सही Audio File चुनें।");
+return;
+}
+
+if(file.size>100*1024*1024){
+status("fileStatus",
+"यह Audio 100 MB से बड़ी है। मोबाइल में Processing के दौरान RAM की समस्या हो सकती है।");
+}
+
+status("fileStatus","Audio लोड हो रही है...");
+
+try{
+const AudioCtx=window.AudioContext||window.webkitAudioContext;
+
+if(!AudioCtx)throw Error("Web Audio API उपलब्ध नहीं है।");
+
+const ctx=new AudioCtx();
+
+try{
+const data=await file.arrayBuffer();
+sourceBuffer=await ctx.decodeAudioData(data);
+}finally{
+await ctx.close();
+}
+
+audioDuration=sourceBuffer.duration;
+sourceName=file.name.replace(/\.[^.]+$/,"")||"MY-CLOUD-Audio";
+
+sourceUrl=URL.createObjectURL(file);
+sourcePlayer.src=sourceUrl;
+sourcePlayer.hidden=false;
+
+$("trimStart").value="0";
+$("trimEnd").value=audioDuration.toFixed(2);
+$("trimStart").max=audioDuration;
+$("trimEnd").max=audioDuration;
+
+enableEditor(true);
+
+status("fileStatus",
+"✓ "+file.name+
+"\nSize: "+(file.size/1024/1024).toFixed(2)+" MB"+
+"\nDuration: "+audioDuration.toFixed(2)+" seconds"+
+"\nChannels: "+sourceBuffer.numberOfChannels);
+
+status("editStatus","Audio तैयार है। अब Trim, Speed और Volume सेट करें।");
+
+}catch(error){
+sourceBuffer=null;
+enableEditor(false);
+status("fileStatus","Audio नहीं खुली: "+error.message);
+}
+});
+
+$("speed").oninput=()=>{
+$("speedValue").textContent=$("speed").value;
+};
+
+$("volume").oninput=()=>{
+$("volumeValue").textContent=Math.round(+$("volume").value*100);
+};
+
+$("trimStart").oninput=()=>{
+const start=Math.max(0,+$("trimStart").value||0);
+if(start>=audioDuration){
+$("trimStart").value=Math.max(0,audioDuration-0.1);
+}
+};
+
+$("trimEnd").oninput=()=>{
+const end=+$("trimEnd").value||0;
+if(end>audioDuration)$("trimEnd").value=audioDuration.toFixed(2);
+};
+
+function makeWav(buffer){
+const channels=buffer.numberOfChannels;
+const length=buffer.length;
+const sampleRate=buffer.sampleRate;
+const bytesPerSample=2;
+const blockAlign=channels*bytesPerSample;
+const dataSize=length*blockAlign;
+
+const arrayBuffer=new ArrayBuffer(44+dataSize);
+const view=new DataView(arrayBuffer);
+
+function writeString(offset,string){
+for(let i=0;i<string.length;i++){
+view.setUint8(offset+i,string.charCodeAt(i));
+}
+}
+
+writeString(0,"RIFF");
+view.setUint32(4,36+dataSize,true);
+writeString(8,"WAVE");
+writeString(12,"fmt ");
+view.setUint32(16,16,true);
+view.setUint16(20,1,true);
+view.setUint16(22,channels,true);
+view.setUint32(24,sampleRate,true);
+view.setUint32(28,sampleRate*blockAlign,true);
+view.setUint16(32,blockAlign,true);
+view.setUint16(34,16,true);
+writeString(36,"data");
+view.setUint32(40,dataSize,true);
+
+let offset=44;
+
+for(let i=0;i<length;i++){
+for(let c=0;c<channels;c++){
+let sample=buffer.getChannelData(c)[i];
+sample=Math.max(-1,Math.min(1,sample));
+view.setInt16(
+offset,
+sample<0?sample*32768:sample*32767,
+true
+);
+offset+=2;
+}
+}
+
+return new Blob([arrayBuffer],{type:"audio/wav"});
+}
+
+async function renderAudio(){
+if(!sourceBuffer)throw Error("पहले Audio File चुनें।");
+
+const start=Math.max(0,+$("trimStart").value||0);
+const end=Math.min(
+audioDuration,
++$("trimEnd").value||audioDuration
+);
+
+const speed=+$("speed").value;
+const volume=+$("volume").value;
+
+if(end<=start){
+throw Error("End Time, Start Time से बड़ा होना चाहिए।");
+}
+
+const Offline=window.OfflineAudioContext||
+window.webkitOfflineAudioContext;
+
+if(!Offline)throw Error("Offline Audio Processing उपलब्ध नहीं है।");
+
+const duration=(end-start)/speed;
+const frames=Math.max(
+1,
+Math.ceil(duration*sourceBuffer.sampleRate)
+);
+
+const ctx=new Offline(
+sourceBuffer.numberOfChannels,
+frames,
+sourceBuffer.sampleRate
+);
+
+const source=ctx.createBufferSource();
+const gain=ctx.createGain();
+
+source.buffer=sourceBuffer;
+source.playbackRate.value=speed;
+gain.gain.value=volume;
+
+source.connect(gain);
+gain.connect(ctx.destination);
+
+source.start(0,start,end-start);
+
+const rendered=await ctx.startRendering();
+
+return makeWav(rendered);
+}
+
+function showEdited(blob){
+if(editedUrl)URL.revokeObjectURL(editedUrl);
+
+editedBlob=blob;
+editedUrl=URL.createObjectURL(blob);
+
+editedPlayer.src=editedUrl;
+editedPlayer.hidden=false;
+
+$("downloadBtn").disabled=false;
+$("saveBtn").disabled=false;
+}
+
+$("previewBtn").onclick=async()=>{
+try{
+$("previewBtn").disabled=true;
+status("editStatus","Audio Process हो रही है...");
+
+const blob=await renderAudio();
+showEdited(blob);
+
+status("editStatus","✓ Edited Audio तैयार है। नीचे Play करके सुनें।");
+
+}catch(error){
+status("editStatus","Error: "+error.message);
+}finally{
+$("previewBtn").disabled=false;
+}
+};
+
+$("downloadBtn").onclick=async()=>{
+try{
+if(!editedBlob){
+status("editStatus","पहले Preview तैयार करें।");
+return;
+}
+
+const link=document.createElement("a");
+link.href=editedUrl;
+link.download=sourceName+"-edited.wav";
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+status("editStatus","✓ WAV Download शुरू हो गया।");
+
+}catch(error){
+status("editStatus","Download Error: "+error.message);
+}
+};
+
+$("saveBtn").onclick=async()=>{
+if(!editedBlob){
+status("editStatus","पहले Edited Audio तैयार करें।");
+return;
+}
+
+if(!window.MYCloudFiles){
+status("cloudStatus","Cloud Helper लोड नहीं हुआ। Page Refresh करें।");
+return;
+}
+
+if(!window.MYCloudFiles.ready()){
+status("cloudStatus","पहले MY CLOUD AI में Login करें।");
+return;
+}
+
+$("saveBtn").disabled=true;
+status("cloudStatus","Private Cloud में Audio Save हो रही है...");
+
+try{
+const result=await window.MYCloudFiles.save(
+editedBlob,
+{
+filename:sourceName+"-edited.wav",
+category:"Audio"
+}
+);
+
+status("cloudStatus","✓ My All Files में Save हो गया: "+result.name);
+
+}catch(error){
+status("cloudStatus","Save Error: "+error.message);
+}finally{
+$("saveBtn").disabled=false;
+}
+};
+
+document.addEventListener("mycloud-ready",()=>{
+status("cloudStatus","Cloud connection तैयार है।");
+});
+
+window.addEventListener("beforeunload",()=>{
+if(sourceUrl)URL.revokeObjectURL(sourceUrl);
+if(editedUrl)URL.revokeObjectURL(editedUrl);
+});
+
+})();
+</script>
+</body>
+</html>
