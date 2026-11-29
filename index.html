@@ -4,79 +4,139 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#14285a">
-  
+<title>MY CLOUD AI | Dashboard</title>
+
 <script src="config.js"></script>
 <script src="cloud-client.js" defer></script>
 <script src="mycloud-files.js" defer></script>
-  
-<title>MY CLOUD AI | Dashboard</title>
+
 <style>
-:root{--bg:#f3f6fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
-[data-theme="dark"]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
+:root{
+--bg:#f3f6fc;--panel:#fff;--ink:#17233d;
+--muted:#64748b;--accent:#2563eb;--line:#dce5f2;
+--shadow:0 5px 18px rgba(20,40,80,.06)
+}
+[data-theme="dark"]{
+--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;
+--muted:#aab8d0;--accent:#60a5fa;--line:#293957;
+--shadow:0 5px 18px rgba(0,0,0,.15)
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,Arial,sans-serif}
-header{padding:25px 15px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
-.wrap,main,footer{max-width:1100px;margin:auto}
-h1{margin:0;font-size:clamp(26px,5vw,38px)}
-header p{margin:6px 0;color:#e4edff}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.6 system-ui,Arial,sans-serif
+}
+header{
+padding:22px 15px;
+background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);
+color:white
+}
+.wrap,main,footer{max-width:1150px;margin:auto}
+h1{margin:0;font-size:clamp(27px,5vw,38px)}
+header p{margin:5px 0;color:#e4edff}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
-nav a,nav button{color:white;text-decoration:none;padding:8px 12px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff18;font-size:14px}
+nav a,nav button{
+color:white;text-decoration:none;padding:8px 12px;
+border:1px solid #ffffff55;border-radius:10px;
+background:#ffffff18;font-size:14px
+}
+nav a:hover,nav button:hover{background:#ffffff35}
 main{padding:20px 14px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-input{flex:1;min-width:180px;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);font-size:15px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+input{
+flex:1;min-width:180px;padding:13px;
+border:1px solid var(--line);border-radius:11px;
+background:var(--panel);color:var(--ink);font-size:15px
+}
 button{cursor:pointer}
-.toolbar button,.filter-btn,.clear-btn{padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.toolbar button,.filter-btn,.clear-btn{
+padding:10px 13px;border:1px solid var(--line);
+border-radius:10px;background:var(--panel);color:var(--ink)
+}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
 .filter-btn.active{background:var(--accent);color:white;border-color:var(--accent)}
-.welcome{padding:20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:22px}
+.welcome{
+padding:21px;border-radius:17px;background:var(--panel);
+border:1px solid var(--line);margin-bottom:20px;box-shadow:var(--shadow)
+}
 .welcome h2{margin:0 0 5px;font-size:23px}
 .welcome p{margin:5px 0;color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
-.action{display:inline-block;padding:9px 13px;border-radius:9px;background:var(--accent);color:white;text-decoration:none}
-section{margin:24px 0}
+.action{
+display:inline-block;padding:10px 14px;border-radius:9px;
+background:var(--accent);color:white;text-decoration:none
+}
+.action.secondary{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+section{margin:25px 0}
 .section-title{font-size:21px;margin:0 0 13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .card-wrap{position:relative;min-width:0}
-.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;padding-right:82px;color:var(--ink);text-decoration:none;min-height:105px;transition:.15s}
+.card{
+display:block;background:var(--panel);border:1px solid var(--line);
+border-radius:14px;padding:15px 82px 15px 15px;
+color:var(--ink);text-decoration:none;min-height:112px;
+transition:.15s;box-shadow:var(--shadow)
+}
 .card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .card b{display:block;font-size:16px;margin-bottom:5px}
 .card small{color:var(--muted)}
 .card .emoji{font-size:23px;display:block;margin-bottom:6px}
-.fav-btn,.pin-btn{position:absolute;top:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:18px;width:32px;height:32px}
+.fav-btn,.pin-btn{
+position:absolute;top:10px;border:1px solid var(--line);
+border-radius:9px;background:var(--bg);color:var(--ink);
+font-size:18px;width:32px;height:32px
+}
 .fav-btn{right:10px}
 .pin-btn{right:47px}
 .fav-btn.selected{color:#e5a000}
 .pin-btn.selected{color:#2563eb}
-.quick-card{display:block;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;min-width:0}
+.quick-card{
+display:block;padding:12px;background:var(--panel);
+border:1px solid var(--line);border-radius:12px;
+color:var(--ink);text-decoration:none;min-width:0
+}
 .quick-card b{display:block}
 .quick-card small{color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat{
+background:var(--panel);border:1px solid var(--line);
+border-radius:13px;padding:13px;text-align:center
+}
 .stat strong{display:block;font-size:25px;color:var(--accent)}
 .stat span{font-size:13px;color:var(--muted)}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .section-head .section-title{margin:0}
-.note{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;color:var(--muted)}
+.note{
+background:var(--panel);border:1px solid var(--line);
+border-radius:13px;padding:15px;color:var(--muted)
+}
 #empty{display:none;text-align:center;padding:25px;color:var(--muted);background:var(--panel);border-radius:12px}
 #resultCount{color:var(--muted);margin:8px 0}
 footer{text-align:center;padding:25px 14px;color:var(--muted)}
-a{color:var(--accent)}
+footer a{color:var(--accent)}
 [hidden]{display:none!important}
-@media(max-width:480px){
+@media(max-width:600px){
+header{padding:18px 13px}
+nav{gap:7px}
+nav a,nav button{padding:8px 10px;font-size:13px}
 main{padding:15px 11px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.card{padding:11px;padding-right:75px;min-height:110px}
-.card b{font-size:14px}.card small{font-size:12px}
+.card{padding:11px 73px 11px 11px;min-height:115px}
+.card b{font-size:14px}
+.card small{font-size:12px}
 .fav-btn,.pin-btn{top:6px;width:29px;height:29px;font-size:16px}
-.fav-btn{right:5px}.pin-btn{right:38px}
+.fav-btn{right:5px}
+.pin-btn{right:38px}
 .welcome{padding:15px}
 .stats{gap:7px}
 .stat{padding:10px 5px}
 .stat strong{font-size:21px}
 .stat span{font-size:11px}
+.section-title{font-size:19px}
 }
 </style>
 </head>
+
 <body>
 <header>
 <div class="wrap">
@@ -85,6 +145,8 @@ main{padding:15px 11px}
 <nav>
 <a href="index.html">⌂ Home</a>
 <a href="AI-Workspace.html">🧠 Workspace</a>
+<a href="AI-Chat-Studio.html">💬 Chat</a>
+<a href="My-Files.html">📁 My Files</a>
 <a href="Login.html">Login</a>
 <a href="Signup.html">Signup</a>
 <a href="Profile.html">Profile</a>
@@ -94,8 +156,18 @@ main{padding:15px 11px}
 </header>
 
 <main>
+<div class="welcome">
+<h2>नमस्ते! Welcome to MY CLOUD AI 👋</h2>
+<p>आपके AI Tools, Cloud Services और Productivity सुविधाएँ — एक ही जगह।</p>
+<div class="actions">
+<a class="action" href="AI-Workspace.html">🧠 Open Workspace</a>
+<a class="action" href="AI-Chat-Studio.html">💬 Start AI Chat</a>
+<a class="action secondary" href="My-Files.html">📁 My All Files</a>
+</div>
+</div>
+
 <div class="toolbar">
-<input id="search" type="search" placeholder="कोई भी Studio या सुविधा खोजें...">
+<input id="search" type="search" placeholder="🔍 कोई Studio या सुविधा खोजें...">
 <button id="clearSearch" type="button">Clear</button>
 </div>
 
@@ -117,15 +189,6 @@ main{padding:15px 11px}
 
 <div id="resultCount"></div>
 
-<div class="welcome">
-<h2>नमस्ते! Welcome to MY CLOUD AI 👋</h2>
-<p>एक ही जगह पर AI Tools, Cloud Services, Coding और Productivity सुविधाएँ खोजें।</p>
-<div class="actions">
-<a class="action" href="AI-Workspace.html">Open Workspace →</a>
-<a class="action" href="AI-Chat-Studio.html">Start AI Chat →</a>
-</div>
-</div>
-
 <section id="recentSection" hidden>
 <div class="section-head">
 <h2 class="section-title">🕘 Recently Opened</h2>
@@ -144,7 +207,7 @@ main{padding:15px 11px}
 <div class="grid">
 <a class="card" data-category="creative" data-search="video studio ai video editing generation" href="AI-Video-Studio.html"><span class="emoji">🎬</span><b>AI Video Studio</b><small>Video tools और editing</small></a>
 <a class="card" data-category="creative" data-search="image studio picture photo image generation" href="AI-Image-Studio.html"><span class="emoji">🎨</span><b>AI Image Studio</b><small>Image और photo tools</small></a>
-<a class="card" data-category="creative" data-search="chat research assistant gemini ai" href="AI-Chat-Studio.html"><span class="emoji">💬</span><b>AI Chat Studio</b><small>AI Chat और Research</small></a>
+<a class="card" data-category="creative" data-search="chat research assistant ai" href="AI-Chat-Studio.html"><span class="emoji">💬</span><b>AI Chat Studio</b><small>AI Chat और Research</small></a>
 <a class="card" data-category="creative" data-search="audio music sound studio" href="AI-Audio-Studio.html"><span class="emoji">🎵</span><b>AI Audio Studio</b><small>Music और audio tools</small></a>
 <a class="card" data-category="creative" data-search="voice speech text to speech" href="AI-Voice-Studio.html"><span class="emoji">🎙️</span><b>AI Voice Studio</b><small>Voice और speech tools</small></a>
 <a class="card" data-category="creative" data-search="coding programming code developer" href="AI-Coding-Studio.html"><span class="emoji">💻</span><b>AI Coding Studio</b><small>Coding और app builders</small></a>
@@ -191,7 +254,7 @@ main{padding:15px 11px}
 <div id="empty">कोई परिणाम नहीं मिला। दूसरा शब्द खोजें।</div>
 
 <div class="note">
-<strong>महत्वपूर्ण जानकारी:</strong>
+<strong>महत्वपूर्ण जानकारी:</strong><br>
 MY CLOUD AI कई AI और Cloud सेवाओं के लिंक एक जगह उपलब्ध कराता है।
 बाहरी सेवाओं की कीमत, फ्री लिमिट, उपलब्धता और नियम उनके अपने प्रदाता तय करते हैं।
 Private Account और File सुविधाओं के लिए Supabase setup आवश्यक है।
@@ -210,50 +273,88 @@ MY CLOUD AI © 2026<br>
 
 <script>
 (function(){
+"use strict";
+
 const root=document.documentElement;
-const saved=localStorage.getItem('mycloud-theme');
-if(saved==='dark')root.dataset.theme='dark';
-
-document.getElementById('theme').addEventListener('click',()=>{
-const dark=root.dataset.theme!=='dark';
-root.dataset.theme=dark?'dark':'light';
-localStorage.setItem('mycloud-theme',dark?'dark':'light');
-});
-
-const cards=[...document.querySelectorAll('.card[data-category]')];
-const search=document.getElementById('search');
-const empty=document.getElementById('empty');
-const count=document.getElementById('resultCount');
-const filters=[...document.querySelectorAll('.filter-btn')];
-
-let activeFilter='all';
+const search=document.getElementById("search");
+const empty=document.getElementById("empty");
+const count=document.getElementById("resultCount");
+const filters=[...document.querySelectorAll(".filter-btn")];
+const cards=[...document.querySelectorAll(".card[data-category]")];
 
 function readList(key){
 try{
-const value=JSON.parse(localStorage.getItem(key)||'[]');
-return Array.isArray(value)?value:[];
+const v=JSON.parse(localStorage.getItem(key)||"[]");
+return Array.isArray(v)?v.filter(x=>typeof x==="string"):[];
 }catch(e){return [];}
 }
+function write(key,value){
+try{localStorage.setItem(key,JSON.stringify(value));}
+catch(e){}
+}
+function readTheme(){
+try{return localStorage.getItem("mycloud-theme");}
+catch(e){return null;}
+}
+function saveTheme(value){
+try{localStorage.setItem("mycloud-theme",value);}
+catch(e){}
+}
 
-let favorites=readList('mycloud-dashboard-favorites');
-let pinned=readList('mycloud-dashboard-pinned');
-let recent=readList('mycloud-dashboard-recent');
+if(readTheme()==="dark")root.dataset.theme="dark";
+
+document.getElementById("theme").addEventListener("click",()=>{
+const dark=root.dataset.theme!=="dark";
+root.dataset.theme=dark?"dark":"light";
+saveTheme(dark?"dark":"light");
+});
+
+let favorites=readList("mycloud-dashboard-favorites");
+let pinned=readList("mycloud-dashboard-pinned");
+let recent=readList("mycloud-dashboard-recent");
+let activeFilter="all";
+
+const validHrefs=cards.map(c=>c.getAttribute("href"));
+favorites=favorites.filter(x=>validHrefs.includes(x));
+pinned=pinned.filter(x=>validHrefs.includes(x));
+recent=recent.filter(x=>validHrefs.includes(x));
 
 function saveData(){
-localStorage.setItem('mycloud-dashboard-favorites',JSON.stringify(favorites));
-localStorage.setItem('mycloud-dashboard-pinned',JSON.stringify(pinned));
-localStorage.setItem('mycloud-dashboard-recent',JSON.stringify(recent));
+write("mycloud-dashboard-favorites",favorites);
+write("mycloud-dashboard-pinned",pinned);
+write("mycloud-dashboard-recent",recent);
 }
 
 function cardInfo(href){
-const card=cards.find(c=>c.getAttribute('href')===href);
+const card=cards.find(c=>c.getAttribute("href")===href);
 if(!card)return null;
-return {
-href:href,
-title:card.querySelector('b')?.textContent||href,
-description:card.querySelector('small')?.textContent||'',
-emoji:card.querySelector('.emoji')?.textContent||'✨'
+return{
+href,
+title:card.querySelector("b")?.textContent||href,
+description:card.querySelector("small")?.textContent||"",
+emoji:card.querySelector(".emoji")?.textContent||"✨"
 };
+}
+
+function updateStats(){
+document.getElementById("totalCount").textContent=cards.length;
+document.getElementById("favoriteCount").textContent=favorites.length;
+document.getElementById("pinnedCount").textContent=pinned.length;
+}
+
+function updateButtons(card){
+const href=card.getAttribute("href");
+const wrap=card.parentElement;
+const fav=wrap.querySelector(".fav-btn");
+const pin=wrap.querySelector(".pin-btn");
+const isFav=favorites.includes(href);
+const isPinned=pinned.includes(href);
+fav.textContent=isFav?"★":"☆";
+fav.classList.toggle("selected",isFav);
+fav.setAttribute("aria-label",isFav?"Remove favorite":"Add favorite");
+pin.textContent=isPinned?"📌":"📍";
+pin.classList.toggle("selected",isPinned);
+pin.setAttribute("aria-label",isPinned?"Unpin studio":"Pin studio");
 }
 
 function recordRecent(href){
@@ -264,97 +365,31 @@ saveData();
 renderQuickSections();
 }
 
-cards.forEach(card=>{
-const wrap=document.createElement('div');
-wrap.className='card-wrap';
-card.parentNode.insertBefore(wrap,card);
-wrap.appendChild(card);
-
-const fav=document.createElement('button');
-fav.type='button';
-fav.className='fav-btn';
-fav.setAttribute('aria-label','Toggle favorite');
-wrap.appendChild(fav);
-
-const pin=document.createElement('button');
-pin.type='button';
-pin.className='pin-btn';
-pin.setAttribute('aria-label','Pin or unpin studio');
-wrap.appendChild(pin);
-
-function updateButtons(){
-const href=card.getAttribute('href');
-const isFav=favorites.includes(href);
-const isPinned=pinned.includes(href);
-fav.textContent=isFav?'★':'☆';
-fav.classList.toggle('selected',isFav);
-pin.textContent=isPinned?'📌':'📍';
-pin.classList.toggle('selected',isPinned);
-}
-
-fav.addEventListener('click',()=>{
-const href=card.getAttribute('href');
-favorites=favorites.includes(href)?favorites.filter(x=>x!==href):[...favorites,href];
-saveData();
-updateButtons();
-filterCards();
-updateStats();
-});
-
-pin.addEventListener('click',()=>{
-const href=card.getAttribute('href');
-pinned=pinned.includes(href)?pinned.filter(x=>x!==href):[...pinned,href];
-saveData();
-updateButtons();
-filterCards();
-renderQuickSections();
-updateStats();
-});
-
-card.addEventListener('click',()=>{
-recordRecent(card.getAttribute('href'));
-});
-
-updateButtons();
-});
-
 function renderQuickSections(){
-const recentGrid=document.getElementById('recentGrid');
-const pinnedGrid=document.getElementById('pinnedGrid');
-recentGrid.innerHTML='';
-pinnedGrid.innerHTML='';
+const recentGrid=document.getElementById("recentGrid");
+const pinnedGrid=document.getElementById("pinnedGrid");
+recentGrid.replaceChildren();
+pinnedGrid.replaceChildren();
 
-const validRecent=recent.filter(x=>cardInfo(x));
-const validPinned=pinned.filter(x=>cardInfo(x));
-
-validRecent.forEach(href=>{
+function addQuick(grid,href){
 const info=cardInfo(href);
-const a=document.createElement('a');
-a.className='quick-card';
+if(!info)return;
+const a=document.createElement("a");
+a.className="quick-card";
 a.href=info.href;
-a.innerHTML='<b>'+info.emoji+' '+info.title+'</b><small>'+info.description+'</small>';
-a.addEventListener('click',()=>recordRecent(href));
-recentGrid.appendChild(a);
-});
-
-validPinned.forEach(href=>{
-const info=cardInfo(href);
-const a=document.createElement('a');
-a.className='quick-card';
-a.href=info.href;
-a.innerHTML='<b>'+info.emoji+' '+info.title+'</b><small>'+info.description+'</small>';
-a.addEventListener('click',()=>recordRecent(href));
-pinnedGrid.appendChild(a);
-});
-
-document.getElementById('recentSection').hidden=validRecent.length===0;
-document.getElementById('pinnedSection').hidden=validPinned.length===0;
+const b=document.createElement("b");
+b.textContent=info.emoji+" "+info.title;
+const small=document.createElement("small");
+small.textContent=info.description;
+a.append(b,small);
+a.addEventListener("click",()=>recordRecent(href));
+grid.appendChild(a);
 }
+recent.forEach(href=>addQuick(recentGrid,href));
+pinned.forEach(href=>addQuick(pinnedGrid,href));
 
-function updateStats(){
-document.getElementById('totalCount').textContent=cards.length;
-document.getElementById('favoriteCount').textContent=favorites.length;
-document.getElementById('pinnedCount').textContent=pinned.length;
+document.getElementById("recentSection").hidden=recent.length===0;
+document.getElementById("pinnedSection").hidden=pinned.length===0;
 }
 
 function filterCards(){
@@ -362,45 +397,88 @@ const q=search.value.toLowerCase().trim();
 let shown=0;
 
 cards.forEach(card=>{
-const href=card.getAttribute('href');
-const text=(card.dataset.search+' '+card.innerText).toLowerCase();
-
+const href=card.getAttribute("href");
+const text=(card.dataset.search+" "+card.innerText).toLowerCase();
 const categoryMatch=
-activeFilter==='all'||
-(activeFilter==='favorites'&&favorites.includes(href))||
-(activeFilter==='pinned'&&pinned.includes(href))||
+activeFilter==="all"||
+(activeFilter==="favorites"&&favorites.includes(href))||
+(activeFilter==="pinned"&&pinned.includes(href))||
 card.dataset.category===activeFilter;
-
-const searchMatch=text.includes(q);
-const visible=categoryMatch&&searchMatch;
-
+const visible=categoryMatch&&text.includes(q);
 card.parentElement.hidden=!visible;
 if(visible)shown++;
 });
 
-empty.style.display=shown===0?'block':'none';
-count.textContent='दिखाए जा रहे हैं: '+shown+' | Favorites: '+favorites.length+' | Pinned: '+pinned.length;
+empty.style.display=shown===0?"block":"none";
+count.textContent="दिखाए जा रहे हैं: "+shown+" | Favorites: "+favorites.length+" | Pinned: "+pinned.length;
 }
 
+cards.forEach(card=>{
+const wrap=document.createElement("div");
+wrap.className="card-wrap";
+card.parentNode.insertBefore(wrap,card);
+wrap.appendChild(card);
+
+const fav=document.createElement("button");
+fav.type="button";
+fav.className="fav-btn";
+fav.textContent="☆";
+wrap.appendChild(fav);
+
+const pin=document.createElement("button");
+pin.type="button";
+pin.className="pin-btn";
+pin.textContent="📍";
+wrap.appendChild(pin);
+
+fav.addEventListener("click",()=>{
+const href=card.getAttribute("href");
+favorites=favorites.includes(href)?
+favorites.filter(x=>x!==href):[...favorites,href];
+saveData();
+updateButtons(card);
+updateStats();
+filterCards();
+});
+
+pin.addEventListener("click",()=>{
+const href=card.getAttribute("href");
+pinned=pinned.includes(href)?
+pinned.filter(x=>x!==href):[...pinned,href];
+saveData();
+updateButtons(card);
+updateStats();
+renderQuickSections();
+filterCards();
+});
+
+card.addEventListener("click",()=>{
+recordRecent(card.getAttribute("href"));
+});
+
+updateButtons(card);
+});
+
 filters.forEach(btn=>{
-btn.addEventListener('click',()=>{
+btn.addEventListener("click",()=>{
 activeFilter=btn.dataset.filter;
-filters.forEach(b=>b.classList.toggle('active',b===btn));
+filters.forEach(b=>b.classList.toggle("active",b===btn));
 filterCards();
 });
 });
 
-search.addEventListener('input',filterCards);
+search.addEventListener("input",filterCards);
 
-document.getElementById('clearSearch').addEventListener('click',()=>{
-search.value='';
+document.getElementById("clearSearch").addEventListener("click",()=>{
+search.value="";
+activeFilter="all";
+filters.forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));
 filterCards();
 search.focus();
 });
 
-document.getElementById('clearRecent').addEventListener('click',()=>{
-if(!recent.length)return;
-if(confirm('क्या आप Recently Opened की पूरी हिस्ट्री हटाना चाहते हैं?')){
+document.getElementById("clearRecent").addEventListener("click",()=>{
+if(confirm("क्या आप Recently Opened की पूरी हिस्ट्री हटाना चाहते हैं?")){
 recent=[];
 saveData();
 renderQuickSections();
@@ -413,39 +491,23 @@ updateStats();
 filterCards();
 })();
 </script>
-  
+
 <script>
 (function(){
-  const panel=document.createElement('section');
-  panel.style.cssText='margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel)';
-  panel.innerHTML=`
-    <h2>📁 My All Files — Shared Storage</h2>
-    <p>Chat, Image, Video, Voice और Workspace की फाइलों के लिए एक जगह।</p>
-    <p id="myCloudStorageStatus">Cloud कनेक्शन जाँच रहे हैं...</p>
-    <p>
-      <a href="My-Files.html">📁 My All Files</a> |
-      <a href="Login.html">🔐 Login</a> |
-      <a href="AI-Workspace.html">🧠 Workspace</a>
-    </p>`;
-  const welcome=document.querySelector('.welcome');
-  if(welcome) welcome.insertAdjacentElement('afterend',panel);
+const panel=document.createElement("section");
+panel.style.cssText="margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel)";
+panel.innerHTML=`
+<h2>📁 My All Files — Shared Storage</h2>
+<p>Chat, Image, Video, Voice और Workspace की फाइलों के लिए एक जगह।</p>
+<p id="myCloudStorageStatus">Cloud कनेक्शन जाँच रहे हैं...</p>
+<p>
+<a href="My-Files.html">📁 My All Files</a> |
+<a href="Login.html">🔐 Login</a> |
+<a href="AI-Workspace.html">🧠 Workspace</a>
+</p>`;
+const welcome=document.querySelector(".welcome");
+if(welcome)welcome.insertAdjacentElement("afterend",panel);
 
-  function check(){
-    const status=document.getElementById('myCloudStorageStatus');
-    const cloud=window.MY_CLOUD;
-    if(!cloud || !cloud.ready){
-      status.textContent='Cloud setup उपलब्ध नहीं है।';
-    }else if(cloud.user){
-      status.textContent='✓ Cloud connected — Logged in';
-    }else{
-      status.textContent='Login required — Private Storage';
-    }
-  }
-  document.addEventListener('mycloud-ready',check);
-  check();
-})();
-</script>
-  
-</body>
-  </html>
-  
+function check(){
+const status=document.getElementById("myCloudStorageStatus");
+const
