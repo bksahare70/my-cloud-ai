@@ -32,7 +32,7 @@ footer{text-align:center;padding:22px;color:var(--muted)}
 <header>
 <h1>⚙️ <span data-i18n="title">Settings</span></h1>
 <p data-i18n="subtitle">अपनी पसंद के अनुसार MY CLOUD AI सेट करें।</p>
-<nav><a href="index.html">⌂ Home</a><a href="AI-Workspace.html">Workspace</a><a href="Profile.html">Profile</a><a href="My-Files.html">My Files</a><a href="Login.html">Login</a></nav>
+<nav><a href="index.html">⌂ Home</a><a href="AI-Workspace.html">Workspace</a><a href="Profile.html">Profile</a><a href="My-Files.html">My Files</a><a href="Login.html">Login</a><a href="MY-CLOUD-AI-MANUAL.html">📘 Manual</a></nav>
 </header>
 <main>
 <section class="panel">
@@ -50,6 +50,11 @@ footer{text-align:center;padding:22px;color:var(--muted)}
 <div class="row"><div><b data-i18n="language">Preferred Language</b><div class="muted" data-i18n="languageInfo">Settings पेज की भाषा चुनें।</div></div>
 <select id="language"><option value="hi">हिन्दी</option><option value="en">English</option></select></div>
 <p class="muted" data-i18n="languageNote">यह भाषा विकल्प Settings पेज पर लागू होता है। बाकी पेजों की भाषा अलग हो सकती है।</p>
+</section>
+<section class="panel">
+<h2>🛠️ Advanced Display & Navigation</h2>
+<p class="muted">Brightness, font style, gallery background, accent colour, floating/inline navigation, icon size और animation settings किसी भी पेज के नीचे दिए ⚙ Settings dock से बदलें।</p>
+<div class="actions"><button class="primary" id="mycloud-open-settings" type="button">Open All Display Settings</button><a href="MY-CLOUD-AI-MANUAL.html">📘 Read User Manual</a></div>
 </section>
 <section class="panel">
 <h2 data-i18n="dataTitle">💾 Preferences</h2>
@@ -130,5 +135,5 @@ applySettings();saveSettings();status.textContent=translations.hi.resetDone;
 };
 })();
 </script>
-</body>
+\n<script src="ui-enhancements.js" defer></script>\n</body>
 </html>

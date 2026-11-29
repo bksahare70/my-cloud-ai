@@ -1,0 +1,6 @@
+MY CLOUD AI Complete UI Upgrade
+Version: 2026.11.29
+Base: user-supplied my-cloud-ai-main archive
+New universal layer: ui-enhancements.js
+Manual: MY-CLOUD-AI-MANUAL.html
+All original archive files retained; active pages updated to load the shared UI layer.
