@@ -2,306 +2,176 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#14285a">
 <title>Login | MY CLOUD AI</title>
 <link rel="stylesheet" href="platform.css">
 <script src="config.js"></script>
 <script src="cloud-client.js" defer></script>
 <style>
-:root{
---bg:#f3f6fc;--panel:#fff;--ink:#17233d;
---muted:#64748b;--line:#dce5f2;--accent:#2563eb;
-}
-[data-theme="dark"]{
---bg:#0b1224;--panel:#121d35;--ink:#eef4ff;
---muted:#aab8d0;--line:#293957;--accent:#60a5fa;
-}
+:root{--bg:#f3f6fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--line:#dce5f2;--accent:#2563eb}
+[data-theme="dark"]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--line:#293957;--accent:#60a5fa}
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--ink);
-font:15px/1.6 system-ui,Arial,sans-serif;
-min-height:100vh;
-}
-header{
-padding:18px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);
-color:white;
-}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,Arial;min-height:100vh}
+header{padding:18px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
 .wrap{max-width:950px;margin:auto}
 header h1{margin:0;font-size:25px}
 nav{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
-nav a{
-color:white;text-decoration:none;padding:7px 11px;
-border:1px solid #ffffff55;border-radius:9px;
-}
-main{
-min-height:75vh;display:flex;justify-content:center;
-align-items:center;padding:22px 13px;
-}
-.panel{
-width:100%;max-width:440px;background:var(--panel);
-border:1px solid var(--line);border-radius:18px;
-padding:24px;box-shadow:0 10px 35px #00000012;
-}
+nav a{color:white;text-decoration:none;padding:7px 11px;border:1px solid #ffffff55;border-radius:9px}
+main{min-height:75vh;display:flex;justify-content:center;align-items:center;padding:22px 13px}
+.panel{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 35px #0001}
 h2{margin:0 0 5px;font-size:25px}
 .muted{color:var(--muted)}
 label{display:block;margin-top:15px;font-weight:600}
-input{
-width:100%;padding:13px;margin-top:6px;
-border:1px solid var(--line);border-radius:10px;
-background:var(--bg);color:var(--ink);font-size:16px;
-}
+input{width:100%;padding:13px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
 .password-row{display:flex;gap:7px;align-items:end}
 .password-row input{flex:1;min-width:0}
-.password-row button{margin-top:6px}
-button{
-border:0;border-radius:10px;padding:12px 15px;
-background:var(--accent);color:white;font-size:15px;
-font-weight:600;cursor:pointer;
-}
+button{border:0;border-radius:10px;padding:12px 15px;background:var(--accent);color:white;font-size:15px;font-weight:600;cursor:pointer}
 button:disabled{opacity:.6;cursor:not-allowed}
+.secondary{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .full{width:100%;margin-top:20px}
-.secondary{
-background:var(--bg);color:var(--ink);
-border:1px solid var(--line);
-}
-.linkbtn{
-background:none;color:var(--accent);
-padding:8px 0;font-weight:600;
-}
-#status{
-padding:12px;border-radius:10px;
-background:var(--bg);color:var(--muted);
-margin:16px 0;font-size:14px;
-overflow-wrap:anywhere;
-}
+.linkbtn{background:none;color:var(--accent);padding:8px 0}
+#status,#resetStatus{padding:12px;border-radius:10px;background:var(--bg);color:var(--muted);margin:16px 0;font-size:14px;overflow-wrap:anywhere}
 a{color:var(--accent)}
 footer{text-align:center;padding:18px;color:var(--muted)}
 [hidden]{display:none!important}
-@media(max-width:420px){
-.panel{padding:18px}
-}
+@media(max-width:420px){.panel{padding:18px}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="wrap">
+<header><div class="wrap">
 <h1>☁️ MY CLOUD AI</h1>
 <nav>
-<a href="index.html">Home</a>
-<a href="Signup.html">Signup</a>
-<a href="AI-Workspace.html">Workspace</a>
-<a href="Help.html">Help</a>
+<a href="index.html">Home</a><a href="Signup.html">Signup</a>
+<a href="AI-Workspace.html">Workspace</a><a href="Help.html">Help</a>
 <button id="theme" type="button" class="secondary">🌙 / ☀️</button>
 </nav>
-</div>
-</header>
+</div></header>
 
-<main>
-<section class="panel">
-
+<main><section class="panel">
 <div id="loginSection">
 <h2>Welcome Back! 👋</h2>
 <p class="muted">अपने MY CLOUD AI अकाउंट में लॉगिन करें।</p>
-
-<div id="status" role="status" aria-live="polite">
-Supabase Cloud से कनेक्शन का इंतजार है...
-</div>
-
+<div id="status" role="status" aria-live="polite">Cloud connection का इंतजार है...</div>
 <form id="loginForm">
 <label for="email">Email Address</label>
-<input id="email" type="email" required
-autocomplete="email" placeholder="अपना Email लिखें">
-
+<input id="email" type="email" required autocomplete="email" placeholder="अपना Email लिखें">
 <label for="password">Password</label>
 <div class="password-row">
-<input id="password" type="password" required
-autocomplete="current-password" placeholder="अपना Password लिखें">
+<input id="password" type="password" required autocomplete="current-password" placeholder="अपना Password लिखें">
 <button type="button" id="togglePassword" class="secondary">Show</button>
 </div>
-
 <button type="submit" id="loginBtn" class="full">Login करें</button>
 </form>
-
-<button type="button" id="forgotBtn" class="linkbtn">
-Forgot Password? पासवर्ड भूल गए?
-</button>
-
-<p>नया अकाउंट बनाना है?
-<a href="Signup.html">Signup करें</a>
-</p>
+<button type="button" id="forgotBtn" class="linkbtn">Forgot Password? पासवर्ड भूल गए?</button>
+<p>नया अकाउंट? <a href="Signup.html">Signup करें</a></p>
 <p><a href="index.html">← Home पर वापस जाएँ</a></p>
 </div>
 
 <div id="resetSection" hidden>
 <h2>नया Password बनाएँ</h2>
 <p class="muted">अपने अकाउंट के लिए नया Password सेट करें।</p>
-
-<div id="resetStatus" role="status" aria-live="polite">
-Recovery लिंक की पुष्टि की जा रही है...
-</div>
-
+<div id="resetStatus" role="status" aria-live="polite">Recovery लिंक की पुष्टि की जा रही है...</div>
 <form id="resetForm">
 <label for="newPassword">नया Password</label>
-<input id="newPassword" type="password" minlength="8"
-required autocomplete="new-password"
-placeholder="कम से कम 8 अक्षर">
-
+<input id="newPassword" type="password" minlength="8" required autocomplete="new-password">
 <label for="confirmPassword">Password दोबारा लिखें</label>
-<input id="confirmPassword" type="password" minlength="8"
-required autocomplete="new-password"
-placeholder="Password फिर से लिखें">
-
-<button type="submit" id="resetBtn" class="full">
-Password Update करें
-</button>
+<input id="confirmPassword" type="password" minlength="8" required autocomplete="new-password">
+<button type="submit" id="resetBtn" class="full">Password Update करें</button>
 </form>
 </div>
-
-</section>
-</main>
-
+</section></main>
 <footer>MY CLOUD AI © 2026</footer>
 
 <script>
-(function(){
+(()=>{
 const root=document.documentElement;
-const saved=localStorage.getItem('mycloud-theme');
-if(saved==='dark')root.dataset.theme='dark';
+const status=document.getElementById('status');
+const loginSection=document.getElementById('loginSection');
+const resetSection=document.getElementById('resetSection');
+const loginBtn=document.getElementById('loginBtn');
+let recoveryMode=false;
 
-document.getElementById('theme').addEventListener('click',()=>{
+try{if(localStorage.getItem('mycloud-theme')==='dark')root.dataset.theme='dark'}catch(e){}
+document.getElementById('theme').onclick=()=>{
 const dark=root.dataset.theme!=='dark';
 root.dataset.theme=dark?'dark':'light';
-localStorage.setItem('mycloud-theme',dark?'dark':'light');
-});
+try{localStorage.setItem('mycloud-theme',dark?'dark':'light')}catch(e){}
+};
 
-const statusBox=document.getElementById('status');
-const resetStatus=document.getElementById('resetStatus');
-const loginForm=document.getElementById('loginForm');
-const loginBtn=document.getElementById('loginBtn');
-const resetSection=document.getElementById('resetSection');
-const loginSection=document.getElementById('loginSection');
-
-function client(){
-return window.MY_CLOUD?.client||null;
-}
+const client=()=>window.MY_CLOUD?.client||null;
+const showRecovery=()=>{
+recoveryMode=true;loginSection.hidden=true;resetSection.hidden=false;
+document.getElementById('resetStatus').textContent='नया Password सेट करें।';
+};
 
 document.getElementById('togglePassword').onclick=()=>{
 const p=document.getElementById('password');
-const visible=p.type==='password';
-p.type=visible?'text':'password';
-document.getElementById('togglePassword').textContent=
-visible?'Hide':'Show';
+p.type=p.type==='password'?'text':'password';
+document.getElementById('togglePassword').textContent=p.type==='password'?'Show':'Hide';
 };
 
-document.addEventListener('mycloud-ready',()=>{
-statusBox.textContent='Cloud connection तैयार है। Login कर सकते हैं।';
+function ready(){
+const sb=client();
+if(!sb){status.textContent=window.MY_CLOUD?.error||'Cloud connection उपलब्ध नहीं है। Internet और Supabase setup जाँचें।';return}
+status.textContent='Cloud connection तैयार है। Login कर सकते हैं।';
+if(location.hash.includes('type=recovery'))showRecovery();
+else sb.auth.getSession().then(({data})=>{
+if(data?.session&&!recoveryMode)location.replace('My-Files.html');
+});
+}
+document.addEventListener('mycloud-ready',ready);
+document.addEventListener('mycloud-auth-change',e=>{
+if(e.detail?.event==='PASSWORD_RECOVERY')showRecovery();
 });
 
-loginForm.addEventListener('submit',async e=>{
+document.getElementById('loginForm').onsubmit=async e=>{
 e.preventDefault();
 const sb=client();
-if(!sb){
-statusBox.textContent='Cloud connection नहीं मिला। SETUP-GUIDE.txt में Supabase setup जाँचें।';
-return;
-}
-loginBtn.disabled=true;
-loginBtn.textContent='Login हो रहा है...';
-
+if(!sb){status.textContent='Cloud connection तैयार नहीं है।';return}
+loginBtn.disabled=true;loginBtn.textContent='Login हो रहा है...';
 try{
 const email=document.getElementById('email').value.trim();
 const password=document.getElementById('password').value;
 const {error}=await sb.auth.signInWithPassword({email,password});
 if(error)throw error;
-statusBox.textContent='Login सफल! My Files खोला जा रहा है...';
-location.href='My-Files.html';
-}catch(err){
-statusBox.textContent=err.message||'Login नहीं हो पाया।';
-loginBtn.disabled=false;
-loginBtn.textContent='Login करें';
-}
-});
+status.textContent='Login सफल! My Files खोला जा रहा है...';
+location.replace('My-Files.html');
+}catch(err){status.textContent=err.message||'Login नहीं हो पाया।'}
+finally{loginBtn.disabled=false;loginBtn.textContent='Login करें'}
+};
 
 document.getElementById('forgotBtn').onclick=async()=>{
 const sb=client();
 const email=document.getElementById('email').value.trim();
-
-if(!sb){
-statusBox.textContent='पहले Supabase Cloud connection तैयार होने दें।';
-return;
-}
-if(!email){
-statusBox.textContent='पहले Email Address लिखें।';
-document.getElementById('email').focus();
-return;
-}
-
-statusBox.textContent='Password recovery email भेजा जा रहा है...';
-
+if(!sb){status.textContent='Cloud connection तैयार नहीं है।';return}
+if(!email){status.textContent='पहले Email Address लिखें।';document.getElementById('email').focus();return}
+status.textContent='Recovery email भेजा जा रहा है...';
 try{
 const redirectTo=location.origin+location.pathname;
 const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo});
 if(error)throw error;
-statusBox.textContent='Recovery email भेजने की कोशिश की गई है। अपना Inbox और Spam folder जाँचें। Email में आए लिंक से वापस इस पेज पर आएँ।';
-}catch(err){
-statusBox.textContent=err.message||'Recovery email नहीं भेजा जा सका।';
-}
+status.textContent='यदि यह Email अकाउंट से जुड़ा है तो Recovery लिंक भेजा गया होगा। Inbox और Spam जाँचें।';
+}catch(err){status.textContent=err.message||'Recovery email नहीं भेजा जा सका।'}
 };
 
-document.getElementById('resetForm').addEventListener('submit',async e=>{
+document.getElementById('resetForm').onsubmit=async e=>{
 e.preventDefault();
-const sb=client();
-if(!sb){
-resetStatus.textContent='Cloud connection उपलब्ध नहीं है।';
-return;
-}
-
-const p1=document.getElementById('newPassword').value;
-const p2=document.getElementById('confirmPassword').value;
-if(p1.length<8){
-resetStatus.textContent='Password कम से कम 8 अक्षर का होना चाहिए।';
-return;
-}
-if(p1!==p2){
-resetStatus.textContent='दोनों Password एक जैसे नहीं हैं।';
-return;
-}
-
-const btn=document.getElementById('resetBtn');
-btn.disabled=true;
-btn.textContent='अपडेट हो रहा है...';
-
+const sb=client(),p1=document.getElementById('newPassword').value,p2=document.getElementById('confirmPassword').value;
+const box=document.getElementById('resetStatus'),btn=document.getElementById('resetBtn');
+if(!sb){box.textContent='Cloud connection उपलब्ध नहीं है।';return}
+if(p1.length<8){box.textContent='Password कम से कम 8 अक्षर का होना चाहिए।';return}
+if(p1!==p2){box.textContent='दोनों Password एक जैसे नहीं हैं।';return}
+btn.disabled=true;btn.textContent='अपडेट हो रहा है...';
 try{
 const {error}=await sb.auth.updateUser({password:p1});
 if(error)throw error;
-resetStatus.textContent='Password सफलतापूर्वक अपडेट हो गया। अब Login करें।';
+box.textContent='Password अपडेट हो गया। अब Login करें।';
 document.getElementById('resetForm').hidden=true;
-}catch(err){
-resetStatus.textContent=err.message||'Password अपडेट नहीं हो पाया।';
-btn.disabled=false;
-btn.textContent='Password Update करें';
-}
-});
+}catch(err){box.textContent=err.message||'Password अपडेट नहीं हो पाया।';btn.disabled=false;btn.textContent='Password Update करें'}
+};
 
-function showRecovery(){
-loginSection.hidden=true;
-resetSection.hidden=false;
-resetStatus.textContent='नया Password सेट करें।';
-}
-
-document.addEventListener('mycloud-ready',()=>{
-const sb=client();
-if(!sb)return;
-sb.auth.onAuthStateChange((event)=>{
-if(event==='PASSWORD_RECOVERY')showRecovery();
-});
-sb.auth.getSession().then(({data})=>{
-if(data?.session&&location.hash.includes('type=recovery')){
-showRecovery();
-}
-});
-});
+if(window.MY_CLOUD?.client)ready();
 })();
 </script>
 </body>
