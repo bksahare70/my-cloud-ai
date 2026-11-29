@@ -61,7 +61,15 @@ footer{text-align:center;padding:22px;color:var(--muted)}
 <div class="note">
 यहाँ दिए गए टूल बाहरी वेबसाइटों पर खुलेंगे। कुछ टूल मुफ्त सुविधाएँ देते हैं और कुछ में अकाउंट या paid plan की जरूरत हो सकती है।
 </div>
-
+<section class="note">
+<h2>🎨 Free Color Palette Studio</h2>
+<p>अपने डिजाइन के लिए पाँच रंग बनाएं।</p>
+<div id="designPalette" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px"></div>
+<button id="designPaletteGenerate" type="button">🎲 Generate Palette</button>
+<button id="designPaletteCopy" type="button">📋 Copy CSS</button>
+<button id="designPaletteDownload" type="button">⬇️ Download CSS</button>
+<p id="designPaletteStatus"></p>
+</section>
 <section>
 <h2>1. 🎨 Graphic Design Tools</h2>
 <div class="grid">
@@ -145,5 +153,65 @@ empty.hidden=!q||count>0;
 });
 })();
 </script>
+  <script>
+(function(){
+const box=document.getElementById("designPalette");
+if(!box)return;
+let colors=[];
+
+function css(){
+return ":root {\n"+
+colors.map((c,i)=>"  --color-"+(i+1)+": "+c+";").join("\n")+
+"\n}\n";
+}
+
+function generate(){
+colors=Array.from({length:5},()=>
+"#"+Math.floor(Math.random()*16777215)
+.toString(16).padStart(6,"0"));
+
+box.innerHTML="";
+colors.forEach(c=>{
+const b=document.createElement("button");
+b.type="button";
+b.textContent=c;
+b.style.cssText="background:"+c+";color:white;padding:22px 5px;border:1px solid #888;border-radius:9px";
+b.onclick=async()=>{
+try{
+await navigator.clipboard.writeText(c);
+document.getElementById("designPaletteStatus").textContent=c+" Copied";
+}catch(e){
+document.getElementById("designPaletteStatus").textContent=c;
+}
+};
+box.appendChild(b);
+});
+document.getElementById("designPaletteStatus").textContent="Palette तैयार है।";
+}
+
+document.getElementById("designPaletteGenerate").onclick=generate;
+
+document.getElementById("designPaletteCopy").onclick=async()=>{
+if(!colors.length)generate();
+try{
+await navigator.clipboard.writeText(css());
+document.getElementById("designPaletteStatus").textContent="CSS Copied";
+}catch(e){
+document.getElementById("designPaletteStatus").textContent=css();
+}
+};
+
+document.getElementById("designPaletteDownload").onclick=()=>{
+if(!colors.length)generate();
+const url=URL.createObjectURL(new Blob([css()],{type:"text/css"}));
+const a=document.createElement("a");
+a.href=url;
+a.download="my-cloud-color-palette.css";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+generate();
+})();
+  </script>
 </body>
 </html>
