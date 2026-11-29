@@ -10,42 +10,49 @@
 [data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--line:#293957;--accent:#60a5fa}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Arial}
-.wrap{max-width:950px;margin:auto;padding:14px}
+.wrap{max-width:1050px;margin:auto;padding:14px}
 header{padding:23px 17px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white;border-radius:15px}
-header h1{margin:0}
+header h1{margin:0;font-size:30px}
 header p{color:#e2eaff}
 nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 nav a{color:white;text-decoration:none;border:1px solid #ffffff66;border-radius:8px;padding:7px 10px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin:15px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:15px 0}
 .muted{color:var(--muted)}
 .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 input,select{padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
 input{flex:1;min-width:180px}
 button{padding:10px 13px;border:0;border-radius:9px;background:var(--accent);color:white;font:inherit;cursor:pointer}
 button.secondary{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.tool{padding:14px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
-.tool h3{margin:0 0 7px}
-.tool p{color:var(--muted);font-size:14px;min-height:42px}
-.tool a{display:inline-block;color:var(--accent);font-weight:650;text-decoration:none;margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}
+.tool{padding:14px;border:1px solid var(--line);border-radius:11px;background:var(--bg);display:flex;flex-direction:column}
+.tool h3{margin:8px 0 5px}
+.tool p{color:var(--muted);font-size:14px;flex:1}
+.tool a{display:block;text-align:center;background:var(--accent);color:white;padding:9px;border-radius:8px;text-decoration:none;margin-top:9px}
+.tag{display:inline-block;width:max-content;padding:4px 9px;border-radius:20px;background:var(--panel);font-size:12px;color:var(--muted)}
+.free{color:#16a34a}
+.paid{color:#d18a16}
 .item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--line)}
 .good{color:#16a34a;font-weight:700}
 .warn{color:#d18a16;font-weight:700}
+.notice{padding:12px;background:var(--bg);border-radius:10px;color:var(--muted)}
+.hidden{display:none!important}
 footer{text-align:center;color:var(--muted);padding:22px}
-.hidden{display:none}
+@media(max-width:480px){.wrap{padding:10px}header h1{font-size:25px}.panel{padding:13px}}
 </style>
 </head>
 <body>
 <div class="wrap">
+
 <header>
 <h1>🔌 Integration Center</h1>
-<p>MY CLOUD AI के लिए AI, Cloud और Developer Services का केंद्र।</p>
+<p>MY CLOUD AI के AI, Cloud और Developer Services का केंद्र।</p>
 <nav>
 <a href="index.html">⌂ Home</a>
 <a href="AI-Workspace.html">Workspace</a>
 <a href="Settings.html">Settings</a>
 <a href="Help.html">Help</a>
-<a href="Automation-Hub.html">Automation Hub</a>
+<a href="My-Files.html">My Files</a>
+<a href="Automation-Hub.html">Automation</a>
 </nav>
 </header>
 
@@ -54,26 +61,38 @@ footer{text-align:center;color:var(--muted);padding:22px}
 <h2>⚙️ Connection Diagnostics</h2>
 <button class="secondary" id="theme">🌙 / ☀️ Theme</button>
 </div>
-<p class="muted">ये Checks आपके Browser की Configuration जाँचते हैं। Green Status का अर्थ यह नहीं कि सभी Database Policies या API पूरी तरह काम कर रही हैं।</p>
+<p class="muted">यह Browser Configuration और Supabase Session की जाँच करता है। यह Database Policies या सभी API Permissions की पुष्टि नहीं करता।</p>
+
 <div class="item"><span>Supabase Project URL</span><span id="url">Checking...</span></div>
 <div class="item"><span>Public Browser Key</span><span id="key">Checking...</span></div>
 <div class="item"><span>Supabase JavaScript Client</span><span id="sdk">Checking...</span></div>
 <div class="item"><span>Signed-in Session</span><span id="auth">Checking...</span></div>
+<div class="item"><span>MY CLOUD Client</span><span id="client">Checking...</span></div>
+
 <button id="refresh">↻ Refresh Checks</button>
-<p id="diagnostic" class="muted" role="status"></p>
+<p id="diagnostic" class="muted" role="status" aria-live="polite"></p>
 </section>
 
 <section class="panel">
 <h2>🌐 Integration Directory</h2>
-<p class="muted">अपनी जरूरत के अनुसार External Services खोजें। किसी Service को खोलने के लिए Visit Website दबाएँ।</p>
+<p class="muted">अपनी जरूरत के अनुसार External Services खोजें। Website खोलने के लिए Visit Website दबाएँ।</p>
+
 <div class="row">
-<input id="search" placeholder="Search: Gemini, Supabase, GitHub...">
+<input id="search" type="search" placeholder="Search: Gemini, Supabase, GitHub...">
 <select id="category">
 <option value="all">All Categories</option>
 <option value="ai">AI Platforms</option>
 <option value="cloud">Cloud Storage</option>
 <option value="developer">Developer Tools</option>
 <option value="compute">GPU & Compute</option>
+<option value="media">Video & Audio</option>
+</select>
+</div>
+<div class="row" style="margin-top:10px">
+<select id="pricing">
+<option value="all">All Plans</option>
+<option value="free">Free / Limited</option>
+<option value="paid">Paid / Plan Dependent</option>
 </select>
 </div>
 <p id="count" class="muted"></p>
@@ -84,124 +103,165 @@ footer{text-align:center;color:var(--muted);padding:22px}
 <section class="panel">
 <h2>🔐 API Security Guide</h2>
 <ul>
-<li>Supabase की Publishable या Anon Key ही Browser में इस्तेमाल करें।</li>
+<li>Browser में केवल Supabase Publishable या Anon Key रखें।</li>
 <li>कभी भी Service Role Key HTML या JavaScript में न डालें।</li>
 <li>Private AI API Keys को Server-side Secrets में रखें।</li>
 <li>Database में सही Row Level Security (RLS) Policies लगाएँ।</li>
+<li>किसी बाहरी Service को जोड़ने से पहले उसकी Permissions जाँचें।</li>
 <li>External Providers के Free Plans की अपनी Limits होती हैं।</li>
 </ul>
 </section>
 
 <section class="panel">
 <h2>📌 Important Information</h2>
-<p class="muted">यह Integration Center Services की Directory और Browser Diagnostics उपलब्ध कराता है। यह अपने-आप नए API Connections, Backend Functions या Paid Services को Activate नहीं करता। हर Provider की Login, Pricing और Usage Limits अलग हैं।</p>
+<div class="notice">
+यह Integration Center External Services की Directory और Browser Diagnostics देता है। केवल Website खोलने से कोई API Connection Activate नहीं होता। किसी Service को वास्तव में जोड़ने के लिए अलग Configuration और Permissions जरूरी हो सकती हैं।
+<br><br>
+MY CLOUD AI अपना GPU Server या सभी External Services की Paid API उपलब्ध नहीं कराता। Free / Paid सुविधाएँ संबंधित Provider के नियमों पर निर्भर हैं।
+</div>
 </section>
 
 <footer>MY CLOUD AI • Integration Center</footer>
 </div>
 
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="cloud-client.js"></script>
+
 <script>
 (()=>{
+'use strict';
 const $=id=>document.getElementById(id);
 
-const tools=[
-{name:'Google AI Studio',category:'ai',description:'Gemini Models और AI API Development.',url:'https://aistudio.google.com/'},
-{name:'Hugging Face',category:'ai',description:'Open Source AI Models और Demos.',url:'https://huggingface.co/'},
-{name:'Google Gemini',category:'ai',description:'AI Chat और Research Platform.',url:'https://gemini.google.com/'},
-{name:'OpenAI',category:'ai',description:'AI Models और Developer Platform.',url:'https://platform.openai.com/'},
-{name:'Groq',category:'ai',description:'Fast AI Inference Platform.',url:'https://console.groq.com/'},
-{name:'Cloudflare AI',category:'ai',description:'AI और Serverless Developer Services.',url:'https://developers.cloudflare.com/workers-ai/'},
+const services=[
+{name:'Google AI Studio',category:'ai',pricing:'free',description:'Gemini Models और AI API Development.',url:'https://aistudio.google.com/'},
+{name:'Hugging Face',category:'ai',pricing:'free',description:'Open Source AI Models और Demos.',url:'https://huggingface.co/'},
+{name:'Google Gemini',category:'ai',pricing:'free',description:'AI Chat और Research Platform.',url:'https://gemini.google.com/'},
+{name:'OpenAI Platform',category:'ai',pricing:'paid',description:'AI Models और Developer API Platform.',url:'https://platform.openai.com/'},
+{name:'Groq',category:'ai',pricing:'free',description:'AI Inference Platform और Developer API.',url:'https://console.groq.com/'},
+{name:'Cloudflare AI',category:'ai',pricing:'free',description:'AI और Serverless Developer Services.',url:'https://developers.cloudflare.com/workers-ai/'},
 
-{name:'Supabase',category:'cloud',description:'Database, Authentication और File Storage.',url:'https://supabase.com/dashboard'},
-{name:'Google Drive',category:'cloud',description:'Cloud File Storage और Sharing.',url:'https://drive.google.com/'},
-{name:'Dropbox',category:'cloud',description:'Online File Storage.',url:'https://www.dropbox.com/'},
-{name:'OneDrive',category:'cloud',description:'Microsoft Cloud Storage.',url:'https://onedrive.live.com/'},
-{name:'Cloudflare',category:'cloud',description:'DNS, CDN और Cloud Services.',url:'https://dash.cloudflare.com/'},
+{name:'Supabase',category:'cloud',pricing:'free',description:'Database, Authentication और File Storage.',url:'https://supabase.com/dashboard'},
+{name:'Google Drive',category:'cloud',pricing:'free',description:'Cloud File Storage और Sharing.',url:'https://drive.google.com/'},
+{name:'Dropbox',category:'cloud',pricing:'free',description:'Online File Storage और Paid Plans.',url:'https://www.dropbox.com/'},
+{name:'OneDrive',category:'cloud',pricing:'free',description:'Microsoft Cloud Storage.',url:'https://onedrive.live.com/'},
+{name:'Cloudflare',category:'cloud',pricing:'free',description:'DNS, CDN और Cloud Services.',url:'https://dash.cloudflare.com/'},
 
-{name:'GitHub',category:'developer',description:'Code Hosting और Version Control.',url:'https://github.com/'},
-{name:'GitHub Pages',category:'developer',description:'Free Static Website Hosting.',url:'https://pages.github.com/'},
-{name:'Netlify',category:'developer',description:'Website Hosting और Deployment.',url:'https://www.netlify.com/'},
-{name:'Vercel',category:'developer',description:'Frontend Deployment Platform.',url:'https://vercel.com/'},
-{name:'CodePen',category:'developer',description:'Online HTML, CSS और JavaScript Editor.',url:'https://codepen.io/'},
-{name:'Replit',category:'developer',description:'Online Coding और Development.',url:'https://replit.com/'},
+{name:'GitHub',category:'developer',pricing:'free',description:'Code Hosting और Version Control.',url:'https://github.com/'},
+{name:'GitHub Pages',category:'developer',pricing:'free',description:'Static Website Hosting.',url:'https://pages.github.com/'},
+{name:'Netlify',category:'developer',pricing:'free',description:'Website Hosting और Deployment.',url:'https://www.netlify.com/'},
+{name:'Vercel',category:'developer',pricing:'free',description:'Frontend Deployment Platform.',url:'https://vercel.com/'},
+{name:'CodePen',category:'developer',pricing:'free',description:'Online HTML, CSS और JavaScript Editor.',url:'https://codepen.io/'},
+{name:'Replit',category:'developer',pricing:'free',description:'Online Coding और Development; Plans vary.',url:'https://replit.com/'},
 
-{name:'Google Colab',category:'compute',description:'Python Notebooks और उपलब्ध GPU Resources.',url:'https://colab.research.google.com/'},
-{name:'Kaggle',category:'compute',description:'Datasets, Notebooks और Compute Resources.',url:'https://www.kaggle.com/'},
-{name:'Lightning AI',category:'compute',description:'AI Development और Compute Platform.',url:'https://lightning.ai/'}
+{name:'Google Colab',category:'compute',pricing:'free',description:'Python Notebooks और उपलब्धता के अनुसार GPU.',url:'https://colab.research.google.com/'},
+{name:'Kaggle',category:'compute',pricing:'free',description:'Datasets, Notebooks और सीमित Compute Resources.',url:'https://www.kaggle.com/code'},
+{name:'Lightning AI',category:'compute',pricing:'paid',description:'AI Development और Compute Platform.',url:'https://lightning.ai/'},
+{name:'RunPod',category:'compute',pricing:'paid',description:'GPU Server Rental और AI Workloads.',url:'https://www.runpod.io/'},
+{name:'Modal',category:'compute',pricing:'paid',description:'Cloud GPU Workloads और AI Applications.',url:'https://modal.com/'},
+
+{name:'CapCut',category:'media',pricing:'free',description:'Video Editing और Templates; कुछ सुविधाएँ Paid हो सकती हैं.',url:'https://www.capcut.com/'},
+{name:'Canva',category:'media',pricing:'free',description:'Graphic Design और Video Editing; Pro सुविधाएँ Paid.',url:'https://www.canva.com/'},
+{name:'VEED',category:'media',pricing:'free',description:'Online Video Editing; Free Plan की सीमाएँ हैं.',url:'https://www.veed.io/'},
+{name:'Adobe Express',category:'media',pricing:'free',description:'Design और Video Tools; Premium सुविधाएँ Paid.',url:'https://www.adobe.com/express/'}
 ];
 
 function render(){
-const q=$('search').value.toLowerCase().trim();
-const cat=$('category').value;
-const filtered=tools.filter(t=>(cat==='all'||t.category===cat)&&(t.name+' '+t.description).toLowerCase().includes(q));
-$('directory').innerHTML='';
-filtered.forEach(t=>{
-const card=document.createElement('div');
-card.className='tool';
-const h=document.createElement('h3');
-h.textContent=t.name;
-const p=document.createElement('p');
-p.textContent=t.description;
-const a=document.createElement('a');
-a.href=t.url;
-a.target='_blank';
-a.rel='noopener noreferrer';
-a.textContent='Visit Website ↗';
-card.append(h,p,a);
-$('directory').append(card);
-});
-$('count').textContent=filtered.length+' Services दिखाई जा रही हैं।';
-$('empty').classList.toggle('hidden',filtered.length!==0);
+ const q=$('search').value.toLowerCase().trim();
+ const cat=$('category').value;
+ const price=$('pricing').value;
+
+ const filtered=services.filter(s=>{
+  const text=(s.name+' '+s.description).toLowerCase();
+  return (cat==='all'||s.category===cat)&&
+         (price==='all'||s.pricing===price)&&
+         text.includes(q);
+ });
+
+ const root=$('directory');
+ root.replaceChildren();
+
+ filtered.forEach(s=>{
+  const card=document.createElement('article');
+  card.className='tool';
+
+  const tag=document.createElement('span');
+  tag.className='tag '+(s.pricing==='free'?'free':'paid');
+  tag.textContent=s.pricing==='free'?'Free / Limited':'Paid / Plan Dependent';
+
+  const h=document.createElement('h3');
+  h.textContent=s.name;
+
+  const p=document.createElement('p');
+  p.textContent=s.description;
+
+  const a=document.createElement('a');
+  a.href=s.url;
+  a.target='_blank';
+  a.rel='noopener noreferrer';
+  a.textContent='Visit Website ↗';
+
+  card.append(tag,h,p,a);
+  root.append(card);
+ });
+
+ $('count').textContent=filtered.length+' Services दिखाई जा रही हैं।';
+ $('empty').classList.toggle('hidden',filtered.length!==0);
 }
 
 $('search').addEventListener('input',render);
 $('category').addEventListener('change',render);
+$('pricing').addEventListener('change',render);
 
-function setStatus(id,ok,yes,no){
-$(id).textContent=ok?yes:no;
-$(id).className=ok?'good':'warn';
+function status(id,ok,yes,no){
+ $(id).textContent=ok?yes:no;
+ $(id).className=ok?'good':'warn';
 }
 
 async function check(){
-$('diagnostic').textContent='Checking...';
-const c=window.MY_CLOUD_CONFIG||{};
-const url=!!(c.supabaseUrl&&!c.supabaseUrl.includes('YOUR-PROJECT'));
-const key=!!(c.supabaseAnonKey&&!c.supabaseAnonKey.includes('YOUR_SUPABASE'));
-const sdk=!!(window.supabase&&window.supabase.createClient);
+ $('diagnostic').textContent='Checking...';
 
-setStatus('url',url,url?'Configured':'Missing','Not configured');
-setStatus('key',key,key?'Present':'Missing','Not configured');
-setStatus('sdk',sdk,sdk?'Library loaded':'Missing','Unavailable');
+ const cfg=window.MY_CLOUD_CONFIG||{};
+ const validUrl=!!(cfg.supabaseUrl&&/^https:\/\/.+\.supabase\.co$/.test(cfg.supabaseUrl));
+ const validKey=!!(cfg.supabaseAnonKey&&cfg.supabaseAnonKey.length>15);
 
-let signed=false;
-if(url&&key&&sdk){
-try{
-const client=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey);
-const result=await client.auth.getSession();
-signed=!!(result.data&&result.data.session);
-}catch(e){}
-}
-setStatus('auth',signed,signed?'Signed in':'No active session','No active session');
-$('diagnostic').textContent='Checks complete. Database Policies और API Permissions अलग से जाँचें।';
+ status('url',validUrl, 'Configured','Missing / Invalid');
+ status('key',validKey,'Present','Missing / Invalid');
+
+ const sdk=!!(window.supabase&&window.supabase.createClient);
+ status('sdk',sdk,'Library loaded','Not loaded');
+
+ const mc=window.MY_CLOUD;
+ status('client',!!(mc&&mc.client),'Initialized','Not initialized');
+
+ let signed=false;
+ try{
+  if(mc&&mc.client){
+   const result=await mc.client.auth.getSession();
+   signed=!!(result.data&&result.data.session);
+  }
+ }catch(e){}
+
+ status('auth',signed,'Signed in','No active session');
+ $('diagnostic').textContent='Checks complete. Green status भी Database Policies और API Permissions की गारंटी नहीं है।';
 }
 
 $('refresh').onclick=check;
 
-function applyTheme(){
-const saved=localStorage.getItem('mycloud-theme');
-document.documentElement.dataset.theme=saved==='dark'?'dark':'light';
+function setTheme(dark){
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ try{localStorage.setItem('mycloud-theme',dark?'dark':'light')}catch(e){}
 }
-$('theme').onclick=()=>{
-const dark=document.documentElement.dataset.theme!=='dark';
-document.documentElement.dataset.theme=dark?'dark':'light';
-try{localStorage.setItem('mycloud-theme',dark?'dark':'light')}catch(e){}
-};
+$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme!=='dark');
 
-try{applyTheme()}catch(e){}
+try{
+ setTheme(localStorage.getItem('mycloud-theme')==='dark');
+}catch(e){setTheme(false)}
+
 render();
 check();
+
+document.addEventListener('mycloud-ready',check);
+document.addEventListener('mycloud-auth-change',check);
 })();
 </script>
 </body>
