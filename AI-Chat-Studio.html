@@ -457,7 +457,18 @@ headers:{
 "Content-Type":"application/json",
 "apikey":config.supabaseAnonKey
 },
-body:JSON.stringify({message})
+body:JSON.stringify({
+message:(()=>{
+const activeSession=currentSession();
+const prior=(activeSession?.messages||[]).slice(0,-1).slice(-8);
+if(!prior.length)return message;
+const transcript=prior.map(item=>{
+const role=item.type==="user"?"User":"Assistant";
+return role+": "+String(item.text||"").slice(0,1800);
+}).join("\n\n");
+return "Continue this conversation using the recent context below. Reply to the latest user message.\n\nRecent conversation:\n"+transcript+"\n\nLatest user message:\n"+message;
+})()
+})
 });
 
 let data;
