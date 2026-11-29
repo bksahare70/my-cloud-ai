@@ -20,7 +20,7 @@ main{padding:20px 14px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 input{flex:1;min-width:180px;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);font-size:15px}
 button{cursor:pointer}
-.toolbar button,.filter-btn{padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.toolbar button,.filter-btn,.clear-btn{padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
 .filter-btn.active{background:var(--accent);color:white;border-color:var(--accent)}
 .welcome{padding:20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:22px}
@@ -32,13 +32,25 @@ section{margin:24px 0}
 .section-title{font-size:21px;margin:0 0 13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .card-wrap{position:relative;min-width:0}
-.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;padding-right:48px;color:var(--ink);text-decoration:none;min-height:105px;transition:.15s}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;padding-right:82px;color:var(--ink);text-decoration:none;min-height:105px;transition:.15s}
 .card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .card b{display:block;font-size:16px;margin-bottom:5px}
 .card small{color:var(--muted)}
 .card .emoji{font-size:23px;display:block;margin-bottom:6px}
-.fav-btn{position:absolute;right:10px;top:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:19px;width:34px;height:34px}
+.fav-btn,.pin-btn{position:absolute;top:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:18px;width:32px;height:32px}
+.fav-btn{right:10px}
+.pin-btn{right:47px}
 .fav-btn.selected{color:#e5a000}
+.pin-btn.selected{color:#2563eb}
+.quick-card{display:block;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;min-width:0}
+.quick-card b{display:block}
+.quick-card small{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;text-align:center}
+.stat strong{display:block;font-size:25px;color:var(--accent)}
+.stat span{font-size:13px;color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.section-head .section-title{margin:0}
 .note{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;color:var(--muted)}
 #empty{display:none;text-align:center;padding:25px;color:var(--muted);background:var(--panel);border-radius:12px}
 #resultCount{color:var(--muted);margin:8px 0}
@@ -48,10 +60,15 @@ a{color:var(--accent)}
 @media(max-width:480px){
 main{padding:15px 11px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.card{padding:11px;padding-right:40px;min-height:110px}
+.card{padding:11px;padding-right:75px;min-height:110px}
 .card b{font-size:14px}.card small{font-size:12px}
-.fav-btn{right:6px;top:6px;width:30px;height:30px;font-size:17px}
+.fav-btn,.pin-btn{top:6px;width:29px;height:29px;font-size:16px}
+.fav-btn{right:5px}.pin-btn{right:38px}
 .welcome{padding:15px}
+.stats{gap:7px}
+.stat{padding:10px 5px}
+.stat strong{font-size:21px}
+.stat span{font-size:11px}
 }
 </style>
 </head>
@@ -77,6 +94,12 @@ main{padding:15px 11px}
 <button id="clearSearch" type="button">Clear</button>
 </div>
 
+<div class="stats">
+<div class="stat"><strong id="totalCount">0</strong><span>सभी Studios</span></div>
+<div class="stat"><strong id="favoriteCount">0</strong><span>⭐ Favorites</span></div>
+<div class="stat"><strong id="pinnedCount">0</strong><span>📌 Pinned</span></div>
+</div>
+
 <div class="filters" id="filters">
 <button class="filter-btn active" data-filter="all">सभी</button>
 <button class="filter-btn" data-filter="creative">🎨 Creative</button>
@@ -84,6 +107,7 @@ main{padding:15px 11px}
 <button class="filter-btn" data-filter="personal">🧠 Personal Tools</button>
 <button class="filter-btn" data-filter="support">🔐 Account & Support</button>
 <button class="filter-btn" data-filter="favorites">⭐ Favorites</button>
+<button class="filter-btn" data-filter="pinned">📌 Pinned</button>
 </div>
 
 <div id="resultCount"></div>
@@ -96,6 +120,19 @@ main{padding:15px 11px}
 <a class="action" href="AI-Chat-Studio.html">Start AI Chat →</a>
 </div>
 </div>
+
+<section id="recentSection" hidden>
+<div class="section-head">
+<h2 class="section-title">🕘 Recently Opened</h2>
+<button class="clear-btn" id="clearRecent" type="button">🗑️ Clear Recent</button>
+</div>
+<div class="grid" id="recentGrid"></div>
+</section>
+
+<section id="pinnedSection" hidden>
+<h2 class="section-title">📌 Pinned Studios</h2>
+<div class="grid" id="pinnedGrid"></div>
+</section>
 
 <section>
 <h2 class="section-title">✨ AI Creative Studios</h2>
@@ -183,8 +220,44 @@ const search=document.getElementById('search');
 const empty=document.getElementById('empty');
 const count=document.getElementById('resultCount');
 const filters=[...document.querySelectorAll('.filter-btn')];
+
 let activeFilter='all';
-let favorites=JSON.parse(localStorage.getItem('mycloud-dashboard-favorites')||'[]');
+
+function readList(key){
+try{
+const value=JSON.parse(localStorage.getItem(key)||'[]');
+return Array.isArray(value)?value:[];
+}catch(e){return [];}
+}
+
+let favorites=readList('mycloud-dashboard-favorites');
+let pinned=readList('mycloud-dashboard-pinned');
+let recent=readList('mycloud-dashboard-recent');
+
+function saveData(){
+localStorage.setItem('mycloud-dashboard-favorites',JSON.stringify(favorites));
+localStorage.setItem('mycloud-dashboard-pinned',JSON.stringify(pinned));
+localStorage.setItem('mycloud-dashboard-recent',JSON.stringify(recent));
+}
+
+function cardInfo(href){
+const card=cards.find(c=>c.getAttribute('href')===href);
+if(!card)return null;
+return {
+href:href,
+title:card.querySelector('b')?.textContent||href,
+description:card.querySelector('small')?.textContent||'',
+emoji:card.querySelector('.emoji')?.textContent||'✨'
+};
+}
+
+function recordRecent(href){
+recent=recent.filter(x=>x!==href);
+recent.unshift(href);
+recent=recent.slice(0,8);
+saveData();
+renderQuickSections();
+}
 
 cards.forEach(card=>{
 const wrap=document.createElement('div');
@@ -192,46 +265,116 @@ wrap.className='card-wrap';
 card.parentNode.insertBefore(wrap,card);
 wrap.appendChild(card);
 
-const btn=document.createElement('button');
-btn.type='button';
-btn.className='fav-btn';
-btn.setAttribute('aria-label','Toggle favorite');
-wrap.appendChild(btn);
+const fav=document.createElement('button');
+fav.type='button';
+fav.className='fav-btn';
+fav.setAttribute('aria-label','Toggle favorite');
+wrap.appendChild(fav);
 
-function updateButton(){
-const isFav=favorites.includes(card.getAttribute('href'));
-btn.textContent=isFav?'★':'☆';
-btn.classList.toggle('selected',isFav);
-}
-updateButton();
+const pin=document.createElement('button');
+pin.type='button';
+pin.className='pin-btn';
+pin.setAttribute('aria-label','Pin or unpin studio');
+wrap.appendChild(pin);
 
-btn.addEventListener('click',()=>{
+function updateButtons(){
 const href=card.getAttribute('href');
-if(favorites.includes(href)){
-favorites=favorites.filter(x=>x!==href);
-}else{
-favorites.push(href);
+const isFav=favorites.includes(href);
+const isPinned=pinned.includes(href);
+fav.textContent=isFav?'★':'☆';
+fav.classList.toggle('selected',isFav);
+pin.textContent=isPinned?'📌':'📍';
+pin.classList.toggle('selected',isPinned);
 }
-localStorage.setItem('mycloud-dashboard-favorites',JSON.stringify(favorites));
-updateButton();
+
+fav.addEventListener('click',()=>{
+const href=card.getAttribute('href');
+favorites=favorites.includes(href)?favorites.filter(x=>x!==href):[...favorites,href];
+saveData();
+updateButtons();
 filterCards();
+updateStats();
 });
+
+pin.addEventListener('click',()=>{
+const href=card.getAttribute('href');
+pinned=pinned.includes(href)?pinned.filter(x=>x!==href):[...pinned,href];
+saveData();
+updateButtons();
+filterCards();
+renderQuickSections();
+updateStats();
 });
+
+card.addEventListener('click',()=>{
+recordRecent(card.getAttribute('href'));
+});
+
+updateButtons();
+});
+
+function renderQuickSections(){
+const recentGrid=document.getElementById('recentGrid');
+const pinnedGrid=document.getElementById('pinnedGrid');
+recentGrid.innerHTML='';
+pinnedGrid.innerHTML='';
+
+const validRecent=recent.filter(x=>cardInfo(x));
+const validPinned=pinned.filter(x=>cardInfo(x));
+
+validRecent.forEach(href=>{
+const info=cardInfo(href);
+const a=document.createElement('a');
+a.className='quick-card';
+a.href=info.href;
+a.innerHTML='<b>'+info.emoji+' '+info.title+'</b><small>'+info.description+'</small>';
+a.addEventListener('click',()=>recordRecent(href));
+recentGrid.appendChild(a);
+});
+
+validPinned.forEach(href=>{
+const info=cardInfo(href);
+const a=document.createElement('a');
+a.className='quick-card';
+a.href=info.href;
+a.innerHTML='<b>'+info.emoji+' '+info.title+'</b><small>'+info.description+'</small>';
+a.addEventListener('click',()=>recordRecent(href));
+pinnedGrid.appendChild(a);
+});
+
+document.getElementById('recentSection').hidden=validRecent.length===0;
+document.getElementById('pinnedSection').hidden=validPinned.length===0;
+}
+
+function updateStats(){
+document.getElementById('totalCount').textContent=cards.length;
+document.getElementById('favoriteCount').textContent=favorites.length;
+document.getElementById('pinnedCount').textContent=pinned.length;
+}
 
 function filterCards(){
 const q=search.value.toLowerCase().trim();
 let shown=0;
+
 cards.forEach(card=>{
+const href=card.getAttribute('href');
 const text=(card.dataset.search+' '+card.innerText).toLowerCase();
-const categoryMatch=activeFilter==='all'||
-(activeFilter==='favorites'?favorites.includes(card.getAttribute('href')):card.dataset.category===activeFilter);
+
+const categoryMatch=
+activeFilter==='all'||
+(activeFilter==='favorites'&&favorites.includes(href))||
+(activeFilter==='pinned'&&pinned.includes(href))||
+card.dataset.category===activeFilter;
+
 const searchMatch=text.includes(q);
 const visible=categoryMatch&&searchMatch;
+
 card.parentElement.hidden=!visible;
 if(visible)shown++;
 });
+
 empty.style.display=shown===0?'block':'none';
-count.textContent='दिखाए जा रहे हैं: '+shown+' | Favorites: '+favorites.length;
+count.textContent='दिखाए जा रहे हैं: '+shown+' | Favorites: '+favorites.length+' | Pinned: '+pinned.length;
 }
 
 filters.forEach(btn=>{
@@ -241,12 +384,27 @@ filters.forEach(b=>b.classList.toggle('active',b===btn));
 filterCards();
 });
 });
+
 search.addEventListener('input',filterCards);
+
 document.getElementById('clearSearch').addEventListener('click',()=>{
 search.value='';
 filterCards();
 search.focus();
 });
+
+document.getElementById('clearRecent').addEventListener('click',()=>{
+if(!recent.length)return;
+if(confirm('क्या आप Recently Opened की पूरी हिस्ट्री हटाना चाहते हैं?')){
+recent=[];
+saveData();
+renderQuickSections();
+}
+});
+
+saveData();
+renderQuickSections();
+updateStats();
 filterCards();
 })();
 </script>
