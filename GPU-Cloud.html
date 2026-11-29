@@ -2,163 +2,173 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14285a">
 <title>GPU Cloud | MY CLOUD AI</title>
-<link rel="stylesheet" href="platform.css">
 <style>
-:root{--bg:#f3f6fc;--card:#fff;--text:#172033;--muted:#657187;--accent:#635bdb;--line:#e1e6ef}
-body.dark{--bg:#101522;--card:#1b2435;--text:#edf2ff;--muted:#aab5c8;--line:#344056}
+:root{--bg:#f1f5fb;--card:#fff;--ink:#17233d;--muted:#64748b;--line:#dce5f2;--accent:#315eea}
+[data-theme=dark]{--bg:#0b1224;--card:#121d35;--ink:#eef4ff;--muted:#aab8d0;--line:#293957;--accent:#7094ff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
-header{padding:20px;background:var(--card);border-bottom:1px solid var(--line)}
-header h1{margin:0 0 14px}
-nav{display:flex;gap:16px;flex-wrap:wrap}
-a{color:var(--accent);text-decoration:none}
-nav a{font-weight:bold}
-main{max-width:1050px;margin:22px auto;padding:0 14px}
-.hero,.panel,.gpu-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-.notice{background:var(--bg);padding:12px;border-radius:10px;color:var(--muted);line-height:1.6}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-input,select,button{padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Arial}
+.wrap{max-width:1050px;margin:auto;padding:14px}
+header{padding:22px;border-radius:15px;background:linear-gradient(120deg,#111a39,#1856b8,#5424a8);color:white}
+header h1{margin:0;font-size:30px}
+header p{color:#e2eaff}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+nav a{color:white;text-decoration:none;border:1px solid #ffffff66;padding:7px 10px;border-radius:8px}
+.panel,.gpu-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:15px 0}
+.controls{display:flex;gap:9px;flex-wrap:wrap}
+input,select{padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
 input{flex:1;min-width:180px}
-button{cursor:pointer}
-.primary{background:var(--accent);color:white;border:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.gpu-card h3{margin-top:0}
-.tag{display:inline-block;background:var(--bg);padding:5px 9px;border-radius:20px;font-size:12px;color:var(--muted)}
-.open{display:inline-block;margin-top:12px;background:var(--accent);color:white;padding:10px 14px;border-radius:8px}
-.muted{color:var(--muted);line-height:1.6}
+button{padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:var(--accent);color:white;font:inherit;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}
+.gpu-card{margin:0;display:flex;flex-direction:column}
+.gpu-card h3{margin:0 0 8px}
+.gpu-card p{color:var(--muted);flex:1}
+.tag{display:inline-block;width:max-content;padding:4px 9px;border-radius:20px;background:var(--bg);color:var(--muted);font-size:12px}
+.free{color:#16834b}
+.paid{color:#c47b13}
+.open{display:block;text-align:center;margin-top:12px;padding:10px;background:var(--accent);color:white;text-decoration:none;border-radius:9px}
+.muted{color:var(--muted)}
+.notice{padding:12px;background:var(--bg);border-radius:10px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);padding:22px}
+@media(max-width:480px){header h1{font-size:25px}.wrap{padding:10px}.panel{padding:13px}}
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
 <h1>⚡ GPU Cloud</h1>
+<p>AI और Machine Learning के लिए Cloud GPU Platforms</p>
 <nav>
-<a href="index.html">Dashboard</a>
+<a href="index.html">⌂ Dashboard</a>
 <a href="Cloud-Notebook.html">Notebooks</a>
 <a href="My-Files.html">My Files</a>
 <a href="AI-Workspace.html">Workspace</a>
+<a href="Automation-Hub.html">Automation</a>
 </nav>
 </header>
 
-<main>
-<section class="hero">
-<h2>Cloud GPU Platforms</h2>
-<p>AI और Machine Learning के लिए Cloud GPU Platforms खोजें।</p>
-<p class="notice">ध्यान दें: MY CLOUD AI अपना GPU सर्वर नहीं देता। Free GPU की उपलब्धता, समय सीमा और कीमत संबंधित कंपनी तय करती है। कुछ सेवाओं में भुगतान जरूरी हो सकता है।</p>
-<button class="primary" id="themeBtn">🌙 Dark / Light Theme</button>
-</section>
-
 <section class="panel">
-<h2>GPU Platform खोजें</h2>
+<h2>🔍 GPU Platform खोजें</h2>
 <div class="controls">
-<input id="search" type="search" placeholder="Platform खोजें...">
+<input id="search" type="search" placeholder="Platform का नाम खोजें...">
 <select id="category">
-<option value="all">सभी Categories</option>
+<option value="all">सभी Platforms</option>
 <option value="free">Free / Limited</option>
+<option value="paid">Paid</option>
+<option value="notebook">Notebook</option>
 <option value="cloud">Cloud GPU</option>
-<option value="ai">AI Development</option>
 </select>
+<button id="themeBtn">🌙 / ☀️ Theme</button>
 </div>
-<div class="muted" id="count"></div>
+<p class="muted" id="count" aria-live="polite"></p>
 </section>
 
 <section class="grid" id="platforms">
-<article class="gpu-card" data-category="free ai">
-<h3>Google Colab</h3><span class="tag">Free / Paid options</span>
-<p class="muted">Python notebooks और उपलब्धता के अनुसार GPU runtime।</p>
+<article class="gpu-card" data-category="free notebook" data-search="google colab python notebook gpu">
+<h3>Google Colab</h3>
+<span class="tag free">Free / Paid options</span>
+<p>Python notebooks और उपलब्धता के अनुसार GPU runtime।</p>
 <a class="open" href="https://colab.research.google.com/" target="_blank" rel="noopener">Open Platform ↗</a>
 </article>
 
-<article class="gpu-card" data-category="free ai">
-<h3>Kaggle Notebooks</h3><span class="tag">Free quotas</span>
-<p class="muted">Datasets, Machine Learning और सीमित GPU sessions।</p>
+<article class="gpu-card" data-category="free notebook" data-search="kaggle notebooks machine learning gpu">
+<h3>Kaggle Notebooks</h3>
+<span class="tag free">Free quotas</span>
+<p>Datasets, Machine Learning और सीमित GPU sessions।</p>
 <a class="open" href="https://www.kaggle.com/code" target="_blank" rel="noopener">Open Platform ↗</a>
 </article>
 
-<article class="gpu-card" data-category="free ai">
-<h3>Hugging Face Spaces</h3><span class="tag">Free / Paid options</span>
-<p class="muted">AI demos और machine learning applications deploy करें।</p>
+<article class="gpu-card" data-category="free cloud" data-search="hugging face spaces ai models demo">
+<h3>Hugging Face Spaces</h3>
+<span class="tag free">Free / Paid options</span>
+<p>AI demos और Machine Learning applications deploy करें।</p>
 <a class="open" href="https://huggingface.co/spaces" target="_blank" rel="noopener">Open Platform ↗</a>
 </article>
 
-<article class="gpu-card" data-category="free cloud">
-<h3>Lightning AI</h3><span class="tag">Plan dependent</span>
-<p class="muted">Cloud में AI model training और development workspace।</p>
-<a class="open" href="https://lightning.ai/" target="_blank" rel="noopener">Open Platform ↗</a>
-</article>
-
-<article class="gpu-card" data-category="free cloud">
-<h3>Amazon SageMaker Studio Lab</h3><span class="tag">Free access options</span>
-<p class="muted">Machine Learning के लिए notebook environment।</p>
+<article class="gpu-card" data-category="free cloud" data-search="amazon sagemaker studio lab notebook">
+<h3>Amazon SageMaker Studio Lab</h3>
+<span class="tag free">Free access options</span>
+<p>Machine Learning के लिए notebook environment।</p>
 <a class="open" href="https://studiolab.sagemaker.aws/" target="_blank" rel="noopener">Open Platform ↗</a>
 </article>
 
-<article class="gpu-card" data-category="cloud">
-<h3>DigitalOcean Paperspace</h3><span class="tag">Paid / Availability varies</span>
-<p class="muted">Cloud GPU machines और AI development environment।</p>
+<article class="gpu-card" data-category="paid cloud" data-search="lightning ai gpu training cloud">
+<h3>Lightning AI</h3>
+<span class="tag paid">Plan dependent</span>
+<p>Cloud में AI model training और development workspace।</p>
+<a class="open" href="https://lightning.ai/" target="_blank" rel="noopener">Open Platform ↗</a>
+</article>
+
+<article class="gpu-card" data-category="paid cloud" data-search="paperspace digitalocean gpu">
+<h3>DigitalOcean Paperspace</h3>
+<span class="tag paid">Paid / Availability varies</span>
+<p>Cloud GPU machines और AI development environment।</p>
 <a class="open" href="https://www.paperspace.com/" target="_blank" rel="noopener">Open Platform ↗</a>
 </article>
 
-<article class="gpu-card" data-category="cloud ai">
-<h3>Modal</h3><span class="tag">Free credits / Paid</span>
-<p class="muted">Cloud पर GPU workloads और AI applications चलाएँ।</p>
+<article class="gpu-card" data-category="paid cloud" data-search="modal gpu workloads cloud">
+<h3>Modal</h3>
+<span class="tag paid">Free credits / Paid</span>
+<p>Cloud पर GPU workloads और AI applications चलाएँ।</p>
 <a class="open" href="https://modal.com/" target="_blank" rel="noopener">Open Platform ↗</a>
 </article>
 
-<article class="gpu-card" data-category="cloud">
-<h3>RunPod</h3><span class="tag">Paid GPU rental</span>
-<p class="muted">On-demand GPU servers और AI workloads।</p>
+<article class="gpu-card" data-category="paid cloud" data-search="runpod gpu server rental">
+<h3>RunPod</h3>
+<span class="tag paid">Paid GPU rental</span>
+<p>On-demand GPU servers और AI workloads।</p>
 <a class="open" href="https://www.runpod.io/" target="_blank" rel="noopener">Open Platform ↗</a>
 </article>
 </section>
 
 <section class="panel">
-<h2>शुरुआत कैसे करें?</h2>
+<h2>🚀 शुरुआत कैसे करें?</h2>
 <ol class="muted">
 <li>अपनी जरूरत के अनुसार Platform चुनें।</li>
-<li>उसकी Official Website खोलें।</li>
+<li>Official Website खोलें।</li>
 <li>Account बनाएँ या Login करें।</li>
 <li>GPU availability और usage limits जाँचें।</li>
 <li>Notebook या GPU runtime शुरू करें।</li>
 </ol>
-<p class="notice">सुरक्षा: अपनी API Keys, Password और Private Tokens सार्वजनिक Notebook में कभी न डालें।</p>
+<div class="notice">
+<strong>महत्वपूर्ण:</strong> MY CLOUD AI अपना GPU Server नहीं देता। Free GPU की उपलब्धता, समय सीमा और नियम बाहरी कंपनियाँ तय करती हैं। कुछ सेवाएँ Paid हैं। कोई Free GPU हमेशा उपलब्ध रहने की गारंटी नहीं है।
+<br><br>
+अपनी API Keys, Password और Private Tokens सार्वजनिक Notebook में न डालें।
+</div>
 </section>
-</main>
 
 <footer>MY CLOUD AI · GPU Cloud Directory</footer>
+</div>
 
 <script>
-const search=document.getElementById('search');
-const category=document.getElementById('category');
+(()=>{
+const $=id=>document.getElementById(id);
 const cards=[...document.querySelectorAll('.gpu-card')];
-function filterCards(){
- const q=search.value.toLowerCase().trim();
- const c=category.value;
- let visible=0;
+function filter(){
+ const q=$('search').value.toLowerCase().trim();
+ const c=$('category').value;
+ let count=0;
  cards.forEach(card=>{
-  const matchText=card.innerText.toLowerCase().includes(q);
-  const matchCat=c==='all'||card.dataset.category.split(' ').includes(c);
-  card.hidden=!(matchText&&matchCat);
-  if(!card.hidden)visible++;
+  const text=(card.innerText+' '+card.dataset.search).toLowerCase();
+  const category=card.dataset.category.split(' ');
+  const show=(!q||text.includes(q))&&(c==='all'||category.includes(c));
+  card.hidden=!show;
+  if(show)count++;
  });
- document.getElementById('count').textContent=visible+' Platforms मिले';
+ $('count').textContent=count+' Platforms मिले';
 }
-search.addEventListener('input',filterCards);
-category.addEventListener('change',filterCards);
-filterCards();
-
-const themeBtn=document.getElementById('themeBtn');
-function applyTheme(){
- const dark=localStorage.getItem('mycloud-theme')==='dark';
- document.body.classList.toggle('dark',dark);
+$('search').addEventListener('input',filter);
+$('category').addEventListener('change',filter);
+function theme(dark){
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ try{localStorage.setItem('mycloud-theme',dark?'dark':'light')}catch(e){}
 }
-themeBtn.addEventListener('click',()=>{
- const dark=document.body.classList.toggle('dark');
- localStorage.setItem('mycloud-theme',dark?'dark':'light');
-});
-applyTheme();
+$('themeBtn').onclick=()=>theme(document.documentElement.dataset.theme!=='dark');
+try{theme(localStorage.getItem('mycloud-theme')==='dark')}catch(e){theme(false)}
+filter();
+})();
 </script>
 </body>
 </html>
