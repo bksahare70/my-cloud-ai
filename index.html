@@ -6,99 +6,56 @@
 <meta name="theme-color" content="#14285a">
 <title>MY CLOUD AI | Dashboard</title>
 <style>
-:root{
---bg:#f3f6fc;--panel:#fff;--ink:#17233d;
---muted:#64748b;--accent:#2563eb;--line:#dce5f2;
-}
-[data-theme="dark"]{
---bg:#0b1224;--panel:#121d35;--ink:#eef4ff;
---muted:#aab8d0;--accent:#60a5fa;--line:#293957;
-}
+:root{--bg:#f3f6fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
+[data-theme="dark"]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--ink);
-font:15px/1.6 system-ui,Arial,sans-serif;
-}
-header{
-padding:25px 15px;
-background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);
-color:white;
-}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,Arial,sans-serif}
+header{padding:25px 15px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
 .wrap,main,footer{max-width:1100px;margin:auto}
 h1{margin:0;font-size:clamp(26px,5vw,38px)}
 header p{margin:6px 0;color:#e4edff}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
-nav a,nav button{
-color:white;text-decoration:none;padding:8px 12px;
-border:1px solid #ffffff55;border-radius:10px;
-background:#ffffff18;font-size:14px;
-}
+nav a,nav button{color:white;text-decoration:none;padding:8px 12px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff18;font-size:14px}
 main{padding:20px 14px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-input{
-flex:1;min-width:180px;padding:13px;
-border:1px solid var(--line);border-radius:11px;
-background:var(--panel);color:var(--ink);font-size:15px;
-}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input{flex:1;min-width:180px;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);font-size:15px}
 button{cursor:pointer}
-.toolbar button{
-padding:11px 14px;border:1px solid var(--line);
-border-radius:10px;background:var(--panel);color:var(--ink);
-}
-.welcome{
-padding:20px;border-radius:16px;
-background:var(--panel);border:1px solid var(--line);
-margin-bottom:22px;
-}
+.toolbar button,.filter-btn{padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+.filter-btn.active{background:var(--accent);color:white;border-color:var(--accent)}
+.welcome{padding:20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:22px}
 .welcome h2{margin:0 0 5px;font-size:23px}
 .welcome p{margin:5px 0;color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
-.action{
-display:inline-block;padding:9px 13px;
-border-radius:9px;background:var(--accent);
-color:white;text-decoration:none;
-}
+.action{display:inline-block;padding:9px 13px;border-radius:9px;background:var(--accent);color:white;text-decoration:none}
 section{margin:24px 0}
 .section-title{font-size:21px;margin:0 0 13px}
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-gap:12px;
-}
-.card{
-display:block;background:var(--panel);
-border:1px solid var(--line);border-radius:14px;
-padding:15px;color:var(--ink);text-decoration:none;
-min-height:105px;transition:.15s;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card-wrap{position:relative;min-width:0}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;padding-right:48px;color:var(--ink);text-decoration:none;min-height:105px;transition:.15s}
 .card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .card b{display:block;font-size:16px;margin-bottom:5px}
 .card small{color:var(--muted)}
 .card .emoji{font-size:23px;display:block;margin-bottom:6px}
-.note{
-background:var(--panel);border:1px solid var(--line);
-border-radius:13px;padding:15px;color:var(--muted);
-}
-#empty{
-display:none;text-align:center;padding:25px;
-color:var(--muted);background:var(--panel);
-border-radius:12px;
-}
+.fav-btn{position:absolute;right:10px;top:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:19px;width:34px;height:34px}
+.fav-btn.selected{color:#e5a000}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;color:var(--muted)}
+#empty{display:none;text-align:center;padding:25px;color:var(--muted);background:var(--panel);border-radius:12px}
+#resultCount{color:var(--muted);margin:8px 0}
 footer{text-align:center;padding:25px 14px;color:var(--muted)}
 a{color:var(--accent)}
 [hidden]{display:none!important}
 @media(max-width:480px){
 main{padding:15px 11px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.card{padding:11px;min-height:110px}
-.card b{font-size:14px}
-.card small{font-size:12px}
+.card{padding:11px;padding-right:40px;min-height:110px}
+.card b{font-size:14px}.card small{font-size:12px}
+.fav-btn{right:6px;top:6px;width:30px;height:30px;font-size:17px}
 .welcome{padding:15px}
 }
 </style>
 </head>
 <body>
-
 <header>
 <div class="wrap">
 <h1>☁️ MY CLOUD AI</h1>
@@ -115,12 +72,21 @@ main{padding:15px 11px}
 </header>
 
 <main>
-
 <div class="toolbar">
-<input id="search" type="search"
-placeholder="कोई भी Studio या सुविधा खोजें...">
+<input id="search" type="search" placeholder="कोई भी Studio या सुविधा खोजें...">
 <button id="clearSearch" type="button">Clear</button>
 </div>
+
+<div class="filters" id="filters">
+<button class="filter-btn active" data-filter="all">सभी</button>
+<button class="filter-btn" data-filter="creative">🎨 Creative</button>
+<button class="filter-btn" data-filter="cloud">☁️ Cloud</button>
+<button class="filter-btn" data-filter="personal">🧠 Personal Tools</button>
+<button class="filter-btn" data-filter="support">🔐 Account & Support</button>
+<button class="filter-btn" data-filter="favorites">⭐ Favorites</button>
+</div>
+
+<div id="resultCount"></div>
 
 <div class="welcome">
 <h2>नमस्ते! Welcome to MY CLOUD AI 👋</h2>
@@ -134,49 +100,49 @@ placeholder="कोई भी Studio या सुविधा खोजें..
 <section>
 <h2 class="section-title">✨ AI Creative Studios</h2>
 <div class="grid">
-<a class="card" data-search="video studio ai video editing generation" href="AI-Video-Studio.html"><span class="emoji">🎬</span><b>AI Video Studio</b><small>Video tools और editing</small></a>
-<a class="card" data-search="image studio picture photo image generation" href="AI-Image-Studio.html"><span class="emoji">🎨</span><b>AI Image Studio</b><small>Image और photo tools</small></a>
-<a class="card" data-search="chat research assistant gemini ai" href="AI-Chat-Studio.html"><span class="emoji">💬</span><b>AI Chat Studio</b><small>AI Chat और Research</small></a>
-<a class="card" data-search="audio music sound studio" href="AI-Audio-Studio.html"><span class="emoji">🎵</span><b>AI Audio Studio</b><small>Music और audio tools</small></a>
-<a class="card" data-search="voice speech text to speech" href="AI-Voice-Studio.html"><span class="emoji">🎙️</span><b>AI Voice Studio</b><small>Voice और speech tools</small></a>
-<a class="card" data-search="coding programming code developer" href="AI-Coding-Studio.html"><span class="emoji">💻</span><b>AI Coding Studio</b><small>Coding और app builders</small></a>
-<a class="card" data-search="design graphics logo ui ux" href="AI-Design-Studio.html"><span class="emoji">🖌️</span><b>AI Design Studio</b><small>Graphics और design</small></a>
-<a class="card" data-search="productivity documents notes tasks" href="AI-Productivity.html"><span class="emoji">📚</span><b>AI Productivity</b><small>Documents और planning</small></a>
-<a class="card" data-search="prompt generator prompt builder" href="AI-Prompt-Studio.html"><span class="emoji">✍️</span><b>AI Prompt Studio</b><small>Prompt बनाएँ और सेव करें</small></a>
+<a class="card" data-category="creative" data-search="video studio ai video editing generation" href="AI-Video-Studio.html"><span class="emoji">🎬</span><b>AI Video Studio</b><small>Video tools और editing</small></a>
+<a class="card" data-category="creative" data-search="image studio picture photo image generation" href="AI-Image-Studio.html"><span class="emoji">🎨</span><b>AI Image Studio</b><small>Image और photo tools</small></a>
+<a class="card" data-category="creative" data-search="chat research assistant gemini ai" href="AI-Chat-Studio.html"><span class="emoji">💬</span><b>AI Chat Studio</b><small>AI Chat और Research</small></a>
+<a class="card" data-category="creative" data-search="audio music sound studio" href="AI-Audio-Studio.html"><span class="emoji">🎵</span><b>AI Audio Studio</b><small>Music और audio tools</small></a>
+<a class="card" data-category="creative" data-search="voice speech text to speech" href="AI-Voice-Studio.html"><span class="emoji">🎙️</span><b>AI Voice Studio</b><small>Voice और speech tools</small></a>
+<a class="card" data-category="creative" data-search="coding programming code developer" href="AI-Coding-Studio.html"><span class="emoji">💻</span><b>AI Coding Studio</b><small>Coding और app builders</small></a>
+<a class="card" data-category="creative" data-search="design graphics logo ui ux" href="AI-Design-Studio.html"><span class="emoji">🖌️</span><b>AI Design Studio</b><small>Graphics और design</small></a>
+<a class="card" data-category="creative" data-search="productivity documents notes tasks" href="AI-Productivity.html"><span class="emoji">📚</span><b>AI Productivity</b><small>Documents और planning</small></a>
+<a class="card" data-category="creative" data-search="prompt generator prompt builder" href="AI-Prompt-Studio.html"><span class="emoji">✍️</span><b>AI Prompt Studio</b><small>Prompt बनाएँ और सेव करें</small></a>
 </div>
 </section>
 
 <section>
 <h2 class="section-title">☁️ Cloud और Developer Services</h2>
 <div class="grid">
-<a class="card" data-search="gpu cloud graphics processing compute" href="GPU-Cloud.html"><span class="emoji">⚡</span><b>GPU Cloud</b><small>Cloud GPU platforms</small></a>
-<a class="card" data-search="storage cloud file drive" href="Storage-Cloud.html"><span class="emoji">☁️</span><b>Storage Cloud</b><small>Cloud storage services</small></a>
-<a class="card" data-search="notebook python colab coding" href="Cloud-Notebook.html"><span class="emoji">📓</span><b>Cloud Notebook</b><small>Online coding platforms</small></a>
-<a class="card" data-search="integration api connection provider" href="Integration-Center.html"><span class="emoji">🔌</span><b>Integration Center</b><small>Connections और setup guide</small></a>
-<a class="card" data-search="downloads download files tools" href="Downloads.html"><span class="emoji">⬇️</span><b>Downloads Center</b><small>Download tools और links</small></a>
+<a class="card" data-category="cloud" data-search="gpu cloud graphics processing compute" href="GPU-Cloud.html"><span class="emoji">⚡</span><b>GPU Cloud</b><small>Cloud GPU platforms</small></a>
+<a class="card" data-category="cloud" data-search="storage cloud file drive" href="Storage-Cloud.html"><span class="emoji">☁️</span><b>Storage Cloud</b><small>Cloud storage services</small></a>
+<a class="card" data-category="cloud" data-search="notebook python colab coding" href="Cloud-Notebook.html"><span class="emoji">📓</span><b>Cloud Notebook</b><small>Online coding platforms</small></a>
+<a class="card" data-category="cloud" data-search="integration api connection provider" href="Integration-Center.html"><span class="emoji">🔌</span><b>Integration Center</b><small>Connections और setup guide</small></a>
+<a class="card" data-category="cloud" data-search="downloads download files tools" href="Downloads.html"><span class="emoji">⬇️</span><b>Downloads Center</b><small>Download tools और links</small></a>
 </div>
 </section>
 
 <section>
 <h2 class="section-title">🧠 Workspace और Personal Tools</h2>
 <div class="grid">
-<a class="card" data-search="workspace dashboard favorites pinned studios" href="AI-Workspace.html"><span class="emoji">🧠</span><b>AI Workspace</b><small>सभी Studios एक जगह</small></a>
-<a class="card" data-search="my files upload download private storage" href="My-Files.html"><span class="emoji">📁</span><b>My Files</b><small>अपनी फाइलें संभालें</small></a>
-<a class="card" data-search="automation workflow tasks checklist" href="Automation-Hub.html"><span class="emoji">🔁</span><b>Automation Hub</b><small>Workflow और task planning</small></a>
-<a class="card" data-search="settings theme language preferences" href="Settings.html"><span class="emoji">⚙️</span><b>Settings</b><small>Theme और display preferences</small></a>
-<a class="card" data-search="profile account user email" href="Profile.html"><span class="emoji">👤</span><b>My Profile</b><small>अपना अकाउंट देखें</small></a>
+<a class="card" data-category="personal" data-search="workspace dashboard favorites pinned studios" href="AI-Workspace.html"><span class="emoji">🧠</span><b>AI Workspace</b><small>सभी Studios एक जगह</small></a>
+<a class="card" data-category="personal" data-search="my files upload download private storage" href="My-Files.html"><span class="emoji">📁</span><b>My Files</b><small>अपनी फाइलें संभालें</small></a>
+<a class="card" data-category="personal" data-search="automation workflow tasks checklist" href="Automation-Hub.html"><span class="emoji">🔁</span><b>Automation Hub</b><small>Workflow और task planning</small></a>
+<a class="card" data-category="personal" data-search="settings theme language preferences" href="Settings.html"><span class="emoji">⚙️</span><b>Settings</b><small>Theme और display preferences</small></a>
+<a class="card" data-category="personal" data-search="profile account user email" href="Profile.html"><span class="emoji">👤</span><b>My Profile</b><small>अपना अकाउंट देखें</small></a>
 </div>
 </section>
 
 <section>
 <h2 class="section-title">🔐 Account और Support</h2>
 <div class="grid">
-<a class="card" data-search="login sign in account" href="Login.html"><span class="emoji">🔑</span><b>Login</b><small>अपने अकाउंट में प्रवेश करें</small></a>
-<a class="card" data-search="signup register create account" href="Signup.html"><span class="emoji">📝</span><b>Create Account</b><small>नया अकाउंट बनाएँ</small></a>
-<a class="card" data-search="help support faq guide" href="Help.html"><span class="emoji">❓</span><b>Help Center</b><small>Guides और सवालों के जवाब</small></a>
-<a class="card" data-search="about information platform" href="About.html"><span class="emoji">ℹ️</span><b>About MY CLOUD AI</b><small>हमारे प्लेटफॉर्म के बारे में</small></a>
-<a class="card" data-search="privacy policy data information" href="Privacy.html"><span class="emoji">🔒</span><b>Privacy Policy</b><small>गोपनीयता की जानकारी</small></a>
-<a class="card" data-search="terms conditions rules" href="Terms.html"><span class="emoji">📜</span><b>Terms & Conditions</b><small>उपयोग की शर्तें</small></a>
+<a class="card" data-category="support" data-search="login sign in account" href="Login.html"><span class="emoji">🔑</span><b>Login</b><small>अपने अकाउंट में प्रवेश करें</small></a>
+<a class="card" data-category="support" data-search="signup register create account" href="Signup.html"><span class="emoji">📝</span><b>Create Account</b><small>नया अकाउंट बनाएँ</small></a>
+<a class="card" data-category="support" data-search="help support faq guide" href="Help.html"><span class="emoji">❓</span><b>Help Center</b><small>Guides और सवालों के जवाब</small></a>
+<a class="card" data-category="support" data-search="about information platform" href="About.html"><span class="emoji">ℹ️</span><b>About MY CLOUD AI</b><small>हमारे प्लेटफॉर्म के बारे में</small></a>
+<a class="card" data-category="support" data-search="privacy policy data information" href="Privacy.html"><span class="emoji">🔒</span><b>Privacy Policy</b><small>गोपनीयता की जानकारी</small></a>
+<a class="card" data-category="support" data-search="terms conditions rules" href="Terms.html"><span class="emoji">📜</span><b>Terms & Conditions</b><small>उपयोग की शर्तें</small></a>
 </div>
 </section>
 
@@ -190,7 +156,6 @@ Private Account और File सुविधाओं के लिए Supabase s
 यह वेबसाइट अपना GPU या सभी बाहरी AI मॉडल होस्ट नहीं करती।
 अपनी निजी API Keys और Password किसी के साथ साझा न करें।
 </div>
-
 </main>
 
 <footer>
@@ -213,28 +178,78 @@ root.dataset.theme=dark?'dark':'light';
 localStorage.setItem('mycloud-theme',dark?'dark':'light');
 });
 
+const cards=[...document.querySelectorAll('.card[data-category]')];
 const search=document.getElementById('search');
-const cards=[...document.querySelectorAll('[data-search]')];
 const empty=document.getElementById('empty');
+const count=document.getElementById('resultCount');
+const filters=[...document.querySelectorAll('.filter-btn')];
+let activeFilter='all';
+let favorites=JSON.parse(localStorage.getItem('mycloud-dashboard-favorites')||'[]');
 
-function filter(){
-const q=search.value.toLowerCase().trim();
-let count=0;
 cards.forEach(card=>{
-const match=card.dataset.search.toLowerCase().includes(q);
-card.hidden=!match;
-if(match)count++;
-});
-empty.style.display=count===0?'block':'none';
+const wrap=document.createElement('div');
+wrap.className='card-wrap';
+card.parentNode.insertBefore(wrap,card);
+wrap.appendChild(card);
+
+const btn=document.createElement('button');
+btn.type='button';
+btn.className='fav-btn';
+btn.setAttribute('aria-label','Toggle favorite');
+wrap.appendChild(btn);
+
+function updateButton(){
+const isFav=favorites.includes(card.getAttribute('href'));
+btn.textContent=isFav?'★':'☆';
+btn.classList.toggle('selected',isFav);
 }
-search.addEventListener('input',filter);
+updateButton();
+
+btn.addEventListener('click',()=>{
+const href=card.getAttribute('href');
+if(favorites.includes(href)){
+favorites=favorites.filter(x=>x!==href);
+}else{
+favorites.push(href);
+}
+localStorage.setItem('mycloud-dashboard-favorites',JSON.stringify(favorites));
+updateButton();
+filterCards();
+});
+});
+
+function filterCards(){
+const q=search.value.toLowerCase().trim();
+let shown=0;
+cards.forEach(card=>{
+const text=(card.dataset.search+' '+card.innerText).toLowerCase();
+const categoryMatch=activeFilter==='all'||
+(activeFilter==='favorites'?favorites.includes(card.getAttribute('href')):card.dataset.category===activeFilter);
+const searchMatch=text.includes(q);
+const visible=categoryMatch&&searchMatch;
+card.parentElement.hidden=!visible;
+if(visible)shown++;
+});
+empty.style.display=shown===0?'block':'none';
+count.textContent='दिखाए जा रहे हैं: '+shown+' | Favorites: '+favorites.length;
+}
+
+filters.forEach(btn=>{
+btn.addEventListener('click',()=>{
+activeFilter=btn.dataset.filter;
+filters.forEach(b=>b.classList.toggle('active',b===btn));
+filterCards();
+});
+});
+search.addEventListener('input',filterCards);
 document.getElementById('clearSearch').addEventListener('click',()=>{
 search.value='';
-filter();
+filterCards();
 search.focus();
 });
+filterCards();
 })();
 </script>
-
 </body>
-</html>
+  </html>
+  
