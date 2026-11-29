@@ -1,19 +1,233 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a"><title>Terms of Use | MY CLOUD AI</title><style>
-:root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
-[data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
-header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
-header .wrap,main,.foot{max-width:1100px;margin:auto}h1{margin:0;font-size:clamp(24px,5vw,36px)}header p{margin:6px 0 0;color:#e4edff}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a,.btn{color:white;background:#ffffff22;border:1px solid #ffffff44;padding:8px 12px;border-radius:10px;text-decoration:none}
-main{padding:20px 14px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-input{flex:1;min-width:180px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
-button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none;min-height:100px}
-.card:hover{border-color:var(--accent);transform:translateY(-1px)}.card b{display:block;font-size:16px}.card small{color:var(--muted)}
-section{margin:20px 0}.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted)}
-footer{padding:20px 14px;text-align:center;color:var(--muted)}a{color:var(--accent)}
-@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:11px}}
-</style></head><body><header><div class="wrap"><h1>☁️ Terms of Use</h1><p>Use linked services responsibly.</p><nav><a href="index.html">⌂ Home</a><a href="AI-Video-Studio.html">Video</a><a href="AI-Image-Studio.html">Image</a><a href="AI-Chat-Studio.html">Chat</a><a href="AI-Audio-Studio.html">Audio</a><a href="GPU-Cloud.html">Cloud</a></nav></div></header><main><div class='note'>External services are provided by third parties. Verify their terms, pricing, age requirements and privacy policies. Links may change. No uptime or free-tier guarantee is made.</div></main><footer>MY CLOUD AI • Tool directory • External services have their own terms and limits.</footer><script>
-(function(){const saved=localStorage.getItem('mycloud-theme');if(saved==='dark')document.documentElement.dataset.theme='dark';const t=document.getElementById('theme');if(t)t.onclick=()=>{const d=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=d?'dark':'light';localStorage.setItem('mycloud-theme',d?'dark':'light')};const s=document.getElementById('search');if(s)s.addEventListener('input',()=>{const q=s.value.toLowerCase();document.querySelectorAll('[data-search]').forEach(el=>el.hidden=!el.dataset.search.includes(q))});})();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14285a">
+<title>Terms & Conditions | MY CLOUD AI</title>
+<style>
+:root{
+--bg:#f3f6fc;--panel:#fff;--ink:#17233d;
+--muted:#64748b;--accent:#2563eb;--line:#dce5f2;
+}
+[data-theme="dark"]{
+--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;
+--muted:#aab8d0;--accent:#60a5fa;--line:#293957;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.7 system-ui,Arial,sans-serif;
+}
+header{
+background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);
+color:white;padding:25px 16px;
+}
+.wrap,main,footer{max-width:1000px;margin:auto}
+h1{font-size:clamp(25px,5vw,36px);margin:0}
+header p{color:#e4edff;margin:5px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+nav a{
+color:white;text-decoration:none;padding:7px 11px;
+border:1px solid #ffffff55;border-radius:9px;
+background:#ffffff18;
+}
+main{padding:20px 14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input{
+flex:1;min-width:180px;padding:12px;
+border:1px solid var(--line);border-radius:10px;
+background:var(--panel);color:var(--ink);
+font-size:15px;
+}
+button{
+padding:10px 14px;border:1px solid var(--line);
+border-radius:10px;background:var(--panel);
+color:var(--ink);cursor:pointer;
+}
+.card{
+background:var(--panel);border:1px solid var(--line);
+border-radius:14px;padding:16px;margin:13px 0;
+}
+h2{font-size:19px;margin:0 0 8px;color:var(--accent)}
+p{margin:7px 0}
+li{margin:5px 0}
+.muted{color:var(--muted)}
+.notice{
+background:var(--panel);border-left:4px solid var(--accent);
+padding:14px;border-radius:10px;margin-bottom:16px;
+}
+a{color:var(--accent)}
+footer{text-align:center;padding:25px 14px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:480px){
+main{padding:15px 11px}
+.card{padding:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<h1>☁️ MY CLOUD AI</h1>
+<p>Terms & Conditions – उपयोग की शर्तें</p>
+<nav>
+<a href="index.html">Home</a>
+<a href="About.html">About</a>
+<a href="Help.html">Help</a>
+<a href="Privacy.html">Privacy</a>
+<a href="Profile.html">Profile</a>
+<a href="AI-Workspace.html">Workspace</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<div class="toolbar">
+<input id="search" type="search" placeholder="नियम खोजें...">
+<button id="theme" type="button">🌙 / ☀️ Theme</button>
+</div>
+
+<div class="notice">
+<strong>महत्वपूर्ण सूचना:</strong>
+MY CLOUD AI एक AI टूल डायरेक्टरी और वेब प्लेटफॉर्म है।
+इसका उपयोग करके आप नीचे दी गई शर्तों को स्वीकार करते हैं।
+कृपया उपयोग करने से पहले इन्हें पढ़ें।
+</div>
+
+<section class="card" data-search="स्वीकृति terms acceptance नियम शर्तें">
+<h2>1. शर्तों की स्वीकृति</h2>
+<p>MY CLOUD AI वेबसाइट का उपयोग करके आप इन Terms & Conditions से सहमत होते हैं। यदि आप इन शर्तों से सहमत नहीं हैं, तो कृपया वेबसाइट का उपयोग न करें।</p>
+</section>
+
+<section class="card" data-search="अकाउंट account login signup password">
+<h2>2. अकाउंट और लॉगिन</h2>
+<ul>
+<li>अपने अकाउंट की जानकारी सुरक्षित रखना आपकी जिम्मेदारी है।</li>
+<li>अपना पासवर्ड या लॉगिन जानकारी किसी अन्य व्यक्ति से साझा न करें।</li>
+<li>गलत या भ्रामक जानकारी देकर अकाउंट बनाने से बचें।</li>
+<li>अपने अकाउंट में संदिग्ध गतिविधि दिखने पर उचित सुरक्षा कदम उठाएँ।</li>
+</ul>
+</section>
+
+<section class="card" data-search="ai tools external services third party">
+<h2>3. AI और बाहरी सेवाएँ</h2>
+<p>वेबसाइट पर कुछ AI टूल और सेवाएँ बाहरी प्रदाताओं के लिंक के माध्यम से उपलब्ध हैं।</p>
+<ul>
+<li>बाहरी सेवाओं की उपलब्धता और कार्यक्षमता उनके प्रदाता पर निर्भर है।</li>
+<li>उनकी कीमत, फ्री लिमिट और नियम कभी भी बदल सकते हैं।</li>
+<li>उन सेवाओं का उपयोग करने से पहले उनकी अपनी शर्तें पढ़ें।</li>
+<li>MY CLOUD AI बाहरी सेवाओं के संचालन को नियंत्रित नहीं करता।</li>
+</ul>
+</section>
+
+<section class="card" data-search="files upload download storage">
+<h2>4. फाइल अपलोड और स्टोरेज</h2>
+<ul>
+<li>केवल वही फाइल अपलोड करें जिन्हें साझा या स्टोर करने का आपको अधिकार है।</li>
+<li>अवैध, हानिकारक या दूसरों के अधिकारों का उल्लंघन करने वाली सामग्री अपलोड न करें।</li>
+<li>अपनी जरूरी फाइलों का अलग बैकअप रखें।</li>
+<li>फाइल स्टोरेज की उपलब्धता आपके अकाउंट और संबंधित सेवा पर निर्भर हो सकती है।</li>
+</ul>
+</section>
+
+<section class="card" data-search="acceptable use misuse illegal abuse">
+<h2>5. स्वीकार्य उपयोग</h2>
+<p>आप वेबसाइट का उपयोग कानूनी और जिम्मेदार तरीके से करेंगे।</p>
+<ul>
+<li>वेबसाइट को नुकसान पहुँचाने या बाधित करने का प्रयास न करें।</li>
+<li>अनधिकृत एक्सेस या सुरक्षा को तोड़ने का प्रयास न करें।</li>
+<li>धोखाधड़ी, स्पैम या गैरकानूनी गतिविधियों के लिए उपयोग न करें।</li>
+<li>दूसरों की गोपनीयता और अधिकारों का सम्मान करें।</li>
+</ul>
+</section>
+
+<section class="card" data-search="api keys security secret password">
+<h2>6. API Keys और सुरक्षा</h2>
+<ul>
+<li>अपनी निजी API Keys और पासवर्ड सार्वजनिक न करें।</li>
+<li>किसी भी निजी या गुप्त कुंजी को सार्वजनिक वेबसाइट के कोड में न डालें।</li>
+<li>बाहरी AI सेवाओं की अपनी सुरक्षा नीतियाँ हो सकती हैं।</li>
+<li>सुरक्षा संबंधी समस्या मिलने पर उसका जिम्मेदारी से समाधान करें।</li>
+</ul>
+</section>
+
+<section class="card" data-search="intellectual property copyright content">
+<h2>7. बौद्धिक संपदा और सामग्री</h2>
+<p>वेबसाइट का नाम, डिजाइन और स्वयं तैयार की गई सामग्री लागू कानूनों के अधीन सुरक्षित हो सकती है। बाहरी सेवाओं के लोगो, नाम और सामग्री उनके संबंधित मालिकों के हैं।</p>
+<p>किसी दूसरे व्यक्ति की सामग्री का उपयोग करते समय उसके अधिकारों और लाइसेंस का पालन करें।</p>
+</section>
+
+<section class="card" data-search="privacy personal data information">
+<h2>8. गोपनीयता</h2>
+<p>आपकी जानकारी का प्रबंधन हमारी Privacy Policy के अनुसार किया जाता है। बाहरी सेवाओं पर जाने या उनका उपयोग करने पर उनकी अपनी Privacy Policy लागू हो सकती है।</p>
+<p><a href="Privacy.html">Privacy Policy पढ़ें</a></p>
+</section>
+
+<section class="card" data-search="availability downtime changes updates">
+<h2>9. सेवा उपलब्धता और बदलाव</h2>
+<p>हम वेबसाइट की सुविधाओं में सुधार, बदलाव या अपडेट कर सकते हैं। वेबसाइट हमेशा बिना रुकावट उपलब्ध रहेगी, इसकी गारंटी नहीं दी जाती। तकनीकी समस्या या रखरखाव के कारण कुछ सुविधाएँ अस्थायी रूप से बंद हो सकती हैं।</p>
+</section>
+
+<section class="card" data-search="liability responsibility loss damage">
+<h2>10. जिम्मेदारी की सीमा</h2>
+<p>बाहरी सेवाओं, उनके आउटपुट, उपलब्धता या नीतियों के लिए संबंधित प्रदाता जिम्मेदार हैं। वेबसाइट का उपयोग अपने विवेक और जिम्मेदारी से करें। लागू कानून द्वारा अनुमत सीमा तक ही किसी जिम्मेदारी को सीमित किया जाता है।</p>
+</section>
+
+<section class="card" data-search="termination account suspend">
+<h2>11. उपयोग पर रोक</h2>
+<p>इन शर्तों का उल्लंघन या दुरुपयोग होने पर, लागू कानून और उपलब्ध प्रक्रियाओं के अधीन, वेबसाइट की कुछ सुविधाओं तक पहुँच सीमित की जा सकती है।</p>
+</section>
+
+<section class="card" data-search="changes terms updates">
+<h2>12. नियमों में बदलाव</h2>
+<p>इन Terms & Conditions को समय-समय पर अपडेट किया जा सकता है। अपडेट होने पर इस पेज पर नया संस्करण प्रकाशित किया जाएगा।</p>
+</section>
+
+<section class="card" data-search="contact help support">
+<h2>13. सहायता और संपर्क</h2>
+<p>वेबसाइट के उपयोग से संबंधित सहायता के लिए Help Center देखें।</p>
+<p><a href="Help.html">Help Center खोलें</a></p>
+</section>
+
+<section class="card" data-search="law legal applicable">
+<h2>14. लागू कानून</h2>
+<p>इन शर्तों की व्याख्या लागू कानूनों के अनुसार की जाएगी। किसी भी विवाद का समाधान लागू कानूनी प्रक्रिया के अनुसार होगा।</p>
+</section>
+
+<div class="notice">
+<strong>ध्यान दें:</strong> यह सामान्य उपयोग की शर्तें हैं, कानूनी सलाह नहीं। वेबसाइट के वास्तविक संचालन और लागू कानून के अनुसार इन्हें अपडेट करना आवश्यक हो सकता है।
+</div>
+
+</main>
+
+<footer>
+MY CLOUD AI © 2026<br>
+Terms & Conditions | Use responsibly
+</footer>
+
+<script>
+(function(){
+const root=document.documentElement;
+const saved=localStorage.getItem('mycloud-theme');
+if(saved==='dark')root.dataset.theme='dark';
+
+document.getElementById('theme').addEventListener('click',()=>{
+const dark=root.dataset.theme!=='dark';
+root.dataset.theme=dark?'dark':'light';
+localStorage.setItem('mycloud-theme',dark?'dark':'light');
+});
+
+document.getElementById('search').addEventListener('input',function(){
+const q=this.value.toLowerCase().trim();
+document.querySelectorAll('[data-search]').forEach(section=>{
+section.hidden=!section.dataset.search.toLowerCase().includes(q);
+});
+});
+})();
+</script>
+
+</body>
+</html>
