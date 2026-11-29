@@ -3,36 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14285a">
 <title>MY CLOUD AI - Video Studio</title>
+
+<script src="./config.js"></script>
+<script src="./cloud-client.js" defer></script>
+<script src="./mycloud-files.js" defer></script>
+
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--text:#172033;--muted:#64748b;--accent:#635bff;--border:#e2e8f0}
-body.dark{--bg:#101522;--card:#1b2435;--text:#f1f5f9;--muted:#aab6c8;--border:#334155}
+:root{
+--bg:#f4f6fb;--card:#fff;--text:#172033;
+--muted:#64748b;--accent:#635bff;--border:#e2e8f0
+}
+body.dark{
+--bg:#101522;--card:#1b2435;--text:#f1f5f9;
+--muted:#aab6c8;--border:#334155
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
-header{padding:22px 16px;background:linear-gradient(120deg,#282078,#655cff);color:white}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;transition:.2s
+}
+header{
+padding:22px 16px;
+background:linear-gradient(120deg,#282078,#655cff);
+color:white
+}
 .header-inner{max-width:1100px;margin:auto}
 header h1{margin:0 0 8px;font-size:27px}
 header p{margin:0;color:#e3e1ff}
-.top{max-width:1100px;margin:15px auto;padding:0 14px;display:flex;gap:10px;flex-wrap:wrap}
-button,.nav a{border:0;border-radius:10px;padding:11px 14px;background:var(--card);color:var(--text);cursor:pointer;text-decoration:none;font-weight:bold}
+.top{
+max-width:1100px;margin:15px auto;padding:0 14px;
+display:flex;gap:10px;flex-wrap:wrap
+}
+button,.nav a{
+border:0;border-radius:10px;padding:11px 14px;
+background:var(--card);color:var(--text);
+cursor:pointer;text-decoration:none;font-weight:bold
+}
 button:hover,.nav a:hover{outline:2px solid var(--accent)}
-#search{flex:1;min-width:190px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);font-size:15px}
-.nav{max-width:1100px;margin:8px auto 18px;padding:0 14px;display:flex;gap:8px;flex-wrap:wrap}
+button:disabled{opacity:.5;cursor:not-allowed}
+#search{
+flex:1;min-width:190px;padding:12px;
+border:1px solid var(--border);border-radius:10px;
+background:var(--card);color:var(--text);font-size:15px
+}
+.nav{
+max-width:1100px;margin:8px auto 18px;padding:0 14px;
+display:flex;gap:8px;flex-wrap:wrap
+}
 .nav a{font-size:13px}
 main{max-width:1100px;margin:auto;padding:0 14px 30px}
 .section-title{margin:25px 0 12px;font-size:21px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:17px;display:flex;flex-direction:column;gap:9px;min-height:180px}
+.cards{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:14px
+}
+.card{
+background:var(--card);border:1px solid var(--border);
+border-radius:15px;padding:17px;display:flex;
+flex-direction:column;gap:9px;min-height:180px
+}
 .card .emoji{font-size:30px}
 .card h3{margin:0;font-size:17px}
-.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;flex:1}
-.card a{display:block;text-align:center;text-decoration:none;background:var(--accent);color:white;padding:10px;border-radius:9px;font-weight:bold}
-.notice{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:15px;margin:22px 0;color:var(--muted);font-size:14px;line-height:1.6}
-footer{text-align:center;padding:22px;color:var(--muted);border-top:1px solid var(--border)}
+.card p{
+margin:0;color:var(--muted);font-size:14px;
+line-height:1.5;flex:1
+}
+.card a{
+display:block;text-align:center;text-decoration:none;
+background:var(--accent);color:white;
+padding:10px;border-radius:9px;font-weight:bold
+}
+.notice{
+background:var(--card);border:1px solid var(--border);
+border-radius:12px;padding:15px;margin:22px 0;
+color:var(--muted);font-size:14px;line-height:1.6
+}
 .hidden{display:none!important}
+.storage-panel{
+background:var(--card);border:1px solid var(--border);
+border-radius:15px;padding:17px;margin:18px 0
+}
+.storage-panel h2{margin:0 0 8px;font-size:21px}
+.storage-panel p{color:var(--muted);font-size:14px}
+.file-input{
+width:100%;padding:12px;border:1px solid var(--border);
+border-radius:10px;background:var(--bg);color:var(--text);
+margin:8px 0
+}
+#videoPreview{
+width:100%;max-height:360px;background:#000;
+border-radius:12px;margin:12px 0
+}
+.action-row{display:flex;gap:9px;flex-wrap:wrap}
+.action-row button{background:var(--accent);color:white}
+#videoStatus{font-size:13px;overflow-wrap:anywhere}
+footer{
+text-align:center;padding:22px;color:var(--muted);
+border-top:1px solid var(--border)
+}
+@media(max-width:480px){
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{padding:11px;min-height:175px}
+.action-row button{flex:1}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="header-inner">
 <h1>🎬 MY CLOUD AI - Video Studio</h1>
@@ -51,91 +131,271 @@ footer{text-align:center;padding:22px;color:var(--muted);border-top:1px solid va
 <a href="AI-Image-Studio.html">🖼️ Image</a>
 <a href="AI-Chat-Studio.html">💬 Chat</a>
 <a href="AI-Audio-Studio.html">🎵 Audio</a>
-<a href="Storage-Cloud.html">☁️ Cloud</a>
+<a href="My-Files.html">📁 My All Files</a>
 </nav>
 
 <main>
+
+<!-- MY ALL FILES VIDEO STORAGE -->
+<section class="storage-panel">
+<h2>📁 My All Files — Video Storage</h2>
+<p>अपने फोन या डिवाइस से वीडियो चुनें, Preview देखें, Download करें और Private Cloud में सेव करें।</p>
+
+<input class="file-input" id="videoInput" type="file" accept="video/*">
+
+<video id="videoPreview" controls playsinline hidden></video>
+
+<p id="videoStatus">अभी कोई वीडियो नहीं चुना गया है।</p>
+
+<div class="action-row">
+<button id="downloadVideo" type="button" disabled>⬇️ Download Video</button>
+<button id="saveVideo" type="button" disabled>📁 Save to My All Files</button>
+</div>
+</section>
+
+<!-- TEXT TO VIDEO -->
 <section class="category">
 <h2 class="section-title">✍️ 1. Text to Video</h2>
 <div class="cards">
+
 <div class="card"><div class="emoji">🎥</div><h3>Runway</h3><p>टेक्स्ट प्रॉम्प्ट से AI वीडियो बनाने का प्लेटफॉर्म।</p><a href="https://runwayml.com/" target="_blank" rel="noopener">Open Runway ↗</a></div>
+
 <div class="card"><div class="emoji">✨</div><h3>Pika</h3><p>टेक्स्ट और क्रिएटिव आइडिया से वीडियो बनाएं।</p><a href="https://pika.art/" target="_blank" rel="noopener">Open Pika ↗</a></div>
+
 <div class="card"><div class="emoji">🌌</div><h3>Luma Dream Machine</h3><p>AI की मदद से सिनेमैटिक वीडियो बनाने का टूल।</p><a href="https://lumalabs.ai/dream-machine" target="_blank" rel="noopener">Open Luma ↗</a></div>
+
 <div class="card"><div class="emoji">🎞️</div><h3>Kling AI</h3><p>टेक्स्ट से वीडियो जनरेशन और क्रिएटिव वीडियो टूल्स।</p><a href="https://klingai.com/" target="_blank" rel="noopener">Open Kling ↗</a></div>
+
 </div>
 </section>
 
+<!-- IMAGE TO VIDEO -->
 <section class="category">
 <h2 class="section-title">🖼️ 2. Image to Video</h2>
 <div class="cards">
+
 <div class="card"><div class="emoji">🪄</div><h3>Pika</h3><p>अपनी तस्वीर को AI वीडियो में बदलने के लिए।</p><a href="https://pika.art/" target="_blank" rel="noopener">Open Pika ↗</a></div>
+
 <div class="card"><div class="emoji">🌠</div><h3>Luma Dream Machine</h3><p>इमेज से मूवमेंट वाला वीडियो बनाने के लिए।</p><a href="https://lumalabs.ai/dream-machine" target="_blank" rel="noopener">Open Luma ↗</a></div>
+
 <div class="card"><div class="emoji">🎬</div><h3>Kling AI</h3><p>फोटो को एनिमेट करके वीडियो बनाने के लिए।</p><a href="https://klingai.com/" target="_blank" rel="noopener">Open Kling ↗</a></div>
+
 <div class="card"><div class="emoji">🚀</div><h3>Haiper</h3><p>AI वीडियो और इमेज-आधारित क्रिएशन।</p><a href="https://haiper.ai/" target="_blank" rel="noopener">Open Haiper ↗</a></div>
+
 </div>
 </section>
 
+<!-- VIDEO EDITING -->
 <section class="category">
 <h2 class="section-title">✂️ 3. AI Video Editing</h2>
 <div class="cards">
+
 <div class="card"><div class="emoji">🎬</div><h3>VEED</h3><p>ऑनलाइन वीडियो एडिटिंग, सबटाइटल और AI टूल्स।</p><a href="https://www.veed.io/" target="_blank" rel="noopener">Open VEED ↗</a></div>
+
 <div class="card"><div class="emoji">📱</div><h3>CapCut</h3><p>वीडियो एडिटिंग, इफेक्ट्स और क्रिएटिव टूल्स।</p><a href="https://www.capcut.com/" target="_blank" rel="noopener">Open CapCut ↗</a></div>
+
 <div class="card"><div class="emoji">🎨</div><h3>Canva Video</h3><p>टेम्पलेट और डिजाइन की मदद से वीडियो बनाएं।</p><a href="https://www.canva.com/video-editor/" target="_blank" rel="noopener">Open Canva ↗</a></div>
+
 <div class="card"><div class="emoji">🤖</div><h3>InVideo AI</h3><p>स्क्रिप्ट और आइडिया से वीडियो बनाने और एडिट करने के टूल्स।</p><a href="https://invideo.io/" target="_blank" rel="noopener">Open InVideo ↗</a></div>
+
 <div class="card"><div class="emoji">🖥️</div><h3>Adobe Express</h3><p>वीडियो और सोशल मीडिया कंटेंट एडिटिंग।</p><a href="https://www.adobe.com/express/" target="_blank" rel="noopener">Open Adobe Express ↗</a></div>
+
 </div>
 </section>
 
+<!-- ANIMATION -->
 <section class="category">
 <h2 class="section-title">🎭 4. AI Animation</h2>
 <div class="cards">
+
 <div class="card"><div class="emoji">🧸</div><h3>Pika</h3><p>क्रिएटिव और एनिमेटेड वीडियो बनाने के लिए।</p><a href="https://pika.art/" target="_blank" rel="noopener">Open Pika ↗</a></div>
+
 <div class="card"><div class="emoji">🌈</div><h3>Runway</h3><p>AI वीडियो और विजुअल इफेक्ट्स के लिए।</p><a href="https://runwayml.com/" target="_blank" rel="noopener">Open Runway ↗</a></div>
+
 <div class="card"><div class="emoji">🎨</div><h3>Adobe Express</h3><p>एनिमेटेड डिजाइन और वीडियो कंटेंट के लिए।</p><a href="https://www.adobe.com/express/" target="_blank" rel="noopener">Open Adobe Express ↗</a></div>
+
 </div>
 </section>
 
+<!-- VIDEO UPSCALING -->
 <section class="category">
 <h2 class="section-title">🔍 5. Video Upscaling</h2>
 <div class="cards">
+
 <div class="card"><div class="emoji">⬆️</div><h3>CapCut</h3><p>वीडियो एडिटिंग और उपलब्ध गुणवत्ता सुधार विकल्प।</p><a href="https://www.capcut.com/" target="_blank" rel="noopener">Open CapCut ↗</a></div>
+
 <div class="card"><div class="emoji">💎</div><h3>Runway</h3><p>AI वीडियो प्रोसेसिंग और उपलब्ध एन्हांसमेंट टूल्स।</p><a href="https://runwayml.com/" target="_blank" rel="noopener">Open Runway ↗</a></div>
+
 <div class="card"><div class="emoji">🛠️</div><h3>VEED</h3><p>वीडियो एडिटिंग और एक्सपोर्ट विकल्प देखें।</p><a href="https://www.veed.io/" target="_blank" rel="noopener">Open VEED ↗</a></div>
+
 </div>
 </section>
 
 <div class="notice">
 <strong>ℹ️ जरूरी जानकारी:</strong><br>
-ये सभी टूल बाहरी वेबसाइटों के लिंक हैं। MY CLOUD AI खुद वीडियो जनरेट या अपस्केल नहीं करता। हर प्लेटफॉर्म की मुफ्त सुविधा, क्रेडिट और उपयोग की सीमाएं अलग हो सकती हैं। कुछ सुविधाओं के लिए अकाउंट या भुगतान जरूरी हो सकता है।
+ये बाहरी वेबसाइटों के लिंक हैं। MY CLOUD AI खुद AI वीडियो जनरेट या अपस्केल नहीं करता। हर प्लेटफॉर्म की मुफ्त सुविधा, क्रेडिट और सीमाएं अलग हो सकती हैं। कुछ सुविधाओं के लिए अकाउंट या भुगतान जरूरी हो सकता है।<br><br>
+वीडियो को My All Files में सेव करने के लिए Login जरूरी है। Cloud Storage की उपलब्धता, इंटरनेट और आपके स्टोरेज पर निर्भर करती है। बड़ी वीडियो फाइल अपलोड करने में समय और डेटा लग सकता है।
 </div>
+
 </main>
 
 <footer>© MY CLOUD AI | AI Video Studio</footer>
 
 <script>
+(function(){
+"use strict";
+
 const search=document.getElementById("search");
+
 search.addEventListener("input",function(){
 const q=this.value.toLowerCase().trim();
+
 document.querySelectorAll(".category").forEach(section=>{
 let count=0;
+
 section.querySelectorAll(".card").forEach(card=>{
 const match=card.innerText.toLowerCase().includes(q);
 card.classList.toggle("hidden",!match);
 if(match)count++;
 });
+
 section.classList.toggle("hidden",count===0);
 });
 });
+
 const themeBtn=document.getElementById("themeBtn");
+
 function setTheme(mode){
 document.body.classList.toggle("dark",mode==="dark");
 themeBtn.textContent=mode==="dark"?"☀️ Light":"🌙 Dark";
+try{
 localStorage.setItem("mycloud-theme",mode);
+}catch(e){}
 }
-setTheme(localStorage.getItem("mycloud-theme")||"light");
+
+let savedTheme="light";
+try{
+savedTheme=localStorage.getItem("mycloud-theme")||"light";
+}catch(e){}
+
+setTheme(savedTheme);
+
 themeBtn.addEventListener("click",()=>{
 setTheme(document.body.classList.contains("dark")?"light":"dark");
 });
+
+/* VIDEO STORAGE */
+
+let selectedVideo=null;
+let previewUrl=null;
+
+const videoInput=document.getElementById("videoInput");
+const videoPreview=document.getElementById("videoPreview");
+const videoStatus=document.getElementById("videoStatus");
+const downloadButton=document.getElementById("downloadVideo");
+const saveButton=document.getElementById("saveVideo");
+
+videoInput.addEventListener("change",function(){
+
+selectedVideo=this.files&&this.files[0];
+
+if(previewUrl){
+URL.revokeObjectURL(previewUrl);
+previewUrl=null;
+}
+
+if(!selectedVideo){
+videoPreview.pause();
+videoPreview.removeAttribute("src");
+videoPreview.load();
+videoPreview.hidden=true;
+downloadButton.disabled=true;
+saveButton.disabled=true;
+videoStatus.textContent="अभी कोई वीडियो नहीं चुना गया है।";
+return;
+}
+
+if(!selectedVideo.type.startsWith("video/")){
+selectedVideo=null;
+this.value="";
+videoPreview.hidden=true;
+downloadButton.disabled=true;
+saveButton.disabled=true;
+videoStatus.textContent="कृपया सही Video फाइल चुनें।";
+return;
+}
+
+previewUrl=URL.createObjectURL(selectedVideo);
+videoPreview.src=previewUrl;
+videoPreview.hidden=false;
+downloadButton.disabled=false;
+saveButton.disabled=false;
+
+videoStatus.textContent=
+"✓ "+selectedVideo.name+
+" | "+(selectedVideo.size/1024/1024).toFixed(2)+" MB";
+});
+
+downloadButton.addEventListener("click",function(){
+
+if(!selectedVideo)return;
+
+const url=URL.createObjectURL(selectedVideo);
+const link=document.createElement("a");
+
+link.href=url;
+link.download=selectedVideo.name||"MY-CLOUD-Video";
+
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),3000);
+
+videoStatus.textContent="Video Download शुरू हो गया।";
+});
+
+saveButton.addEventListener("click",async function(){
+
+if(!selectedVideo)return;
+
+if(!window.MYCloudFiles){
+videoStatus.textContent="Cloud Storage लोड हो रहा है। थोड़ी देर बाद कोशिश करें।";
+return;
+}
+
+if(!window.MYCloudFiles.ready()){
+videoStatus.textContent="पहले MY CLOUD AI में Login करें।";
+return;
+}
+
+saveButton.disabled=true;
+videoStatus.textContent="Private Cloud में वीडियो सेव हो रहा है...";
+
+try{
+
+await window.MYCloudFiles.save(selectedVideo,{
+filename:selectedVideo.name,
+category:"Video"
+});
+
+videoStatus.textContent="✓ Video My All Files में सेव हो गया!";
+
+}catch(error){
+
+videoStatus.textContent="समस्या: "+error.message;
+
+}finally{
+
+saveButton.disabled=false;
+
+}
+
+});
+
+})();
 </script>
+
 </body>
-</html>
+  </html>
+  
