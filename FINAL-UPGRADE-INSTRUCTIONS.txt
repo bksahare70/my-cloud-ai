@@ -1,43 +1,69 @@
-MY CLOUD AI — COMPLETE FINAL PACKAGE
-====================================
+MY CLOUD AI — FINAL MOBILE + DESKTOP REPLACEMENT
+================================================
+
+THIS IS THE ONE COMPLETE REPLACEMENT PACKAGE
+Use this ZIP as the complete website file set. Do not upload only selected files.
 
 INSTALL / REPLACE
-1. Keep a backup of your current GitHub repository first.
+1. Keep a backup of the current GitHub repository.
 2. Extract this ZIP on your phone or computer.
 3. Open the extracted `my-cloud-ai-main` folder.
 4. Upload the CONTENTS of that folder to the ROOT of:
    https://github.com/bksahare70/my-cloud-ai
-5. Replace matching files when prompted. Keep all backup HTML files.
-6. Commit the upload and wait for GitHub Pages deployment.
+5. Replace matching files when prompted. Keep the backup HTML pages.
+6. IMPORTANT: if the live repository has a newer working `config.js`, keep that live `config.js` instead of replacing it with the archive copy.
+7. Commit the upload and wait for GitHub Pages deployment.
+8. Open https://bksahare70.github.io/my-cloud-ai/ and refresh. On mobile, reload once more if the browser shows an older cached page.
+
+WHAT IS INCLUDED / PRESERVED
+- Dashboard, Chat, Image, Video, Voice, Audio, Coding, Design, Prompt, Productivity and Workspace pages.
+- My Files / shared storage UI, Downloads, Storage Cloud, GPU Cloud, Cloud Notebook, Automation and Integration pages.
+- Login, Signup, Profile, Settings, Help, About, Privacy and Terms pages.
+- Existing Cloud client, file manager scripts, voice download script, project config and original backup pages.
+- One shared responsive UI layer loaded by all 28 active HTML pages.
+
+MOBILE APP-LIKE DESIGN
+- Persistent mobile bottom navigation: Home, Workspace, Chat, Files and Settings.
+- Touch-friendly responsive layout for narrow phone screens; wider layout remains available on tablets and computers.
+- Floating control dock with Back, Forward, Undo, Redo, Top, Bottom, Settings and Help.
+
+UNIVERSAL SETTINGS
+- Brightness 50–150%; font size 80–150%; System/Arial/Verdana/Georgia/Monospace fonts.
+- Light/Dark/System theme and accent colour.
+- Gallery photo background, resized/compressed locally in the browser.
+- Navigation top/bottom, floating/inline, left/center/right and horizontal/vertical.
+- Tool icon size/shape, custom image icons on supported cards, and card drag-reordering.
+- Smooth animations can be disabled.
+- Hindi/English manual and problem-report helper.
+
+FINAL FIXES IN THIS BUILD
+- Repaired an incomplete dashboard Cloud-status script found in the previous archive.
+- Removed literal escaped-newline text accidentally left beside the shared UI script tags.
+- Fixed the navigation direction setting so its saved choice is restored correctly.
+- Extended dashboard card customization to support wrapped cards.
+- Checked local HTML links, JavaScript syntax and shared UI inclusion.
 
 CONFIGURATION SAFETY
-- The supplied config.js is preserved from the archive you uploaded.
+- The supplied `config.js` is retained from the project archive.
 - If the live repository has a newer working Supabase configuration, do not overwrite it with an older copy.
-- Only Supabase URL and public/publishable key belong in config.js.
+- Only Supabase URL and public/publishable key belong in browser code.
 - Never put service_role keys, passwords, private API keys or access tokens in browser files.
 - Keep the Storage bucket private and preserve the user's folder-based Storage policies.
 
-WHAT WAS ADDED
-- Universal Back / Forward, Undo / Redo and Top / Bottom controls.
-- Navigation dock can move to top/bottom, floating/outside or inline/inside, center/left/right and horizontal/vertical.
-- Brightness 50–150%, font size 80–150%, font family and Light/Dark/System theme.
-- Accent colour and Gallery photo background.
-- Tool icon size/shape, custom gallery icon per supported card and drag-to-reorder cards.
-- Smooth animations with a switch to disable them.
-- Help/problem report panel and MY-CLOUD-AI-MANUAL.html.
-- Existing site pages, Studio pages and Cloud integration files are retained.
-
 TEST AFTER DEPLOYMENT
-- Open Settings and test all display/navigation options.
-- Test Undo/Redo in a text editor.
-- Test custom icons and drag-reorder on dashboard cards.
-- Open MY-CLOUD-AI-MANUAL.html.
-- Test Signup/Login and My All Files using a harmless file.
-- Test each AI provider separately; external services may need their own accounts/API access.
+- Open dashboard and each main Studio page.
+- Test mobile bottom navigation and the floating dock.
+- Open Settings and test brightness, font, theme, accent colour, gallery image, navigation layout and animation switch.
+- Test Undo/Redo in a supported text field; test Back/Forward and Top/Bottom.
+- Test custom icons and drag-reorder where supported by the page/browser.
+- Test Signup/Login and My All Files using a harmless test file.
+- Test each AI provider separately.
 
 IMPORTANT LIMITATIONS
+- Static checks do not equal a live browser/device test. A 100% bug-free guarantee is not possible.
 - Preferences, gallery background, custom icons and card order are saved only in this browser/device.
 - Undo/Redo is best-effort for supported text fields; it cannot undo every action inside external editors.
 - GitHub Pages is static hosting. This package does not create its own AI model server, GPU, unlimited storage or background automation.
-- Supabase features depend on the existing Supabase project, Auth settings, Storage bucket and policies.
-- AI generation depends on external provider availability, accounts, quotas, APIs and pricing. The site cannot guarantee every provider is free.
+- Supabase features depend on the existing project, Auth settings, Storage bucket and policies.
+- AI generation depends on external provider availability, accounts, quotas, APIs and pricing. ₹0/free usage cannot be guaranteed by the website.
+- The Help panel prepares a problem report; it does not automatically diagnose or fix every issue.

@@ -495,21 +495,30 @@ filterCards();
 
 <script>
 (function(){
-const panel=document.createElement("section");
-panel.style.cssText="margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel)";
-panel.innerHTML=`
-<h2>📁 My All Files — Shared Storage</h2>
-<p>Chat, Image, Video, Voice और Workspace की फाइलों के लिए एक जगह।</p>
-<p id="myCloudStorageStatus">Cloud कनेक्शन जाँच रहे हैं...</p>
-<p>
-<a href="My-Files.html">📁 My All Files</a> |
-<a href="Login.html">🔐 Login</a> |
-<a href="AI-Workspace.html">🧠 Workspace</a>
-</p>`;
-const welcome=document.querySelector(".welcome");
-if(welcome)welcome.insertAdjacentElement("afterend",panel);
-
-function check(){
-const status=document.getElementById("myCloudStorageStatus");
-const
-\n<script src="ui-enhancements.js" defer></script>\n
+  "use strict";
+  const panel=document.createElement("section");
+  panel.style.cssText="margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel)";
+  panel.innerHTML=`
+    <h2>📁 My All Files — Shared Storage</h2>
+    <p>Chat, Image, Video, Voice और Workspace की फाइलों के लिए एक जगह।</p>
+    <p id="myCloudStorageStatus" role="status" aria-live="polite">Cloud कनेक्शन जाँच रहे हैं...</p>
+    <p><a href="My-Files.html">📁 My All Files</a> | <a href="Login.html">🔐 Login</a> | <a href="AI-Workspace.html">🧠 Workspace</a></p>`;
+  const welcome=document.querySelector(".welcome");
+  if(welcome)welcome.insertAdjacentElement("afterend",panel);
+  function updateCloudStatus(){
+    const status=document.getElementById("myCloudStorageStatus");
+    if(!status)return;
+    const cloud=window.MY_CLOUD;
+    if(!cloud||!cloud.ready){status.textContent="Cloud setup उपलब्ध नहीं है। config.js और Cloud connection जाँचें।";return;}
+    status.textContent=cloud.user?"✓ Cloud connected — आप Login हैं।":"Login required — Private Storage इस्तेमाल करने के लिए Login करें।";
+  }
+  document.addEventListener("mycloud-ready",updateCloudStatus);
+  document.addEventListener("mycloud-auth-change",updateCloudStatus);
+  document.addEventListener("DOMContentLoaded",updateCloudStatus);
+  window.addEventListener("focus",updateCloudStatus);
+  window.setTimeout(updateCloudStatus,1500);
+})();
+</script>
+<script src="ui-enhancements.js" defer></script>
+</body>
+</html>
