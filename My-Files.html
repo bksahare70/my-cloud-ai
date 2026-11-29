@@ -1,11 +1,303 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Files | MY CLOUD AI</title><link rel="stylesheet" href="platform.css"><script src="config.js"></script><script src="cloud-client.js" defer></script></head><body><header><h1>☁️ MY CLOUD AI — My Files</h1><nav><a href="index.html">Dashboard</a><a href="GPU-Cloud.html">GPU Cloud</a><a href="Settings.html">Settings</a><a href="#" id="logout">Logout</a></nav></header><main><section class="panel"><h2>Private File Storage</h2><p class="notice" id="status">Storage requires your own Supabase project and the SQL setup in SETUP-GUIDE.txt.</p><div id="app" hidden><p id="who"></p><input type="file" id="file"><button id="upload">Upload file</button><h3>Your files</h3><div id="list"></div></div><p><a href="Login.html">Login</a> · <a href="Signup.html">Create account</a></p></section></main><script>
-const statusBox=document.getElementById('status'),app=document.getElementById('app'),list=document.getElementById('list');
-function safeName(n){return n.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-100)}
-async function init(){const sb=window.MY_CLOUD?.client;if(!sb){statusBox.textContent='Not connected. Follow SETUP-GUIDE.txt and fill config.js.';return}
-const {data:{user}}=await sb.auth.getUser();if(!user){statusBox.textContent='Please login to view your private files.';return}
-app.hidden=false;document.getElementById('who').textContent='Signed in: '+user.email;statusBox.textContent='Connected. Files are stored in your private user folder.';await refresh()}
-async function refresh(){const sb=window.MY_CLOUD.client,bucket=window.MY_CLOUD_CONFIG.storageBucket;const user=(await sb.auth.getUser()).data.user;const {data,error}=await sb.storage.from(bucket).list(user.id,{limit:100,sortBy:{column:'name',order:'asc'}});if(error){statusBox.textContent=error.message;return}list.innerHTML='';(data||[]).forEach(f=>{const row=document.createElement('div');row.className='file';const name=document.createElement('span');name.textContent=f.name;const actions=document.createElement('span');const dl=document.createElement('button');dl.textContent='Download';dl.onclick=async()=>{const {data,error}=await sb.storage.from(bucket).download(user.id+'/'+f.name);if(error){statusBox.textContent=error.message;return}const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=f.name;a.click();URL.revokeObjectURL(url)};const del=document.createElement('button');del.textContent='Delete';del.onclick=async()=>{if(!confirm('Delete '+f.name+'?'))return;const {error}=await sb.storage.from(bucket).remove([user.id+'/'+f.name]);statusBox.textContent=error?error.message:'File deleted.';refresh()};actions.append(dl,del);row.append(name,actions);list.append(row)})}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Files | MY CLOUD AI</title>
+<link rel="stylesheet" href="platform.css">
+<script src="config.js"></script>
+<script src="cloud-client.js" defer></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg,#101827);color:var(--text,#fff)}
+header{padding:18px;background:#17243a;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{font-size:21px;margin:0}
+nav{display:flex;gap:12px;flex-wrap:wrap}
+a{color:#69baff;text-decoration:none}
+main{max-width:950px;margin:25px auto;padding:15px}
+.panel{background:var(--panel,#1b2940);padding:20px;border-radius:14px}
+h2{margin-top:0}
+input,button{padding:12px;border-radius:8px;border:1px solid #52627a;font-size:15px}
+input{background:#fff;color:#111;max-width:100%}
+button{background:#2563eb;color:white;border:0;cursor:pointer;margin:4px}
+button:disabled{opacity:.5}
+.notice{padding:12px;background:#263b58;border-radius:8px;line-height:1.5}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.toolbar input{flex:1;min-width:150px}
+.file{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px;margin:9px 0;background:#26364e;border-radius:9px;flex-wrap:wrap}
+.file-name{overflow-wrap:anywhere;flex:1;min-width:130px}
+.meta{font-size:12px;color:#c5d2e3;margin-top:5px}
+.empty{text-align:center;padding:25px;color:#c5d2e3}
+#file{width:100%;background:#fff;color:#111}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stat{background:#263b58;padding:12px;border-radius:9px;flex:1;min-width:120px}
+.stat strong{display:block;font-size:21px}
+@media(max-width:500px){header{display:block}nav{margin-top:14px}.file{display:block}.file button{margin-top:10px}}
+</style>
+</head>
+<body>
+<header>
+<h1>☁️ MY CLOUD AI — My Files</h1>
+<nav>
+<a href="index.html">Dashboard</a>
+<a href="AI-Workspace.html">Workspace</a>
+<a href="Settings.html">Settings</a>
+<a href="#" id="logout">Logout</a>
+</nav>
+</header>
+
+<main>
+<section class="panel">
+<h2>📁 My Private Files</h2>
+<p class="notice" id="status">आपकी Private Storage तैयार की जा रही है...</p>
+
+<div id="app" hidden>
+<p id="who"></p>
+
+<h3>⬆️ Upload New File</h3>
+<input type="file" id="file">
+<button id="upload">Upload File</button>
+
+<div class="stats">
+<div class="stat">
+<strong id="fileCount">0</strong>
+<small>Total Files</small>
+</div>
+<div class="stat">
+<strong id="totalSize">0 B</strong>
+<small>Total Listed Size</small>
+</div>
+</div>
+
+<h3>📂 Your Files</h3>
+<div class="toolbar">
+<input type="search" id="search" placeholder="Search files...">
+<button id="refresh">↻ Refresh</button>
+</div>
+<div id="list">
+<div class="empty">Loading files...</div>
+</div>
+</div>
+
+<p><a href="Login.html">Login</a> · <a href="Signup.html">Create Account</a></p>
+</section>
+</main>
+
+<script>
+const statusBox=document.getElementById('status');
+const app=document.getElementById('app');
+const list=document.getElementById('list');
+let allFiles=[];
+let currentUser=null;
+
+function safeName(name){
+return name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-100);
+}
+
+function formatSize(bytes){
+if(bytes===undefined||bytes===null)return 'Size unavailable';
+if(bytes<1024)return bytes+' B';
+if(bytes<1048576)return (bytes/1024).toFixed(1)+' KB';
+return (bytes/1048576).toFixed(2)+' MB';
+}
+
+function fileType(name){
+const ext=name.split('.').pop().toLowerCase();
+const types={
+jpg:'🖼️ Image',jpeg:'🖼️ Image',png:'🖼️ Image',
+webp:'🖼️ Image',gif:'🖼️ Image',
+pdf:'📕 PDF',doc:'📝 Document',docx:'📝 Document',
+txt:'📄 Text',mp3:'🎵 Audio',wav:'🎵 Audio',
+mp4:'🎬 Video',webm:'🎬 Video',
+zip:'📦 Archive',html:'🌐 HTML',js:'💻 Code'
+};
+return types[ext]||'📄 File';
+}
+
+function showFiles(){
+const q=document.getElementById('search').value.toLowerCase();
+const filtered=allFiles.filter(f=>f.name.toLowerCase().includes(q));
+list.innerHTML='';
+
+if(!filtered.length){
+list.innerHTML='<div class="empty">कोई File नहीं मिली।</div>';
+return;
+}
+
+filtered.forEach(f=>{
+const row=document.createElement('div');
+row.className='file';
+
+const info=document.createElement('div');
+info.className='file-name';
+
+const name=document.createElement('strong');
+name.textContent='📄 '+f.name;
+
+const meta=document.createElement('div');
+meta.className='meta';
+meta.textContent=fileType(f.name)+' · '+formatSize(f.metadata?.size);
+
+info.append(name,meta);
+
+const actions=document.createElement('div');
+
+const download=document.createElement('button');
+download.textContent='⬇ Download';
+download.onclick=()=>downloadFile(f);
+
+const del=document.createElement('button');
+del.textContent='🗑 Delete';
+del.onclick=()=>deleteFile(f);
+
+actions.append(download,del);
+row.append(info,actions);
+list.append(row);
+});
+}
+
+async function refresh(){
+const sb=window.MY_CLOUD?.client;
+const bucket=window.MY_CLOUD_CONFIG?.storageBucket;
+
+if(!sb||!currentUser)return;
+
+statusBox.textContent='Files लोड हो रही हैं...';
+
+const {data,error}=await sb.storage.from(bucket).list(currentUser.id,{
+limit:100,
+sortBy:{column:'name',order:'asc'}
+});
+
+if(error){
+statusBox.textContent='Error: '+error.message;
+return;
+}
+
+allFiles=(data||[]).filter(f=>f.name&&!f.name.startsWith('.'));
+document.getElementById('fileCount').textContent=allFiles.length;
+
+const bytes=allFiles.reduce((sum,f)=>sum+(Number(f.metadata?.size)||0),0);
+document.getElementById('totalSize').textContent=formatSize(bytes);
+
+showFiles();
+statusBox.textContent='✅ Storage Connected. आपकी Files सुरक्षित User Folder में हैं।';
+}
+
+async function downloadFile(file){
+const sb=window.MY_CLOUD.client;
+const path=currentUser.id+'/'+file.name;
+statusBox.textContent='Downloading...';
+
+const {data,error}=await sb.storage
+.from(window.MY_CLOUD_CONFIG.storageBucket)
+.download(path);
+
+if(error){
+statusBox.textContent='Download Error: '+error.message;
+return;
+}
+
+const url=URL.createObjectURL(data);
+const a=document.createElement('a');
+a.href=url;
+a.download=file.name;
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+statusBox.textContent='Download शुरू हो गया।';
+}
+
+async function deleteFile(file){
+if(!confirm('क्या आप '+file.name+' Delete करना चाहते हैं?'))return;
+
+const sb=window.MY_CLOUD.client;
+const {error}=await sb.storage
+.from(window.MY_CLOUD_CONFIG.storageBucket)
+.remove([currentUser.id+'/'+file.name]);
+
+if(error){
+statusBox.textContent='Delete Error: '+error.message;
+return;
+}
+
+statusBox.textContent='✅ File Deleted.';
+await refresh();
+}
+
+async function init(){
+const sb=window.MY_CLOUD?.client;
+
+if(!sb){
+statusBox.textContent='Supabase Connected नहीं है। config.js और SETUP-GUIDE.txt चेक करें।';
+return;
+}
+
+const {data,error}=await sb.auth.getUser();
+
+if(error||!data.user){
+statusBox.textContent='कृपया Login करें।';
+return;
+}
+
+currentUser=data.user;
+app.hidden=false;
+document.getElementById('who').textContent='👤 Signed in: '+currentUser.email;
+await refresh();
+}
+
 document.addEventListener('mycloud-ready',init);
-document.getElementById('upload').onclick=async()=>{const f=document.getElementById('file').files[0];if(!f)return statusBox.textContent='Choose a file first.';const sb=window.MY_CLOUD.client,user=(await sb.auth.getUser()).data.user;if(!user)return;const path=user.id+'/'+Date.now()+'-'+safeName(f.name);const {error}=await sb.storage.from(window.MY_CLOUD_CONFIG.storageBucket).upload(path,f,{upsert:false});statusBox.textContent=error?error.message:'Uploaded successfully.';refresh()};
-document.getElementById('logout').onclick=async e=>{e.preventDefault();if(window.MY_CLOUD?.client){await window.MY_CLOUD.client.auth.signOut()}location.href='Login.html'};
-</script></body></html>
+
+document.getElementById('upload').onclick=async()=>{
+const f=document.getElementById('file').files[0];
+if(!f){
+statusBox.textContent='पहले कोई File चुनें।';
+return;
+}
+
+const sb=window.MY_CLOUD?.client;
+if(!sb||!currentUser)return;
+
+const path=currentUser.id+'/'+Date.now()+'-'+safeName(f.name);
+const btn=document.getElementById('upload');
+btn.disabled=true;
+statusBox.textContent='Uploading...';
+
+const {error}=await sb.storage
+.from(window.MY_CLOUD_CONFIG.storageBucket)
+.upload(path,f,{upsert:false});
+
+btn.disabled=false;
+
+if(error){
+statusBox.textContent='Upload Error: '+error.message;
+return;
+}
+
+document.getElementById('file').value='';
+statusBox.textContent='✅ Upload Successful!';
+await refresh();
+};
+
+document.getElementById('search').addEventListener('input',showFiles);
+document.getElementById('refresh').onclick=refresh;
+
+document.getElementById('logout').onclick=async e=>{
+e.preventDefault();
+if(window.MY_CLOUD?.client){
+await window.MY_CLOUD.client.auth.signOut();
+}
+location.href='Login.html';
+};
+
+function applyTheme(){
+const theme=localStorage.getItem('mycloud-theme');
+if(theme==='light'){
+document.body.style.background='#f1f5f9';
+document.body.style.color='#172033';
+document.querySelector('.panel').style.background='#fff';
+}
+}
+applyTheme();
+</script>
+</body>
+</html>
