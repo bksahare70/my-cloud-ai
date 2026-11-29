@@ -1,7 +1,198 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a"><title>Profile | MY CLOUD AI</title><link rel="stylesheet" href="platform.css"><script src="config.js"></script><script src="cloud-client.js" defer></script>
-<style>.panel{max-width:720px;margin:20px auto}.muted{color:#64748b}#status{overflow-wrap:anywhere}button:disabled{opacity:.55;cursor:not-allowed}</style></head><body><header><h1>👤 MY CLOUD AI — Profile</h1><nav><a href="index.html">Dashboard</a><a href="My-Files.html">My Files</a><a href="Settings.html">Settings</a><a href="Login.html">Login</a></nav></header>
-<main><section class="panel"><h2>Account information</h2><p id="status" class="notice" role="status" aria-live="polite">Checking cloud connection…</p><p><b>Email:</b> <span id="email">—</span></p><p><b>User ID:</b> <span id="uid">—</span></p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="button" href="My-Files.html">Open My Files</a><button id="logout" type="button" disabled>Sign out</button></div><p class="muted">This page displays the signed-in Supabase account only. It does not store passwords or create a separate profile database.</p></section></main>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14285a">
+<title>My Profile | MY CLOUD AI</title>
+<link rel="stylesheet" href="platform.css">
+<script src="config.js"></script>
+<script src="cloud-client.js" defer></script>
+<style>
+:root{--bg:#f3f6fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
+html[data-theme="dark"]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Arial,sans-serif}
+header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
+header,main,footer{max-width:1000px;margin:auto}
+header h1{margin:0}
+header p{color:#e4edff}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+nav a{color:white;text-decoration:none;padding:8px 11px;border:1px solid #ffffff55;border-radius:9px}
+main{padding:20px 14px}
+.panel{max-width:720px;margin:16px auto;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}
+.info{background:var(--bg);border:1px solid var(--line);padding:13px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}
+.label{color:var(--muted);font-size:13px}
+.value{font-weight:600;overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button,.button{font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--accent);color:white;border:0}
+.danger{border-color:#dc5555;color:#dc5555}
+button:disabled{opacity:.55;cursor:not-allowed}
+.muted{color:var(--muted)}
+#status{overflow-wrap:anywhere}
+footer{text-align:center;padding:22px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+<h1>👤 MY CLOUD AI — Profile</h1>
+<p>आपकी Account Information और Profile Settings</p>
+<nav>
+<a href="index.html">⌂ Dashboard</a>
+<a href="AI-Workspace.html">Workspace</a>
+<a href="My-Files.html">My Files</a>
+<a href="Settings.html">Settings</a>
+<a href="Login.html">Login</a>
+</nav>
+</header>
+
+<main>
+<section class="panel">
+<h2>👤 Account Information</h2>
+<p id="status" class="info" role="status" aria-live="polite">Cloud connection जाँची जा रही है...</p>
+
+<div class="info">
+<div class="label">Account Email</div>
+<div class="value" id="email">—</div>
+</div>
+
+<div class="info">
+<div class="label">User ID</div>
+<div class="value" id="uid">—</div>
+</div>
+
+<div class="info">
+<div class="label">Account Status</div>
+<div class="value" id="accountStatus">Checking...</div>
+</div>
+
+<div class="actions">
+<button class="primary" id="refresh" type="button">↻ Refresh Profile</button>
+<button class="danger" id="logout" type="button" disabled>Sign Out</button>
+</div>
+
+<p class="muted">यह पेज आपके Supabase Login Account की जानकारी दिखाता है। यह कोई नया Account या अलग Profile Database नहीं बनाता।</p>
+</section>
+
+<section class="panel">
+<h2>⚡ Quick Access</h2>
+<p class="muted">अपने MY CLOUD AI के दूसरे पेज जल्दी खोलें।</p>
+<div class="actions">
+<a class="button" href="My-Files.html">📁 My Files</a>
+<a class="button" href="Settings.html">⚙️ Settings</a>
+<a class="button" href="AI-Workspace.html">🖥️ Workspace</a>
+<a class="button" href="Storage-Cloud.html">☁️ Storage Cloud</a>
+</div>
+</section>
+
+<section class="panel">
+<h2>🎨 Appearance</h2>
+<div class="actions">
+<button id="themeBtn" type="button">🌙 Dark / Light Theme</button>
+</div>
+<p class="muted">Theme की पसंद आपके Browser में सेव होगी।</p>
+</section>
+</main>
+
+<footer>MY CLOUD AI • My Account</footer>
+
 <script>
-(()=>{const status=document.getElementById('status'),email=document.getElementById('email'),uid=document.getElementById('uid'),logout=document.getElementById('logout');let sb=null;async function load(){sb=window.MY_CLOUD&&window.MY_CLOUD.client;if(!sb){status.textContent='Cloud connection is not ready. Check your internet connection and Supabase setup, then reload.';return}try{const {data,error}=await sb.auth.getUser();if(error)throw error;if(!data.user){status.textContent='You are not signed in. Please log in to view your account.';email.textContent='Not signed in';uid.textContent='—';logout.disabled=true;return}email.textContent=data.user.email||'Email unavailable';uid.textContent=data.user.id;status.textContent='Account connected.';logout.disabled=false}catch(e){status.textContent=e.message||'Could not load account information.'}}document.addEventListener('mycloud-ready',load);if(window.MY_CLOUD&&window.MY_CLOUD.client)load();logout.addEventListener('click',async()=>{if(!sb)return;logout.disabled=true;try{const {error}=await sb.auth.signOut();if(error)throw error;status.textContent='Signed out successfully.';email.textContent='Not signed in';uid.textContent='—';location.href='Login.html'}catch(e){status.textContent=e.message||'Sign out failed.';logout.disabled=false}})})();
-</script></body></html>
+(()=>{
+const status=document.getElementById('status');
+const email=document.getElementById('email');
+const uid=document.getElementById('uid');
+const accountStatus=document.getElementById('accountStatus');
+const logout=document.getElementById('logout');
+const refresh=document.getElementById('refresh');
+let sb=null;
+let loading=false;
+
+function applyTheme(){
+const dark=localStorage.getItem('mycloud-theme')==='dark';
+document.documentElement.dataset.theme=dark?'dark':'light';
+}
+
+document.getElementById('themeBtn').addEventListener('click',()=>{
+const dark=document.documentElement.dataset.theme!=='dark';
+localStorage.setItem('mycloud-theme',dark?'dark':'light');
+applyTheme();
+});
+applyTheme();
+
+async function loadProfile(){
+if(loading)return;
+loading=true;
+refresh.disabled=true;
+status.textContent='Account information लोड हो रही है...';
+
+sb=window.MY_CLOUD&&window.MY_CLOUD.client;
+
+if(!sb){
+status.textContent='Cloud connection तैयार नहीं है। Internet और Supabase Setup जाँचें और दोबारा कोशिश करें।';
+accountStatus.textContent='Connection unavailable';
+loading=false;
+refresh.disabled=false;
+return;
+}
+
+try{
+const {data,error}=await sb.auth.getUser();
+if(error)throw error;
+
+if(!data.user){
+status.textContent='आप Login नहीं हैं। Profile देखने के लिए पहले Login करें।';
+email.textContent='Not signed in';
+uid.textContent='—';
+accountStatus.textContent='Not signed in';
+logout.disabled=true;
+return;
+}
+
+email.textContent=data.user.email||'Email unavailable';
+uid.textContent=data.user.id;
+accountStatus.textContent=data.user.email_confirmed_at?'Email verified':'Account signed in';
+status.textContent='आपका Account सफलतापूर्वक Connected है।';
+logout.disabled=false;
+
+}catch(e){
+status.textContent=e.message||'Profile लोड नहीं हो सकी।';
+accountStatus.textContent='Unable to verify';
+}finally{
+loading=false;
+refresh.disabled=false;
+}
+}
+
+refresh.addEventListener('click',loadProfile);
+
+document.addEventListener('mycloud-ready',loadProfile);
+if(window.MY_CLOUD&&window.MY_CLOUD.client){
+loadProfile();
+}
+
+logout.addEventListener('click',async()=>{
+if(!sb)return;
+logout.disabled=true;
+status.textContent='Sign Out हो रहा है...';
+
+try{
+const {error}=await sb.auth.signOut();
+if(error)throw error;
+
+status.textContent='आप सफलतापूर्वक Sign Out हो गए हैं।';
+email.textContent='Not signed in';
+uid.textContent='—';
+accountStatus.textContent='Not signed in';
+window.location.href='Login.html';
+
+}catch(e){
+status.textContent=e.message||'Sign Out नहीं हो सका।';
+logout.disabled=false;
+}
+});
+})();
+</script>
+</body>
+</html>
