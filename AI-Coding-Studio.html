@@ -155,7 +155,11 @@ h1{color:#2457d6}
   <p id="myCodeLoadStatus" role="status" aria-live="polite"></p>
   <button id="myCodeCloudUpdate" type="button">
   🔄 Update Existing Project
-  </button>  
+  </button>
+    <button id="myCodeCloudDelete" type="button"
+  style="background:#dc2626;color:white;padding:10px;border:0;border-radius:8px">
+  🗑️ Delete Project
+    </button>
   </div>
 <p id="myCodeCloudStatus" role="status" aria-live="polite"></p>
 <iframe id="myCodePreview" title="Code Preview"
@@ -383,7 +387,59 @@ document.getElementById("myCodeCloudUpdate").onclick = async () => {
   } finally {
     button.disabled = false;
   }
-};  
+};
+  document.getElementById("myCodeCloudDelete").onclick = async () => {
+  const button = document.getElementById("myCodeCloudDelete");
+  const status = document.getElementById("myCodeLoadStatus");
+
+  const selected = fileSelect.value;
+
+  if (!selected) {
+    status.textContent = "पहले Project चुनें।";
+    return;
+  }
+
+  if (!confirm("क्या आप यह Project हमेशा के लिए Delete करना चाहते हैं?")) {
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = "Project Delete हो रहा है...";
+
+  try {
+    const cloud = window.MY_CLOUD;
+
+    if (!cloud || !cloud.client || !cloud.user) {
+      throw new Error("पहले Login करें।");
+    }
+
+    const { data: authData, error: authError } =
+      await cloud.client.auth.getUser();
+
+    if (authError || !authData.user) {
+      throw new Error("दोबारा Login करें।");
+    }
+
+    const path = authData.user.id + "/" + selected;
+
+    const { error } = await cloud.client.storage
+      .from(window.MY_CLOUD_CONFIG.storageBucket)
+      .remove([path]);
+
+    if (error) throw error;
+
+    fileSelect.querySelector(
+      'option[value="' + CSS.escape(selected) + '"]'
+    )?.remove();
+
+    fileSelect.value = "";
+    status.textContent = "✅ Project Delete हो गया!";
+  } catch (error) {
+    status.textContent = "❌ " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
 })();
   </script>
 </body>
