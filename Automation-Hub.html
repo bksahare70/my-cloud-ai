@@ -1,1 +1,258 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Automation Hub | MY CLOUD AI</title><style>*{box-sizing:border-box}body{margin:0;padding:20px 14px;font:16px/1.55 system-ui;background:#0b1224;color:#eef4ff;max-width:850px;margin:auto}a{color:#8ab4ff}.panel{background:#121d35;border:1px solid #293957;border-radius:12px;padding:16px;margin:14px 0}label{display:block;padding:10px 0}input{margin-right:8px}small,.muted{color:#aab8d0}button{padding:10px 14px;border-radius:9px;border:1px solid #52627e;background:#1b2b49;color:white}</style></head><body><h1>🔁 Automation Hub</h1><p>Plan and track your workflows from one place.</p><p><a href="index.html">⌂ Home</a> · <a href="AI-Workspace.html">AI Workspace</a> · <a href="AI-Prompt-Studio.html">Prompt Studio</a></p><div class="panel"><b>Workflow checklist</b><p class="muted">This is a browser-local checklist. It saves checked items on this device; it does not run tasks in the background, access accounts, or automate external websites.</p><label><input type="checkbox" data-task="prompt"> Prepare prompt in Prompt Studio</label><label><input type="checkbox" data-task="provider"> Open the selected AI provider</label><label><input type="checkbox" data-task="review"> Review generated output</label><label><input type="checkbox" data-task="save"> Save final files to My Files</label><label><input type="checkbox" data-task="backup"> Verify backup is available</label><button id="reset" type="button">Reset checklist</button><p id="status" class="muted" role="status" aria-live="polite"></p></div><script>(()=>{const items=[...document.querySelectorAll('[data-task]')],status=document.getElementById('status');const key='mycloud-automation-checklist';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}items.forEach(x=>{x.checked=!!saved[x.dataset.task];x.addEventListener('change',()=>{saved[x.dataset.task]=x.checked;try{localStorage.setItem(key,JSON.stringify(saved));status.textContent='Checklist saved on this device.'}catch(e){status.textContent='Browser storage unavailable; checklist may not persist.'}})});document.getElementById('reset').addEventListener('click',()=>{items.forEach(x=>x.checked=false);saved={};try{localStorage.removeItem(key)}catch(e){}status.textContent='Checklist reset.'})})();</script></body></html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automation Hub | MY CLOUD AI</title>
+<style>
+:root{--bg:#f1f5fb;--panel:#fff;--ink:#17233d;--muted:#64748b;--line:#dce5f2;--accent:#2563eb}
+[data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--line:#293957;--accent:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;padding:18px 14px;font:15px/1.55 system-ui,Arial;background:var(--bg);color:var(--ink)}
+.wrap{max-width:850px;margin:auto}
+a{color:var(--accent);text-decoration:none}
+header{padding:20px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white;border-radius:14px}
+header h1{margin:0}
+header p{margin:6px 0;color:#e4edff}
+nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+nav a{color:white}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin:15px 0}
+input,button{padding:11px;border-radius:9px;border:1px solid var(--line);font-size:14px}
+input{background:var(--bg);color:var(--ink);max-width:100%}
+button{background:var(--accent);color:white;cursor:pointer;border:0;margin:4px}
+button.secondary{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1;min-width:130px}
+.task{display:flex;align-items:center;gap:9px;padding:11px 5px;border-bottom:1px solid var(--line)}
+.task input{width:18px;height:18px}
+.task span{flex:1;overflow-wrap:anywhere}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.progress{height:12px;background:var(--line);border-radius:20px;overflow:hidden;margin:12px 0}
+.bar{height:100%;width:0;background:#16a34a;transition:width .2s}
+.muted{color:var(--muted)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{flex:1;min-width:100px;padding:12px;background:var(--bg);border-radius:9px}
+.stat strong{display:block;font-size:22px}
+#status{min-height:24px}
+footer{text-align:center;color:var(--muted);padding:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🔁 Automation Hub</h1>
+<p>अपने AI Workflows की योजना बनाएँ और Progress ट्रैक करें।</p>
+<nav>
+<a href="index.html">⌂ Home</a>
+<a href="AI-Workspace.html">Workspace</a>
+<a href="AI-Prompt-Studio.html">Prompt Studio</a>
+<a href="My-Files.html">My Files</a>
+</nav>
+</header>
+
+<section class="panel">
+<div class="row" style="justify-content:space-between;align-items:center">
+<h2>⚙️ Workflow Manager</h2>
+<button class="secondary" id="theme">🌙 / ☀️ Theme</button>
+</div>
+<p class="muted">अपना Workflow बनाएँ और उसके काम पूरे होने पर टिक करें।</p>
+<div class="row">
+<input id="workflowName" placeholder="Workflow का नाम">
+<button id="create">+ Create Workflow</button>
+</div>
+<div class="row" style="margin-top:12px">
+<select id="workflowSelect" style="flex:1;padding:11px;border-radius:9px;background:var(--bg);color:var(--ink);border:1px solid var(--line)">
+<option value="">Select Workflow</option>
+</select>
+<button class="secondary" id="deleteWorkflow">Delete Workflow</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>📋 Tasks</h2>
+<div class="stats">
+<div class="stat"><strong id="total">0</strong><small>Total Tasks</small></div>
+<div class="stat"><strong id="completed">0</strong><small>Completed</small></div>
+<div class="stat"><strong id="percent">0%</strong><small>Progress</small></div>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="row">
+<input id="taskInput" placeholder="नया Task लिखें">
+<button id="addTask">+ Add Task</button>
+</div>
+<div id="tasks"></div>
+<div class="row" style="margin-top:15px">
+<button class="secondary" id="reset">Reset Tasks</button>
+<button class="secondary" id="export">Export Backup</button>
+</div>
+<p id="status" class="muted" role="status" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+<h3>💡 Sample Workflow</h3>
+<p class="muted">AI Content Creation के लिए उदाहरण Tasks:</p>
+<ul>
+<li>Prompt Studio में Prompt तैयार करें</li>
+<li>AI Provider खोलें</li>
+<li>Output को Review करें</li>
+<li>Final File Download करें</li>
+<li>My Files में सुरक्षित रखें</li>
+</ul>
+</section>
+
+<p class="muted">नोट: यह Browser में चलने वाला Workflow Planner है। यह Background में अपने-आप Tasks नहीं चलाता और न ही बाहरी Accounts को नियंत्रित करता है। Data इसी Browser और Device में सेव होता है।</p>
+<footer>MY CLOUD AI • Automation Hub</footer>
+</div>
+
+<script>
+(()=>{
+const key='mycloud-automation-workflows';
+let workflows={};
+let active='';
+const $=id=>document.getElementById(id);
+try{workflows=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){workflows={}}
+
+function save(){
+try{localStorage.setItem(key,JSON.stringify(workflows));$('status').textContent='✅ Changes इस Device में Save हो गए।'}
+catch(e){$('status').textContent='Browser Storage उपलब्ध नहीं है।'}
+}
+
+function refreshSelect(){
+const select=$('workflowSelect');
+select.innerHTML='<option value="">Select Workflow</option>';
+Object.keys(workflows).forEach(id=>{
+const option=document.createElement('option');
+option.value=id;
+option.textContent=workflows[id].name;
+select.append(option);
+});
+select.value=active;
+}
+
+function update(){
+const workflow=workflows[active];
+const tasks=workflow?workflow.tasks:[];
+const done=tasks.filter(t=>t.done).length;
+const total=tasks.length;
+const percent=total?Math.round(done/total*100):0;
+$('total').textContent=total;
+$('completed').textContent=done;
+$('percent').textContent=percent+'%';
+$('bar').style.width=percent+'%';
+$('tasks').innerHTML='';
+
+if(!workflow){
+$('tasks').innerHTML='<p class="muted">पहले एक Workflow बनाएँ।</p>';
+return;
+}
+
+if(!tasks.length){
+$('tasks').innerHTML='<p class="muted">अभी कोई Task नहीं है।</p>';
+return;
+}
+
+tasks.forEach((task,index)=>{
+const row=document.createElement('div');
+row.className='task'+(task.done?' done':'');
+const checkbox=document.createElement('input');
+checkbox.type='checkbox';
+checkbox.checked=task.done;
+checkbox.onchange=()=>{
+task.done=checkbox.checked;
+save();
+update();
+};
+const label=document.createElement('span');
+label.textContent=task.text;
+const del=document.createElement('button');
+del.className='secondary';
+del.textContent='Delete';
+del.onclick=()=>{
+workflow.tasks.splice(index,1);
+save();
+update();
+};
+row.append(checkbox,label,del);
+$('tasks').append(row);
+});
+}
+
+$('create').onclick=()=>{
+const name=$('workflowName').value.trim();
+if(!name){$('status').textContent='Workflow का नाम लिखें।';return}
+const id='wf-'+Date.now();
+workflows[id]={name,tasks:[]};
+active=id;
+$('workflowName').value='';
+save();
+refreshSelect();
+update();
+};
+
+$('workflowSelect').onchange=()=>{
+active=$('workflowSelect').value;
+update();
+};
+
+$('addTask').onclick=()=>{
+const text=$('taskInput').value.trim();
+if(!active){$('status').textContent='पहले Workflow बनाएँ।';return}
+if(!text){$('status').textContent='Task लिखें।';return}
+workflows[active].tasks.push({text,done:false});
+$('taskInput').value='';
+save();
+update();
+};
+
+$('taskInput').addEventListener('keydown',e=>{
+if(e.key==='Enter')$('addTask').click();
+});
+
+$('deleteWorkflow').onclick=()=>{
+if(!active)return;
+if(!confirm('इस Workflow को Delete करें?'))return;
+delete workflows[active];
+active='';
+save();
+refreshSelect();
+update();
+};
+
+$('reset').onclick=()=>{
+if(!active)return;
+if(!confirm('इस Workflow के सभी Tasks हटाएँ?'))return;
+workflows[active].tasks=[];
+save();
+update();
+};
+
+$('export').onclick=()=>{
+const blob=new Blob([JSON.stringify(workflows,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download='mycloud-workflows-backup.json';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+$('status').textContent='Backup Download शुरू हुआ।';
+};
+
+$('theme').onclick=()=>{
+const dark=document.documentElement.dataset.theme!=='dark';
+document.documentElement.dataset.theme=dark?'dark':'light';
+try{localStorage.setItem('mycloud-theme',dark?'dark':'light')}catch(e){}
+};
+
+try{
+if(localStorage.getItem('mycloud-theme')==='dark')
+document.documentElement.dataset.theme='dark';
+}catch(e){}
+
+const ids=Object.keys(workflows);
+if(ids.length)active=ids[0];
+refreshSelect();
+update();
+})();
+</script>
+</body>
+</html>
