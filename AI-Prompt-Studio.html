@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="hi">
+  <script src="./config.js"></script>
+<script src="./cloud-client.js" defer></script>
+<script src="./mycloud-files.js" defer></script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -83,6 +86,8 @@ body.dark .small{color:#b4c1d4}
 
 <button onclick="copyPrompt()">📋 Copy Prompt</button>
 <button onclick="savePrompt()">💾 Save Prompt</button>
+  <button type="button" id="savePromptCloud">📁 Save to My All Files</button>
+<button type="button" id="downloadPromptTxt">⬇️ Download Prompt TXT</button>
 </section>
 
 <section class="card">
@@ -244,5 +249,59 @@ document.body.classList.add("dark");
 }
 showSaved();
 </script>
+  <script>
+(function(){
+function getData(){
+return{
+title:document.getElementById("promptTitle").value.trim()||"MY-CLOUD-Prompt",
+prompt:document.getElementById("output").value.trim()
+};
+}
+
+document.getElementById("downloadPromptTxt").onclick=()=>{
+const d=getData();
+if(!d.prompt){
+alert("पहले Prompt बनाएँ।");
+return;
+}
+const blob=new Blob(
+["\uFEFF"+d.title+"\n\n"+d.prompt],
+{type:"text/plain;charset=utf-8"}
+);
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="my-cloud-prompt.txt";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+
+document.getElementById("savePromptCloud").onclick=async()=>{
+const d=getData();
+if(!d.prompt){
+alert("पहले Prompt बनाएँ।");
+return;
+}
+if(!window.MYCloudFiles||!window.MYCloudFiles.ready()){
+alert("पहले Login करें।");
+return;
+}
+const b=document.getElementById("savePromptCloud");
+b.disabled=true;
+try{
+await window.MYCloudFiles.save(
+new Blob(["\uFEFF"+d.title+"\n\n"+d.prompt],
+{type:"text/plain;charset=utf-8"}),
+{filename:"MY-CLOUD-Prompt.txt",category:"Prompt"}
+);
+alert("Prompt My All Files में सेव हो गया।");
+}catch(e){
+alert(e.message||"Cloud Save असफल रहा।");
+}finally{
+b.disabled=false;
+}
+};
+})();
+  </script>
 </body>
 </html>
