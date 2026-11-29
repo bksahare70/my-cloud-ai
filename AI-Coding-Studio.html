@@ -117,7 +117,33 @@ AI Coding Studio में कोड लिखने, वेबसाइट औ�
 <a class="card" data-search="github pages free hosting" href="https://pages.github.com/" target="_blank" rel="noopener"><b>GitHub Pages</b><small>Static Website Hosting ↗</small></a>
 </div>
 </section>
-
+<section class="note">
+<h2>⌨️ MY CLOUD HTML Playground</h2>
+<p>अपना HTML, CSS और JavaScript लिखें और Preview देखें।</p>
+<textarea id="myCodeEditor" rows="12" style="width:100%;box-sizing:border-box;padding:12px;font-family:monospace">
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:Arial;padding:20px;background:#f2f6ff}
+h1{color:#2457d6}
+</style>
+</head>
+<body>
+<h1>Hello MY CLOUD AI!</h1>
+<p>अपना कोड यहाँ बदलें।</p>
+<button onclick="alert('Code चल रहा है!')">Test Button</button>
+</body>
+</html>
+</textarea>
+<button id="myCodeRun" type="button">▶️ Run Code</button>
+<button id="myCodeDownload" type="button">⬇️ Download HTML</button>
+<iframe id="myCodePreview" title="Code Preview"
+sandbox="allow-scripts"
+style="width:100%;height:300px;background:white;border:1px solid #aaa;margin-top:10px"></iframe>
+<p>यह लोकल HTML Playground है, AI Code Generator नहीं।</p>
+</section>
 <p id="empty" class="empty" hidden>कोई टूल नहीं मिला। दूसरा शब्द लिखकर खोजें।</p>
 
 <p class="note">
@@ -160,5 +186,32 @@ empty.hidden=count!==0;
 });
 })();
 </script>
+  <script>
+(function(){
+const editor=document.getElementById("myCodeEditor");
+if(!editor)return;
+const frame=document.getElementById("myCodePreview");
+
+function run(){
+frame.srcdoc=editor.value;
+}
+
+document.getElementById("myCodeRun").onclick=run;
+
+document.getElementById("myCodeDownload").onclick=()=>{
+const blob=new Blob([editor.value],{
+type:"text/html;charset=utf-8"
+});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="my-cloud-project.html";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+
+run();
+})();
+  </script>
 </body>
 </html>
