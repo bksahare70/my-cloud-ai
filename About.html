@@ -1,19 +1,139 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a"><title>About MY CLOUD AI | MY CLOUD AI</title><style>
-:root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
-[data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
-header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
-header .wrap,main,.foot{max-width:1100px;margin:auto}h1{margin:0;font-size:clamp(24px,5vw,36px)}header p{margin:6px 0 0;color:#e4edff}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a,.btn{color:white;background:#ffffff22;border:1px solid #ffffff44;padding:8px 12px;border-radius:10px;text-decoration:none}
-main{padding:20px 14px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14285a">
+<title>About MY CLOUD AI</title>
+<style>
+:root{--bg:#f3f6fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
+[data-theme="dark"]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,Arial,sans-serif}
+header{background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white;padding:25px 16px}
+.wrap,main,footer{max-width:1050px;margin:auto}
+h1{font-size:clamp(26px,5vw,38px);margin:0}
+header p{color:#e4edff;margin:7px 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+nav a{color:white;text-decoration:none;padding:7px 11px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff18}
+main{padding:20px 14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 input{flex:1;min-width:180px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
-button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none;min-height:100px}
-.card:hover{border-color:var(--accent);transform:translateY(-1px)}.card b{display:block;font-size:16px}.card small{color:var(--muted)}
-section{margin:20px 0}.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted)}
-footer{padding:20px 14px;text-align:center;color:var(--muted)}a{color:var(--accent)}
-@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:11px}}
-</style></head><body><header><div class="wrap"><h1>☁️ About MY CLOUD AI</h1><p>A simple directory of AI and cloud links.</p><nav><a href="index.html">⌂ Home</a><a href="AI-Video-Studio.html">Video</a><a href="AI-Image-Studio.html">Image</a><a href="AI-Chat-Studio.html">Chat</a><a href="AI-Audio-Studio.html">Audio</a><a href="GPU-Cloud.html">Cloud</a></nav></div></header><main><div class='note'>MY CLOUD AI is an independent directory project. It is not affiliated with the listed providers.</div></main><footer>MY CLOUD AI • Tool directory • External services have their own terms and limits.</footer><script>
-(function(){const saved=localStorage.getItem('mycloud-theme');if(saved==='dark')document.documentElement.dataset.theme='dark';const t=document.getElementById('theme');if(t)t.onclick=()=>{const d=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=d?'dark':'light';localStorage.setItem('mycloud-theme',d?'dark':'light')};const s=document.getElementById('search');if(s)s.addEventListener('input',()=>{const q=s.value.toLowerCase();document.querySelectorAll('[data-search]').forEach(el=>el.hidden=!el.dataset.search.includes(q))});})();
-</script></body></html>
+button{padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer}
+section{margin:20px 0}
+.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{color:var(--ink);text-decoration:none;display:block}
+.card b{display:block;font-size:16px}
+.card small{color:var(--muted)}
+.card:hover{border-color:var(--accent)}
+.muted{color:var(--muted)}
+footer{text-align:center;padding:22px 14px;color:var(--muted)}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>☁️ MY CLOUD AI</h1>
+<p>आपका AI और Cloud Tools का एक आसान डिजिटल प्लेटफॉर्म।</p>
+<nav>
+<a href="index.html">⌂ Home</a>
+<a href="AI-Workspace.html">Workspace</a>
+<a href="AI-Chat-Studio.html">Chat</a>
+<a href="AI-Image-Studio.html">Image</a>
+<a href="AI-Video-Studio.html">Video</a>
+<a href="Profile.html">Profile</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="toolbar">
+<input id="search" type="search" placeholder="स्टूडियो खोजें...">
+<button id="theme">🌙 Theme बदलें</button>
+</div>
+
+<section class="panel">
+<h2>हमारे बारे में</h2>
+<p><b>MY CLOUD AI</b> एक स्वतंत्र AI और Cloud Tools Directory प्रोजेक्ट है। इसका उद्देश्य अलग-अलग AI टूल्स, ऑनलाइन सेवाओं और उपयोगी डिजिटल प्लेटफॉर्म को एक जगह आसान तरीके से उपलब्ध कराना है।</p>
+<p class="muted">यह प्लेटफॉर्म उपयोगकर्ताओं को सही टूल खोजने और संबंधित सेवा तक पहुँचने में मदद करता है।</p>
+</section>
+
+<section class="panel">
+<h2>🎯 हमारा उद्देश्य</h2>
+<p>AI और Cloud तकनीक को आसान बनाना, उपयोगी ऑनलाइन टूल्स की जानकारी देना और एक ही जगह से अलग-अलग स्टूडियो तक पहुँच उपलब्ध कराना।</p>
+</section>
+
+<section>
+<h2>✨ हमारी सुविधाएँ</h2>
+<div class="grid">
+<div class="card"><b>💬 AI Chat Studio</b><small>AI के साथ बातचीत और सवाल-जवाब।</small></div>
+<div class="card"><b>🎨 AI Image Studio</b><small>इमेज बनाने और एडिटिंग के बाहरी टूल्स।</small></div>
+<div class="card"><b>🎬 AI Video Studio</b><small>वीडियो बनाने और एडिटिंग के टूल्स।</small></div>
+<div class="card"><b>🎙️ AI Voice Studio</b><small>Voice और Speech से जुड़े टूल्स।</small></div>
+<div class="card"><b>🎵 AI Audio Studio</b><small>Music और Audio टूल्स।</small></div>
+<div class="card"><b>💻 AI Coding Studio</b><small>Coding और Development टूल्स।</small></div>
+<div class="card"><b>🖌️ AI Design Studio</b><small>Graphic और UI Design टूल्स।</small></div>
+<div class="card"><b>📝 AI Prompt Studio</b><small>AI Prompts तैयार और सेव करें।</small></div>
+<div class="card"><b>📁 My Files</b><small>अपने अकाउंट की फाइलें मैनेज करें।</small></div>
+<div class="card"><b>☁️ GPU Cloud</b><small>Cloud GPU प्लेटफॉर्म की जानकारी।</small></div>
+<div class="card"><b>⚙️ Automation Hub</b><small>काम और टास्क व्यवस्थित करें।</small></div>
+<div class="card"><b>🔗 Integration Center</b><small>उपयोगी सेवाओं की जानकारी।</small></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>🔒 सुरक्षा और गोपनीयता</h2>
+<p>अपने पासवर्ड या निजी API Secret किसी के साथ साझा न करें। केवल आधिकारिक वेबसाइटों पर ही लॉगिन करें। अपनी फाइलें और अकाउंट जानकारी सुरक्षित रखें।</p>
+<p>हम बाहरी सेवाओं की सुरक्षा, उपलब्धता या उनकी नीतियों को नियंत्रित नहीं करते।</p>
+</section>
+
+<section class="panel">
+<h2>ℹ️ जरूरी जानकारी</h2>
+<p>MY CLOUD AI एक स्वतंत्र प्रोजेक्ट है। यह Google, OpenAI, Microsoft या अन्य सूचीबद्ध कंपनियों का आधिकारिक उत्पाद नहीं है। बाहरी सेवाओं की कीमत, मुफ्त उपयोग की सीमा और नियम संबंधित प्रदाता तय करते हैं।</p>
+<p>कुछ सुविधाएँ बाहरी वेबसाइटों पर खुलती हैं। MY CLOUD AI स्वयं हर बाहरी टूल को चलाने या उसकी सुविधा देने का दावा नहीं करता।</p>
+</section>
+
+<section class="panel">
+<h2>🔗 उपयोगी लिंक</h2>
+<div class="grid">
+<a class="card" href="Help.html"><b>❓ Help Center</b><small>मदद और मार्गदर्शन</small></a>
+<a class="card" href="Privacy.html"><b>🔐 Privacy Policy</b><small>गोपनीयता की जानकारी</small></a>
+<a class="card" href="Terms.html"><b>📜 Terms</b><small>उपयोग की शर्तें</small></a>
+<a class="card" href="Settings.html"><b>⚙️ Settings</b><small>अपनी सेटिंग बदलें</small></a>
+<a class="card" href="Profile.html"><b>👤 Profile</b><small>अपना अकाउंट देखें</small></a>
+<a class="card" href="AI-Workspace.html"><b>🧩 Workspace</b><small>सभी स्टूडियो देखें</small></a>
+</div>
+</section>
+</main>
+
+<footer>
+MY CLOUD AI © 2026<br>
+एक स्वतंत्र AI और Cloud Tools Directory प्रोजेक्ट।
+</footer>
+
+<script>
+(function(){
+const root=document.documentElement;
+function applyTheme(){
+const saved=localStorage.getItem('mycloud-theme');
+root.dataset.theme=saved==='dark'?'dark':'light';
+}
+applyTheme();
+document.getElementById('theme').addEventListener('click',function(){
+const dark=root.dataset.theme!=='dark';
+root.dataset.theme=dark?'dark':'light';
+localStorage.setItem('mycloud-theme',dark?'dark':'light');
+});
+document.getElementById('search').addEventListener('input',function(){
+const q=this.value.trim().toLowerCase();
+document.querySelectorAll('.card').forEach(function(card){
+card.hidden=!card.textContent.toLowerCase().includes(q);
+});
+});
+})();
+</script>
+</body>
+</html>
