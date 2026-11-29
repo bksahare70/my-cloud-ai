@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#14285a">
+  
+<script src="config.js"></script>
+<script src="cloud-client.js" defer></script>
+<script src="mycloud-files.js" defer></script>
+  
 <title>MY CLOUD AI | Dashboard</title>
 <style>
 :root{--bg:#f3f6fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
@@ -408,6 +413,39 @@ updateStats();
 filterCards();
 })();
 </script>
+  
+<script>
+(function(){
+  const panel=document.createElement('section');
+  panel.style.cssText='margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel)';
+  panel.innerHTML=`
+    <h2>📁 My All Files — Shared Storage</h2>
+    <p>Chat, Image, Video, Voice और Workspace की फाइलों के लिए एक जगह।</p>
+    <p id="myCloudStorageStatus">Cloud कनेक्शन जाँच रहे हैं...</p>
+    <p>
+      <a href="My-Files.html">📁 My All Files</a> |
+      <a href="Login.html">🔐 Login</a> |
+      <a href="AI-Workspace.html">🧠 Workspace</a>
+    </p>`;
+  const welcome=document.querySelector('.welcome');
+  if(welcome) welcome.insertAdjacentElement('afterend',panel);
+
+  function check(){
+    const status=document.getElementById('myCloudStorageStatus');
+    const cloud=window.MY_CLOUD;
+    if(!cloud || !cloud.ready){
+      status.textContent='Cloud setup उपलब्ध नहीं है।';
+    }else if(cloud.user){
+      status.textContent='✓ Cloud connected — Logged in';
+    }else{
+      status.textContent='Login required — Private Storage';
+    }
+  }
+  document.addEventListener('mycloud-ready',check);
+  check();
+})();
+</script>
+  
 </body>
   </html>
   
