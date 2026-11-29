@@ -1,46 +1,177 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a"><title>Cloud Storage Options | MY CLOUD AI</title><style>
-:root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
-[data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storage Cloud | MY CLOUD AI</title>
+<style>
+:root{--bg:#f1f5fb;--panel:#fff;--ink:#17233d;--muted:#64748b;--line:#dce5f2;--accent:#2563eb}
+[data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--line:#293957;--accent:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial}
 header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
-header .wrap,main,.foot{max-width:1100px;margin:auto}h1{margin:0;font-size:clamp(24px,5vw,36px)}header p{margin:6px 0 0;color:#e4edff}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a,.btn{color:white;background:#ffffff22;border:1px solid #ffffff44;padding:8px 12px;border-radius:10px;text-decoration:none}
-main{padding:20px 14px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-input{flex:1;min-width:180px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
-button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);color:var(--ink)}
+.wrap,main{max-width:1050px;margin:auto}
+h1{margin:0;font-size:clamp(24px,5vw,35px)}
+header p{margin:7px 0;color:#e4edff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+nav a{color:white;background:#ffffff22;border:1px solid #ffffff44;padding:8px 12px;border-radius:10px;text-decoration:none}
+main{padding:20px 14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+input,select{flex:1;min-width:140px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:var(--panel);color:var(--ink)}
+button:hover,.card:hover{border-color:var(--accent)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted);margin:15px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:12px}
+.stat strong{font-size:23px;display:block}
+h2{margin-top:25px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none;min-height:100px}
-.card:hover{border-color:var(--accent);transform:translateY(-1px)}.card[hidden]{display:none!important}.card b{display:block;font-size:16px}.card small{color:var(--muted)}
-section{margin:20px 0}.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted)}
-footer{padding:20px 14px;text-align:center;color:var(--muted)}a{color:var(--accent)}
-@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:11px}}
-</style></head><body><header><div class="wrap"><h1>☁️ Cloud Storage Options</h1><p>External storage providers. Check their current free limits and privacy terms.</p><nav><a href="index.html">⌂ Home</a><a href="AI-Video-Studio.html">Video</a><a href="AI-Image-Studio.html">Image</a><a href="AI-Chat-Studio.html">Chat</a><a href="AI-Audio-Studio.html">Audio</a><a href="GPU-Cloud.html">Cloud</a></nav></div></header><main><div class="toolbar"><input id="search" placeholder="Search on this page…"><button id="theme">🌙 / ☀️ Theme</button></div><p class="note">External storage providers. Check their current free limits and privacy terms. These are external links; availability, free plans and account requirements are set by each provider.</p><div class="grid"><a class="card" data-search="google drive" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer"><b>Google Drive</b><small>Open official website ↗</small></a><a class="card" data-search="dropbox" href="https://www.dropbox.com/" target="_blank" rel="noopener noreferrer"><b>Dropbox</b><small>Open official website ↗</small></a><a class="card" data-search="onedrive" href="https://onedrive.live.com/" target="_blank" rel="noopener noreferrer"><b>OneDrive</b><small>Open official website ↗</small></a><a class="card" data-search="mega" href="https://mega.io/" target="_blank" rel="noopener noreferrer"><b>MEGA</b><small>Open official website ↗</small></a><a class="card" data-search="github" href="https://github.com/" target="_blank" rel="noopener noreferrer"><b>GitHub</b><small>Open official website ↗</small></a></div><p id="searchStatus" class="note" role="status" aria-live="polite">Showing all options.</p></main><footer>MY CLOUD AI • Tool directory • External services have their own terms and limits.</footer><script>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;color:var(--ink);text-decoration:none;display:block;min-height:115px}
+.card[hidden]{display:none}
+.card b{display:block;font-size:17px;margin-bottom:5px}
+.card small{color:var(--muted)}
+.category{display:inline-block;font-size:11px;padding:4px 8px;background:#2563eb18;color:var(--accent);border-radius:20px;margin-bottom:8px}
+.comparison{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden}
+.comparison th,.comparison td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+.comparison th{color:var(--accent)}
+footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:11px}.comparison{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>☁️ MY CLOUD AI — Storage Cloud</h1>
+<p>अपने डिजिटल Files के लिए Cloud Storage सेवाएँ खोजें।</p>
+<nav>
+<a href="index.html">⌂ Home</a>
+<a href="AI-Workspace.html">Workspace</a>
+<a href="My-Files.html">My Files</a>
+<a href="AI-Productivity.html">Productivity</a>
+<a href="Settings.html">Settings</a>
+</nav>
+</div>
+</header>
+
+<main>
+<h2>📦 Cloud Storage Dashboard</h2>
+<p class="note">यहाँ अलग-अलग Cloud Storage सेवाओं के आधिकारिक लिंक दिए गए हैं। Free Storage और अन्य सुविधाएँ समय के साथ बदल सकती हैं।</p>
+
+<div class="stats">
+<div class="stat"><strong id="total">8</strong><small>Storage Services</small></div>
+<div class="stat"><strong>5</strong><small>Categories</small></div>
+<div class="stat"><strong>₹0</strong><small>इस Directory का खर्च</small></div>
+</div>
+
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search Storage Services...">
+<select id="category">
+<option value="all">All Categories</option>
+<option value="personal">Personal Storage</option>
+<option value="secure">Privacy & Secure</option>
+<option value="business">Business Storage</option>
+<option value="developer">Developer Storage</option>
+</select>
+<button id="theme">🌙 / ☀️ Theme</button>
+</div>
+
+<h2>🗂️ Available Storage</h2>
+<div class="grid" id="grid">
+
+<a class="card" data-category="personal" data-search="google drive personal storage documents" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">
+<span class="category">Personal Storage</span><b>📁 Google Drive</b><small>Files, documents और photos</small>
+</a>
+
+<a class="card" data-category="personal" data-search="dropbox cloud file sharing" href="https://www.dropbox.com/" target="_blank" rel="noopener noreferrer">
+<span class="category">Personal Storage</span><b>📦 Dropbox</b><small>Cloud files और sharing</small>
+</a>
+
+<a class="card" data-category="personal" data-search="onedrive microsoft storage" href="https://onedrive.live.com/" target="_blank" rel="noopener noreferrer">
+<span class="category">Personal Storage</span><b>☁️ Microsoft OneDrive</b><small>Microsoft file storage</small>
+</a>
+
+<a class="card" data-category="secure" data-search="mega encrypted private cloud storage" href="https://mega.io/" target="_blank" rel="noopener noreferrer">
+<span class="category">Privacy & Secure</span><b>🔐 MEGA</b><small>Encrypted cloud storage options</small>
+</a>
+
+<a class="card" data-category="secure" data-search="proton drive encrypted privacy" href="https://proton.me/drive" target="_blank" rel="noopener noreferrer">
+<span class="category">Privacy & Secure</span><b>🛡️ Proton Drive</b><small>Privacy-focused file storage</small>
+</a>
+
+<a class="card" data-category="business" data-search="box business cloud storage" href="https://www.box.com/" target="_blank" rel="noopener noreferrer">
+<span class="category">Business Storage</span><b>🏢 Box</b><small>Business file management</small>
+</a>
+
+<a class="card" data-category="developer" data-search="github developer code repository" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+<span class="category">Developer Storage</span><b>💻 GitHub</b><small>Code repositories और projects</small>
+</a>
+
+<a class="card" data-category="developer" data-search="supabase database storage developer" href="https://supabase.com/" target="_blank" rel="noopener noreferrer">
+<span class="category">Developer Storage</span><b>⚡ Supabase</b><small>Database और cloud file storage</small>
+</a>
+
+</div>
+
+<p class="note" id="result" role="status">सभी Storage Services दिखाई जा रही हैं।</p>
+
+<h2>📊 Storage Comparison</h2>
+<div style="overflow-x:auto">
+<table class="comparison">
+<thead><tr><th>Service</th><th>मुख्य उपयोग</th><th>Website</th></tr></thead>
+<tbody>
+<tr><td>Google Drive</td><td>Personal Files</td><td><a href="https://drive.google.com/">Open</a></td></tr>
+<tr><td>Dropbox</td><td>File Sharing</td><td><a href="https://www.dropbox.com/">Open</a></td></tr>
+<tr><td>OneDrive</td><td>Microsoft Files</td><td><a href="https://onedrive.live.com/">Open</a></td></tr>
+<tr><td>MEGA</td><td>Encrypted Storage</td><td><a href="https://mega.io/">Open</a></td></tr>
+<tr><td>Proton Drive</td><td>Privacy-focused Files</td><td><a href="https://proton.me/drive">Open</a></td></tr>
+<tr><td>Box</td><td>Business Files</td><td><a href="https://www.box.com/">Open</a></td></tr>
+<tr><td>GitHub</td><td>Code Storage</td><td><a href="https://github.com/">Open</a></td></tr>
+<tr><td>Supabase</td><td>App Storage</td><td><a href="https://supabase.com/">Open</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="note">ध्यान दें: ये बाहरी सेवाएँ हैं। MY CLOUD AI इनकी Storage को नियंत्रित नहीं करता। Free plans, limits, account requirements और privacy terms संबंधित provider से जाँचें।</p>
+</main>
+
+<footer>MY CLOUD AI • Storage Cloud Directory</footer>
+
+<script>
 (function(){
-  'use strict';
-  var root=document.documentElement;
-  var themeButton=document.getElementById('theme');
-  var search=document.getElementById('search');
-  var cards=Array.prototype.slice.call(document.querySelectorAll('.grid .card'));
-  var status=document.getElementById('searchStatus');
-  try { if(localStorage.getItem('mycloud-theme')==='dark') root.dataset.theme='dark'; } catch(e) {}
-  if(themeButton) themeButton.addEventListener('click',function(){
-    var dark=root.dataset.theme!=='dark';
-    root.dataset.theme=dark?'dark':'light';
-    try { localStorage.setItem('mycloud-theme',dark?'dark':'light'); } catch(e) {}
-  });
-  function filterCards(){
-    var q=(search && search.value ? search.value : '').toLowerCase().trim();
-    var shown=0;
-    cards.forEach(function(card){
-      var haystack=((card.getAttribute('data-search')||'')+' '+(card.textContent||'')).toLowerCase();
-      var match=!q || haystack.indexOf(q)!==-1;
-      card.hidden=!match;
-      if(match) shown++;
-    });
-    if(status){
-      status.textContent=!q?'Showing all options.':(shown===0?'No matching option found.':('Showing '+shown+' matching option'+(shown===1?'':'s')+'.'));
-    }
-  }
-  if(search){search.addEventListener('input',filterCards);filterCards();}
+const root=document.documentElement;
+const search=document.getElementById('search');
+const category=document.getElementById('category');
+const cards=[...document.querySelectorAll('.card')];
+const result=document.getElementById('result');
+
+try{
+const saved=localStorage.getItem('mycloud-theme');
+if(saved==='dark')root.dataset.theme='dark';
+}catch(e){}
+
+document.getElementById('theme').onclick=()=>{
+const dark=root.dataset.theme!=='dark';
+root.dataset.theme=dark?'dark':'light';
+try{localStorage.setItem('mycloud-theme',dark?'dark':'light')}catch(e){}
+};
+
+function filter(){
+const q=search.value.toLowerCase().trim();
+const cat=category.value;
+let count=0;
+cards.forEach(card=>{
+const matchText=(card.dataset.search+' '+card.textContent).toLowerCase().includes(q);
+const matchCat=cat==='all'||card.dataset.category===cat;
+card.hidden=!(matchText&&matchCat);
+if(!card.hidden)count++;
+});
+result.textContent=count+' Storage Services दिखाई जा रही हैं।';
+document.getElementById('total').textContent=count;
+}
+search.addEventListener('input',filter);
+category.addEventListener('change',filter);
+filter();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
