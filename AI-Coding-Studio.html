@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#14285a">
 <title>AI Coding Studio | MY CLOUD AI</title>
+<script src="config.js"></script>
+<script src="cloud-client.js" defer></script>
+<script src="mycloud-files.js" defer></script>  
 <style>
 :root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
 [data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
@@ -139,6 +142,8 @@ h1{color:#2457d6}
 </textarea>
 <button id="myCodeRun" type="button">▶️ Run Code</button>
 <button id="myCodeDownload" type="button">⬇️ Download HTML</button>
+  <button id="myCodeCloudSave" type="button">☁️ Save to My All Files</button>
+<p id="myCodeCloudStatus" role="status" aria-live="polite"></p>
 <iframe id="myCodePreview" title="Code Preview"
 sandbox="allow-scripts"
 style="width:100%;height:300px;background:white;border:1px solid #aaa;margin-top:10px"></iframe>
@@ -211,6 +216,38 @@ setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
 
 run();
+  document.getElementById("myCodeCloudSave").onclick = async () => {
+  const button = document.getElementById("myCodeCloudSave");
+  const status = document.getElementById("myCodeCloudStatus");
+
+  button.disabled = true;
+  status.textContent = "सेव हो रहा है...";
+
+  try {
+    if (!window.MYCloudFiles || !window.MYCloudFiles.ready()) {
+      throw new Error("पहले Login करें और Cloud connection तैयार होने दें।");
+    }
+
+    const blob = new Blob([editor.value], {
+      type: "text/html;charset=utf-8"
+    });
+
+    const result = await window.MYCloudFiles.save(blob, {
+      filename: "my-cloud-project.html",
+      category: "Coding"
+    });
+
+    if (!result || !result.ok) {
+      throw new Error(result?.message || "सेव नहीं हुआ।");
+    }
+
+    status.textContent = "✅ My All Files में सेव हो गया!";
+  } catch (error) {
+    status.textContent = "❌ " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
 })();
   </script>
 </body>
