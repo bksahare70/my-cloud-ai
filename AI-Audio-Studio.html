@@ -1,147 +1,17 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14285a">
-<title>AI Voice Studio | MY CLOUD AI</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a">
+<title>MY CLOUD AI • Audio Studio</title>
 <style>
-:root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
+:root{--bg:#f3f6fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
 [data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
-header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
-header .wrap,main{max-width:1100px;margin:auto}
-h1{margin:0;font-size:clamp(24px,5vw,36px)}
-header p{margin:6px 0 0;color:#e4edff}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-nav a{color:white;background:#ffffff22;border:1px solid #ffffff44;padding:8px 12px;border-radius:10px;text-decoration:none}
-main{padding:20px 14px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-input{flex:1;min-width:180px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
-button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);color:var(--ink)}
-h2{font-size:19px;margin:0 0 12px}
-section{margin:22px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none;min-height:100px}
-.card:hover{border-color:var(--accent);transform:translateY(-1px)}
-.card[hidden]{display:none!important}
-.card b{display:block;font-size:16px}
-.card small{color:var(--muted)}
-.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted)}
-.empty{color:var(--muted);padding:12px}
-footer{padding:20px 14px;text-align:center;color:var(--muted)}
-@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:11px}}
-</style>
-</head>
-<body>
-<header>
-<div class="wrap">
-<h1>🎙️ AI Voice Studio</h1>
-<p>AI Voice, Text to Speech और Speech to Text Tools</p>
-<nav>
-<a href="index.html">⌂ Home</a>
-<a href="AI-Chat-Studio.html">Chat</a>
-<a href="AI-Image-Studio.html">Image</a>
-<a href="AI-Video-Studio.html">Video</a>
-<a href="AI-Audio-Studio.html">Audio</a>
-<a href="GPU-Cloud.html">Cloud</a>
-</nav>
-</div>
-</header>
-
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}header{padding:22px 16px;color:white;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8)}.wrap,main{max-width:900px;margin:auto}main{padding:20px 14px}h1{margin:0;font-size:clamp(24px,5vw,35px)}header p{margin:6px 0;color:#e4edff}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;margin:16px 0}a,button{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--ink);background:var(--panel);text-decoration:none;font:inherit}a.primary{background:var(--accent);color:white;border-color:var(--accent)}.muted{color:var(--muted)}footer{text-align:center;padding:20px;color:var(--muted)}
+</style></head><body>
+<header><div class="wrap"><h1>🎧 MY CLOUD AI Audio Studio</h1><p>Built-in Audio Editing • Recording • Cloud Save</p></div></header>
 <main>
-<div class="toolbar">
-<input id="search" placeholder="Search Voice Tools..." aria-label="Search tools">
-<button id="theme">🌙 / ☀️ Theme</button>
-</div>
-
-<p class="note">इन टूल्स से AI Voice, Voice Cloning, Speech Recognition और Audio Enhancement का काम कर सकते हैं। ये बाहरी वेबसाइट हैं। इनके Free Plans और Limits अलग-अलग हो सकते हैं।</p>
-
-<section>
-<h2>🗣️ 1. Text to Speech</h2>
-<div class="grid">
-<a class="card" data-search="elevenlabs text to speech voice generator" href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer"><b>ElevenLabs</b><small>AI Text to Speech ↗</small></a>
-<a class="card" data-search="playht text to speech" href="https://play.ht/" target="_blank" rel="noopener noreferrer"><b>PlayHT</b><small>AI Voice Generator ↗</small></a>
-<a class="card" data-search="ttsmaker text to speech free" href="https://ttsmaker.com/" target="_blank" rel="noopener noreferrer"><b>TTSMaker</b><small>Text to Speech ↗</small></a>
-<a class="card" data-search="google cloud text speech" href="https://cloud.google.com/text-to-speech" target="_blank" rel="noopener noreferrer"><b>Google Text to Speech</b><small>Google Voice Service ↗</small></a>
-</div>
-</section>
-
-<section>
-<h2>🎭 2. AI Voice Cloning</h2>
-<div class="grid">
-<a class="card" data-search="elevenlabs voice cloning" href="https://elevenlabs.io/voice-cloning" target="_blank" rel="noopener noreferrer"><b>ElevenLabs Voice Cloning</b><small>Voice Cloning ↗</small></a>
-<a class="card" data-search="resemble ai voice cloning" href="https://www.resemble.ai/" target="_blank" rel="noopener noreferrer"><b>Resemble AI</b><small>AI Voice Cloning ↗</small></a>
-<a class="card" data-search="playht voice cloning" href="https://play.ht/" target="_blank" rel="noopener noreferrer"><b>PlayHT</b><small>Voice Creation ↗</small></a>
-</div>
-</section>
-
-<section>
-<h2>📝 3. Speech to Text</h2>
-<div class="grid">
-<a class="card" data-search="whisper speech to text transcription" href="https://openai.com/research/whisper" target="_blank" rel="noopener noreferrer"><b>Whisper</b><small>Speech Recognition ↗</small></a>
-<a class="card" data-search="notta transcription speech to text" href="https://www.notta.ai/" target="_blank" rel="noopener noreferrer"><b>Notta</b><small>Audio Transcription ↗</small></a>
-<a class="card" data-search="otter ai transcription" href="https://otter.ai/" target="_blank" rel="noopener noreferrer"><b>Otter AI</b><small>Meeting Transcription ↗</small></a>
-<a class="card" data-search="google speech to text" href="https://cloud.google.com/speech-to-text" target="_blank" rel="noopener noreferrer"><b>Google Speech to Text</b><small>Speech Recognition ↗</small></a>
-</div>
-</section>
-
-<section>
-<h2>🔄 4. AI Voice Changer</h2>
-<div class="grid">
-<a class="card" data-search="voice.ai voice changer" href="https://voice.ai/" target="_blank" rel="noopener noreferrer"><b>Voice.ai</b><small>AI Voice Changer ↗</small></a>
-<a class="card" data-search="voicemod voice changer" href="https://www.voicemod.net/" target="_blank" rel="noopener noreferrer"><b>Voicemod</b><small>Voice Effects ↗</small></a>
-<a class="card" data-search="capcut voice changer" href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer"><b>CapCut</b><small>Voice Effects & Editing ↗</small></a>
-</div>
-</section>
-
-<section>
-<h2>🎧 5. Audio Enhancement</h2>
-<div class="grid">
-<a class="card" data-search="adobe podcast enhance audio" href="https://podcast.adobe.com/enhance" target="_blank" rel="noopener noreferrer"><b>Adobe Podcast Enhance</b><small>Audio Cleaning ↗</small></a>
-<a class="card" data-search="auphonic audio enhancement" href="https://auphonic.com/" target="_blank" rel="noopener noreferrer"><b>Auphonic</b><small>Audio Processing ↗</small></a>
-<a class="card" data-search="krisp noise cancellation" href="https://krisp.ai/" target="_blank" rel="noopener noreferrer"><b>Krisp</b><small>Noise Cancellation ↗</small></a>
-</div>
-</section>
-
-<p id="empty" class="empty" hidden>कोई टूल नहीं मिला। दूसरा शब्द लिखकर खोजें।</p>
-
-<p class="note">ध्यान दें: MY CLOUD AI अभी इन बाहरी सेवाओं का Directory है। Voice Generation और Editing संबंधित Provider की वेबसाइट पर होगी। किसी दूसरे व्यक्ति की आवाज़ की नकल केवल उसकी अनुमति से करें।</p>
-</main>
-
-<footer>MY CLOUD AI • AI Voice Studio</footer>
-
-<script>
-(()=>{
-'use strict';
-const root=document.documentElement;
-const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-
-if(get('mycloud-theme')==='dark')root.dataset.theme='dark';
-
-document.getElementById('theme').addEventListener('click',()=>{
-const dark=root.dataset.theme!=='dark';
-root.dataset.theme=dark?'dark':'light';
-set('mycloud-theme',dark?'dark':'light');
-});
-
-const input=document.getElementById('search');
-const cards=[...document.querySelectorAll('.card')];
-const empty=document.getElementById('empty');
-
-input.addEventListener('input',()=>{
-const q=input.value.toLowerCase().trim();
-let count=0;
-cards.forEach(card=>{
-const match=(card.dataset.search+' '+card.textContent).toLowerCase().includes(q);
-card.hidden=!match;
-if(match)count++;
-});
-empty.hidden=count!==0;
-});
-})();
-</script>
-</body>
-</html>
+<section class="panel"><h2>🎚️ Built-in Audio Editor</h2><p>Audio trim, playback speed, volume control और WAV export की सुविधा Voice Studio में उपलब्ध है। Processing आपके browser/device पर होती है।</p><a class="primary" href="AI-Voice-Studio.html">Open Built-in Voice & Audio Editor</a></section>
+<section class="panel"><h2>🎙️ Voice Recording & Text to Speech</h2><p>डिवाइस की उपलब्ध आवाज़ों से Text पढ़ें, microphone से रिकॉर्ड करें और रिकॉर्डिंग My All Files में सेव करें।</p><a class="primary" href="AI-Voice-Studio.html">Open Voice Studio</a></section>
+<section class="panel"><h2>☁️ Shared Storage</h2><p>अपनी saved recordings और edited audio देखने के लिए My All Files खोलें। Login आवश्यक है।</p><a href="My-Files.html">Open My All Files</a></section>
+<p class="muted">Free-use note: यह built-in editor कोई paid API या credits नहीं मांगता। Supported audio formats browser पर निर्भर हैं। Browser TTS का raw audio सीधे export नहीं किया जा सकता; microphone recording से आवाज़ रिकॉर्ड की जा सकती है।</p>
+</main><footer>MY CLOUD AI • Audio Studio</footer></body></html>
