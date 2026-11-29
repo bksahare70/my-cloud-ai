@@ -1,5 +1,208 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a"><title>Integration Center | MY CLOUD AI</title><style>
-:root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}[data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial}header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}header,main,footer{max-width:950px;margin:auto}main{padding:20px 14px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}nav a{color:white;text-decoration:none;padding:7px 10px;border:1px solid #ffffff55;border-radius:9px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:13px 0}.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.muted,small{color:var(--muted)}.status{font-weight:700}.good{color:#16834a}.warn{color:#b7791f}a{color:var(--accent)}button{font:inherit;padding:10px 13px;border:0;border-radius:9px;background:var(--accent);color:white}footer{text-align:center;padding:22px;color:var(--muted)}
-</style></head><body><header><h1>🔌 Integration Center</h1><p>Review available connections and configure services safely.</p><nav><a href="index.html">⌂ Home</a><a href="AI-Workspace.html">Workspace</a><a href="Settings.html">Settings</a><a href="Help.html">Help</a></nav></header><main><div class="panel"><b>Connection status</b><p class="muted">These checks inspect the current browser setup only. A green status does not prove that every database table, policy or provider API is fully working.</p><div class="item"><span>Supabase project URL</span><span id="url" class="status">Checking…</span></div><div class="item"><span>Public browser key configured</span><span id="key" class="status">Checking…</span></div><div class="item"><span>Supabase JavaScript client</span><span id="sdk" class="status">Checking…</span></div><div class="item"><span>Signed-in session</span><span id="auth" class="status">Checking…</span></div><button id="refresh" type="button">Refresh checks</button></div><div class="panel"><b>Provider setup links</b><ul><li><a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase Dashboard</a> — Auth, Database, Storage and policies.</li><li><a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> — notebook compute; GPU availability varies.</li><li><a href="https://huggingface.co/" target="_blank" rel="noopener">Hugging Face</a> — models and hosted demos; compute has limits.</li><li><a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener">Cloudflare Workers</a> — optional server-side API proxy.</li></ul></div><div class="panel"><b>Security rules</b><ul><li>Never paste a Supabase service_role key or private AI API key into GitHub HTML or JavaScript.</li><li>Only the Supabase publishable/anon key belongs in the browser, protected by correct Row Level Security policies.</li><li>Private AI provider keys must be stored as server-side secrets in a backend function or worker.</li><li>Free provider tiers have usage limits and can change; no unlimited GPU or AI API is promised.</li></ul><p class="muted">This page does not create backend functions or connect paid AI APIs automatically. Follow the project setup guide before enabling new integrations.</p></div></main><footer>MY CLOUD AI • Integration diagnostics</footer><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-(()=>{const $=id=>document.getElementById(id);const set=(id,ok,yes,no)=>{$(id).textContent=ok?yes:no;$(id).className='status '+(ok?'good':'warn')};async function check(){const c=window.MY_CLOUD_CONFIG||{};const url=!!(c.supabaseUrl&&!c.supabaseUrl.includes('YOUR-PROJECT'));const key=!!(c.supabaseAnonKey&&!c.supabaseAnonKey.includes('YOUR_SUPABASE'));set('url',url,url?'Configured':'Not configured', 'Missing');set('key',key,key?'Present':'Not configured','Missing');const sdk=!!(window.supabase&&window.supabase.createClient);set('sdk',sdk,sdk?'Library loaded':'Loaded','Unavailable');let signed=false;if(url&&key&&sdk){try{const sb=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey);const {data}=await sb.auth.getSession();signed=!!data.session}catch(e){}}set('auth',signed,signed?'Signed in':'No active session','No active session');} $('refresh').onclick=check;check();const saved=localStorage.getItem('mycloud-theme');if(saved==='dark')document.documentElement.dataset.theme='dark'})();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14285a">
+<title>Integration Center | MY CLOUD AI</title>
+<style>
+:root{--bg:#f1f5fb;--panel:#fff;--ink:#17233d;--muted:#64748b;--line:#dce5f2;--accent:#2563eb}
+[data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--line:#293957;--accent:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Arial}
+.wrap{max-width:950px;margin:auto;padding:14px}
+header{padding:23px 17px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white;border-radius:15px}
+header h1{margin:0}
+header p{color:#e2eaff}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+nav a{color:white;text-decoration:none;border:1px solid #ffffff66;border-radius:8px;padding:7px 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin:15px 0}
+.muted{color:var(--muted)}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+input,select{padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+input{flex:1;min-width:180px}
+button{padding:10px 13px;border:0;border-radius:9px;background:var(--accent);color:white;font:inherit;cursor:pointer}
+button.secondary{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tool{padding:14px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+.tool h3{margin:0 0 7px}
+.tool p{color:var(--muted);font-size:14px;min-height:42px}
+.tool a{display:inline-block;color:var(--accent);font-weight:650;text-decoration:none;margin-top:5px}
+.item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--line)}
+.good{color:#16a34a;font-weight:700}
+.warn{color:#d18a16;font-weight:700}
+footer{text-align:center;color:var(--muted);padding:22px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🔌 Integration Center</h1>
+<p>MY CLOUD AI के लिए AI, Cloud और Developer Services का केंद्र।</p>
+<nav>
+<a href="index.html">⌂ Home</a>
+<a href="AI-Workspace.html">Workspace</a>
+<a href="Settings.html">Settings</a>
+<a href="Help.html">Help</a>
+<a href="Automation-Hub.html">Automation Hub</a>
+</nav>
+</header>
+
+<section class="panel">
+<div class="row" style="justify-content:space-between">
+<h2>⚙️ Connection Diagnostics</h2>
+<button class="secondary" id="theme">🌙 / ☀️ Theme</button>
+</div>
+<p class="muted">ये Checks आपके Browser की Configuration जाँचते हैं। Green Status का अर्थ यह नहीं कि सभी Database Policies या API पूरी तरह काम कर रही हैं।</p>
+<div class="item"><span>Supabase Project URL</span><span id="url">Checking...</span></div>
+<div class="item"><span>Public Browser Key</span><span id="key">Checking...</span></div>
+<div class="item"><span>Supabase JavaScript Client</span><span id="sdk">Checking...</span></div>
+<div class="item"><span>Signed-in Session</span><span id="auth">Checking...</span></div>
+<button id="refresh">↻ Refresh Checks</button>
+<p id="diagnostic" class="muted" role="status"></p>
+</section>
+
+<section class="panel">
+<h2>🌐 Integration Directory</h2>
+<p class="muted">अपनी जरूरत के अनुसार External Services खोजें। किसी Service को खोलने के लिए Visit Website दबाएँ।</p>
+<div class="row">
+<input id="search" placeholder="Search: Gemini, Supabase, GitHub...">
+<select id="category">
+<option value="all">All Categories</option>
+<option value="ai">AI Platforms</option>
+<option value="cloud">Cloud Storage</option>
+<option value="developer">Developer Tools</option>
+<option value="compute">GPU & Compute</option>
+</select>
+</div>
+<p id="count" class="muted"></p>
+<div class="grid" id="directory"></div>
+<p id="empty" class="muted hidden">कोई Service नहीं मिली। दूसरा Search करें।</p>
+</section>
+
+<section class="panel">
+<h2>🔐 API Security Guide</h2>
+<ul>
+<li>Supabase की Publishable या Anon Key ही Browser में इस्तेमाल करें।</li>
+<li>कभी भी Service Role Key HTML या JavaScript में न डालें।</li>
+<li>Private AI API Keys को Server-side Secrets में रखें।</li>
+<li>Database में सही Row Level Security (RLS) Policies लगाएँ।</li>
+<li>External Providers के Free Plans की अपनी Limits होती हैं।</li>
+</ul>
+</section>
+
+<section class="panel">
+<h2>📌 Important Information</h2>
+<p class="muted">यह Integration Center Services की Directory और Browser Diagnostics उपलब्ध कराता है। यह अपने-आप नए API Connections, Backend Functions या Paid Services को Activate नहीं करता। हर Provider की Login, Pricing और Usage Limits अलग हैं।</p>
+</section>
+
+<footer>MY CLOUD AI • Integration Center</footer>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+
+const tools=[
+{name:'Google AI Studio',category:'ai',description:'Gemini Models और AI API Development.',url:'https://aistudio.google.com/'},
+{name:'Hugging Face',category:'ai',description:'Open Source AI Models और Demos.',url:'https://huggingface.co/'},
+{name:'Google Gemini',category:'ai',description:'AI Chat और Research Platform.',url:'https://gemini.google.com/'},
+{name:'OpenAI',category:'ai',description:'AI Models और Developer Platform.',url:'https://platform.openai.com/'},
+{name:'Groq',category:'ai',description:'Fast AI Inference Platform.',url:'https://console.groq.com/'},
+{name:'Cloudflare AI',category:'ai',description:'AI और Serverless Developer Services.',url:'https://developers.cloudflare.com/workers-ai/'},
+
+{name:'Supabase',category:'cloud',description:'Database, Authentication और File Storage.',url:'https://supabase.com/dashboard'},
+{name:'Google Drive',category:'cloud',description:'Cloud File Storage और Sharing.',url:'https://drive.google.com/'},
+{name:'Dropbox',category:'cloud',description:'Online File Storage.',url:'https://www.dropbox.com/'},
+{name:'OneDrive',category:'cloud',description:'Microsoft Cloud Storage.',url:'https://onedrive.live.com/'},
+{name:'Cloudflare',category:'cloud',description:'DNS, CDN और Cloud Services.',url:'https://dash.cloudflare.com/'},
+
+{name:'GitHub',category:'developer',description:'Code Hosting और Version Control.',url:'https://github.com/'},
+{name:'GitHub Pages',category:'developer',description:'Free Static Website Hosting.',url:'https://pages.github.com/'},
+{name:'Netlify',category:'developer',description:'Website Hosting और Deployment.',url:'https://www.netlify.com/'},
+{name:'Vercel',category:'developer',description:'Frontend Deployment Platform.',url:'https://vercel.com/'},
+{name:'CodePen',category:'developer',description:'Online HTML, CSS और JavaScript Editor.',url:'https://codepen.io/'},
+{name:'Replit',category:'developer',description:'Online Coding और Development.',url:'https://replit.com/'},
+
+{name:'Google Colab',category:'compute',description:'Python Notebooks और उपलब्ध GPU Resources.',url:'https://colab.research.google.com/'},
+{name:'Kaggle',category:'compute',description:'Datasets, Notebooks और Compute Resources.',url:'https://www.kaggle.com/'},
+{name:'Lightning AI',category:'compute',description:'AI Development और Compute Platform.',url:'https://lightning.ai/'}
+];
+
+function render(){
+const q=$('search').value.toLowerCase().trim();
+const cat=$('category').value;
+const filtered=tools.filter(t=>(cat==='all'||t.category===cat)&&(t.name+' '+t.description).toLowerCase().includes(q));
+$('directory').innerHTML='';
+filtered.forEach(t=>{
+const card=document.createElement('div');
+card.className='tool';
+const h=document.createElement('h3');
+h.textContent=t.name;
+const p=document.createElement('p');
+p.textContent=t.description;
+const a=document.createElement('a');
+a.href=t.url;
+a.target='_blank';
+a.rel='noopener noreferrer';
+a.textContent='Visit Website ↗';
+card.append(h,p,a);
+$('directory').append(card);
+});
+$('count').textContent=filtered.length+' Services दिखाई जा रही हैं।';
+$('empty').classList.toggle('hidden',filtered.length!==0);
+}
+
+$('search').addEventListener('input',render);
+$('category').addEventListener('change',render);
+
+function setStatus(id,ok,yes,no){
+$(id).textContent=ok?yes:no;
+$(id).className=ok?'good':'warn';
+}
+
+async function check(){
+$('diagnostic').textContent='Checking...';
+const c=window.MY_CLOUD_CONFIG||{};
+const url=!!(c.supabaseUrl&&!c.supabaseUrl.includes('YOUR-PROJECT'));
+const key=!!(c.supabaseAnonKey&&!c.supabaseAnonKey.includes('YOUR_SUPABASE'));
+const sdk=!!(window.supabase&&window.supabase.createClient);
+
+setStatus('url',url,url?'Configured':'Missing','Not configured');
+setStatus('key',key,key?'Present':'Missing','Not configured');
+setStatus('sdk',sdk,sdk?'Library loaded':'Missing','Unavailable');
+
+let signed=false;
+if(url&&key&&sdk){
+try{
+const client=window.supabase.createClient(c.supabaseUrl,c.supabaseAnonKey);
+const result=await client.auth.getSession();
+signed=!!(result.data&&result.data.session);
+}catch(e){}
+}
+setStatus('auth',signed,signed?'Signed in':'No active session','No active session');
+$('diagnostic').textContent='Checks complete. Database Policies और API Permissions अलग से जाँचें।';
+}
+
+$('refresh').onclick=check;
+
+function applyTheme(){
+const saved=localStorage.getItem('mycloud-theme');
+document.documentElement.dataset.theme=saved==='dark'?'dark':'light';
+}
+$('theme').onclick=()=>{
+const dark=document.documentElement.dataset.theme!=='dark';
+document.documentElement.dataset.theme=dark?'dark':'light';
+try{localStorage.setItem('mycloud-theme',dark?'dark':'light')}catch(e){}
+};
+
+try{applyTheme()}catch(e){}
+render();
+check();
+})();
+</script>
+</body>
+</html>
