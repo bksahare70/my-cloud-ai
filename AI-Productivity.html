@@ -58,7 +58,17 @@ footer{text-align:center;padding:22px;color:var(--muted)}
 <button id="theme">🌙 / ☀️ Theme</button>
 </div>
 <p class="empty" id="empty" hidden>कोई टूल नहीं मिला। दूसरा नाम लिखकर देखें।</p>
-
+<section class="note">
+<h2>✅ MY CLOUD Task Manager</h2>
+<p>अपने दैनिक काम जोड़ें और पूरे होने पर Tick करें।</p>
+<input id="myTaskInput" type="text" placeholder="नया काम लिखें..." style="width:100%;box-sizing:border-box;padding:11px">
+<button id="myTaskAdd" type="button">➕ Add Task</button>
+<div id="myTaskList"></div>
+<button id="myTaskExport" type="button">⬇️ Export Tasks TXT</button>
+<button id="myTaskCloud" type="button">📁 Save Backup to My All Files</button>
+<p id="myTaskStatus"></p>
+<p>Auto-save इसी ब्राउज़र में होगा। Cloud Backup के लिए Login जरूरी है।</p>
+</section>
 <div class="note">
 यहाँ दिए गए टूल बाहरी वेबसाइटों पर खुलेंगे। कुछ टूल मुफ्त सुविधाएँ देते हैं और कुछ में अकाउंट या paid plan की जरूरत हो सकती है।
 </div>
@@ -146,5 +156,130 @@ empty.hidden=!q||count>0;
 });
 })();
 </script>
+  <script>
+(function(){
+const KEY="mycloud-productivity-tasks-v1";
+const input=document.getElementById("myTaskInput");
+if(!input)return;
+
+const list=document.getElementById("myTaskList");
+const status=document.getElementById("myTaskStatus");
+let tasks=[];
+
+try{
+const saved=JSON.parse(localStorage.getItem(KEY)||"[]");
+if(Array.isArray(saved))tasks=saved;
+}catch(e){}
+
+function save(){
+try{
+localStorage.setItem(KEY,JSON.stringify(tasks));
+status.textContent="✓ इस डिवाइस पर Auto-saved";
+}catch(e){
+status.textContent="Storage उपलब्ध नहीं है।";
+}
+}
+
+function render(){
+list.innerHTML="";
+if(!tasks.length){
+list.textContent="अभी कोई Task नहीं है।";
+return;
+}
+
+tasks.forEach((task,i)=>{
+const row=document.createElement("div");
+row.style.cssText="display:flex;gap:10px;align-items:center;padding:9px;border-bottom:1px solid #ddd";
+
+const check=document.createElement("input");
+check.type="checkbox";
+check.checked=!!task.done;
+check.onchange=()=>{
+task.done=check.checked;
+save();
+render();
+};
+
+const label=document.createElement("span");
+label.textContent=task.text;
+label.style.flex="1";
+if(task.done)label.style.textDecoration="line-through";
+
+const del=document.createElement("button");
+del.type="button";
+del.textContent="Delete";
+del.onclick=()=>{
+tasks.splice(i,1);
+save();
+render();
+};
+
+row.append(check,label,del);
+list.appendChild(row);
+});
+}
+
+function exportText(){
+return "MY CLOUD AI TASKS\n\n"+
+tasks.map(t=>(t.done?"[✓] ":"[ ] ")+t.text).join("\n");
+}
+
+document.getElementById("myTaskAdd").onclick=()=>{
+const value=input.value.trim();
+if(!value)return;
+tasks.push({text:value,done:false});
+input.value="";
+save();
+render();
+};
+
+input.addEventListener("keydown",e=>{
+if(e.key==="Enter"){
+document.getElementById("myTaskAdd").click();
+}
+});
+
+document.getElementById("myTaskExport").onclick=()=>{
+const blob=new Blob(["\uFEFF"+exportText()],{
+type:"text/plain;charset=utf-8"
+});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="my-cloud-tasks.txt";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+
+document.getElementById("myTaskCloud").onclick=async()=>{
+if(!tasks.length){
+status.textContent="पहले Task जोड़ें।";
+return;
+}
+if(!window.MYCloudFiles||!window.MYCloudFiles.ready()){
+status.textContent="पहले Login करें।";
+return;
+}
+
+const b=document.getElementById("myTaskCloud");
+b.disabled=true;
+try{
+await window.MYCloudFiles.save(
+new Blob(["\uFEFF"+exportText()],{
+type:"text/plain;charset=utf-8"
+}),
+{filename:"MY-CLOUD-Tasks.txt",category:"Productivity"}
+);
+status.textContent="✓ Backup My All Files में सेव हुआ।";
+}catch(e){
+status.textContent=e.message||"Cloud Save असफल रहा।";
+}finally{
+b.disabled=false;
+}
+};
+
+render();
+})();
+                                 </script>
 </body>
 </html>
