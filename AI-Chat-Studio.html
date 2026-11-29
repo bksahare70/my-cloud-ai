@@ -3,223 +3,477 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14285a">
 <title>MY CLOUD AI - Chat Studio</title>
 <style>
+:root{
+--bg:#f3f6fc;--panel:#fff;--ink:#17233d;
+--muted:#64748b;--accent:#2563eb;--line:#dce5f2;
+--user:#dceafe;--ai:#eef2f8
+}
+[data-theme="dark"]{
+--bg:#0b1220;--panel:#111c31;--ink:#eaf0ff;
+--muted:#9eacc5;--accent:#3978e8;--line:#263650;
+--user:#2457a7;--ai:#1b2940
+}
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#eaf0ff;font-family:Arial,sans-serif}
-header{padding:15px;background:#111c31;border-bottom:1px solid #263650}
-header h2{margin:0;font-size:20px}
-header p{margin:6px 0 0;color:#9eacc5;font-size:12px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:10px;max-width:850px;margin:auto}
-.toolbar button{flex:1;min-width:90px}
-button{border:0;border-radius:10px;padding:11px;background:#3978e8;color:white;font-weight:bold}
-button:disabled{opacity:.5}
-#chat{height:calc(100dvh - 220px);min-height:250px;overflow-y:auto;padding:14px;max-width:850px;margin:auto}
-.msg{padding:12px 15px;margin:12px 0;border-radius:14px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
-.user{background:#2457a7;margin-left:auto}
-.ai{background:#1b2940;margin-right:auto}
-.system{color:#ffcf75;text-align:center;font-size:13px;margin:12px}
-footer{position:fixed;bottom:0;left:0;right:0;padding:12px;background:#111c31;border-top:1px solid #263650}
-.inputrow{display:flex;gap:8px;max-width:850px;margin:auto}
-textarea{flex:1;resize:none;height:48px;border:1px solid #40516d;border-radius:12px;padding:13px;background:#0b1220;color:white;font-size:15px}
-.hint{text-align:center;margin-top:7px;color:#8292ad;font-size:11px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif}
+header{padding:16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
+.header-inner{max-width:1200px;margin:auto}
+header h1{margin:0;font-size:22px}
+header p{margin:5px 0 0;color:#e4edff;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+nav a,nav button{color:white;text-decoration:none;padding:8px 11px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff18;font-size:13px}
+button{cursor:pointer;font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+.app{max-width:1200px;margin:auto;padding:15px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0}
+.history{padding:13px;height:calc(100dvh - 150px);min-height:400px;display:flex;flex-direction:column}
+.history-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.history-head h2{font-size:17px;margin:0}
+.small-btn,.history-item,.toolbar button,.send-btn{
+border:1px solid var(--line);border-radius:9px;padding:9px 11px;
+background:var(--panel);color:var(--ink)
+}
+.small-btn.primary,.send-btn{background:var(--accent);color:white;border-color:var(--accent)}
+#historySearch{width:100%;margin:12px 0;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:14px}
+#historyList{overflow-y:auto;flex:1}
+.history-item{display:block;width:100%;text-align:left;margin-bottom:7px;overflow:hidden}
+.history-item.active{border-color:var(--accent);background:var(--bg)}
+.history-item strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.history-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.history-empty{color:var(--muted);font-size:13px;text-align:center;padding:20px 5px}
+.chat-panel{height:calc(100dvh - 150px);min-height:400px;display:flex;flex-direction:column;overflow:hidden}
+.chat-top{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chat-top strong{font-size:15px}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap}
+.toolbar button{font-size:12px}
+#chat{flex:1;overflow-y:auto;padding:15px}
+.msg{padding:12px 15px;margin:12px 0;border-radius:14px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:14px}
+.user{background:var(--user);margin-left:auto;color:var(--ink)}
+.ai{background:var(--ai);margin-right:auto;color:var(--ink)}
+.system{color:#d69b28;text-align:center;font-size:13px;margin:12px}
+.welcome{text-align:center;padding:30px 12px;color:var(--muted)}
+.welcome strong{display:block;color:var(--ink);font-size:19px;margin-bottom:8px}
+.composer{padding:12px;border-top:1px solid var(--line);background:var(--panel)}
+.inputrow{display:flex;gap:8px;max-width:100%}
+textarea{flex:1;min-width:0;resize:none;min-height:48px;max-height:130px;border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--bg);color:var(--ink);font-size:15px;font-family:inherit}
+.send-btn{min-width:75px}
+.hint{text-align:center;margin-top:7px;color:var(--muted);font-size:11px}
+.status{text-align:center;color:var(--muted);font-size:12px;padding:5px}
+footer{text-align:center;padding:15px;color:var(--muted);font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+.app{grid-template-columns:1fr;padding:10px;gap:10px}
+.history{height:auto;min-height:0;max-height:240px}
+#historyList{max-height:130px}
+.chat-panel{height:calc(100dvh - 390px);min-height:350px}
+header{padding:13px}
+header h1{font-size:19px}
+.msg{max-width:94%}
+}
+@media(max-width:380px){
+.app{padding:7px}
+.chat-top{padding:10px}
+.toolbar button{padding:8px;font-size:11px}
+.send-btn{min-width:60px;padding:10px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<h2>🤖 MY CLOUD AI — Chat Studio</h2>
-<p>Powered by Gemini AI</p>
+<div class="header-inner">
+<h1>🤖 MY CLOUD AI — Chat Studio</h1>
+<p>Powered by Gemini AI · हिंदी और English Chat</p>
+<nav>
+<a href="index.html">⌂ Dashboard</a>
+<a href="AI-Workspace.html">🧠 Workspace</a>
+<a href="AI-Prompt-Studio.html">✍️ Prompt Studio</a>
+<button id="theme" type="button">🌙 / ☀️ Theme</button>
+</nav>
+</div>
 </header>
 
+<main class="app">
+
+<aside class="panel history">
+<div class="history-head">
+<h2>🕘 Chat History</h2>
+<button class="small-btn primary" id="newChat" type="button">＋ New</button>
+</div>
+<input id="historySearch" type="search" placeholder="🔍 पुरानी Chat खोजें...">
+<div id="historyList"></div>
+</aside>
+
+<section class="panel chat-panel">
+<div class="chat-top">
+<strong id="chatTitle">💬 New Chat</strong>
 <div class="toolbar">
-<button id="newChat">＋ New Chat</button>
-<button id="copyLast">Copy Reply</button>
-<button id="clearChat">Clear Chat</button>
+<button id="copyLast" type="button">📋 Copy Reply</button>
+<button id="clearChat" type="button">🗑️ Clear</button>
+<button id="deleteChat" type="button">Delete Chat</button>
+</div>
 </div>
 
-<main id="chat"></main>
+<div id="chat">
+<div class="welcome">
+<strong>नमस्ते! 👋</strong>
+MY CLOUD AI में आपका स्वागत है।<br>
+अपना सवाल हिंदी या English में लिखें।
+</div>
+</div>
 
-<footer>
+<div class="status" id="status">Ready</div>
+
+<div class="composer">
 <div class="inputrow">
 <textarea id="message" placeholder="अपना सवाल लिखें..." rows="1"></textarea>
-<button id="send">Send</button>
+<button class="send-btn" id="send" type="button">Send</button>
 </div>
 <div class="hint">Enter = Send · Shift + Enter = नई लाइन</div>
-</footer>
+</div>
+</section>
+
+</main>
+
+<footer>MY CLOUD AI © 2026</footer>
 
 <script src="./config.js"></script>
 <script>
-const chat=document.getElementById("chat");
-const input=document.getElementById("message");
-const send=document.getElementById("send");
+(function(){
+'use strict';
 
 const FUNCTION_URL="https://qxmgcywzdzbfrhmcdclf.supabase.co/functions/v1/Gemini-chat";
 const STORAGE_KEY="my_cloud_chat_sessions";
+const THEME_KEY="mycloud-theme";
+
+const chat=document.getElementById("chat");
+const input=document.getElementById("message");
+const send=document.getElementById("send");
+const historyList=document.getElementById("historyList");
+const historySearch=document.getElementById("historySearch");
+const status=document.getElementById("status");
 
 let sessions=[];
 let currentId=null;
 let lastReply="";
+let busy=false;
 
-function save(){
- try{localStorage.setItem(STORAGE_KEY,JSON.stringify(sessions));}
- catch(e){addSystem("History सेव नहीं हो पाई।");}
+function setStatus(text){
+status.textContent=text;
 }
 
-function newSession(){
- const session={id:Date.now().toString(),messages:[]};
- sessions.push(session);
- currentId=session.id;
- lastReply="";
- save();
- render();
+function save(){
+try{
+localStorage.setItem(STORAGE_KEY,JSON.stringify(sessions));
+}catch(e){
+setStatus("History सेव नहीं हो पाई।");
+}
 }
 
 function currentSession(){
- return sessions.find(s=>s.id===currentId);
+return sessions.find(s=>s.id===currentId);
+}
+
+function makeId(){
+return Date.now().toString()+"-"+Math.random().toString(36).slice(2,8);
+}
+
+function getTitle(session){
+const first=session.messages.find(m=>m.type==="user");
+return first?first.text.slice(0,45):"नई Chat";
+}
+
+function newSession(){
+if(busy)return;
+const session={id:makeId(),messages:[],createdAt:Date.now()};
+sessions.unshift(session);
+currentId=session.id;
+lastReply="";
+save();
+render();
+renderHistory();
+input.focus();
 }
 
 function addSystem(text){
- const div=document.createElement("div");
- div.className="system";
- div.textContent=text;
- chat.appendChild(div);
- chat.scrollTop=chat.scrollHeight;
+const div=document.createElement("div");
+div.className="system";
+div.textContent=text;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
 }
 
-function addMessage(text,type,store=true){
- const div=document.createElement("div");
- div.className="msg "+type;
- div.textContent=text;
- chat.appendChild(div);
- chat.scrollTop=chat.scrollHeight;
+function addMessage(text,type,store){
+const div=document.createElement("div");
+div.className="msg "+type;
+div.textContent=text;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
 
- if(store){
-  const session=currentSession();
-  if(session){
-   session.messages.push({text,type});
-   save();
-  }
- }
- return div;
+if(store){
+const session=currentSession();
+if(session){
+session.messages.push({text,type});
+save();
+renderHistory();
+}
+}
+return div;
 }
 
 function render(){
- chat.innerHTML="";
- const session=currentSession();
- if(!session||session.messages.length===0){
-  addMessage("नमस्ते! 👋 मैं MY CLOUD AI हूँ। आप मुझसे हिंदी या English में सवाल पूछ सकते हैं।","ai",false);
-  return;
- }
- session.messages.forEach(m=>addMessage(m.text,m.type,false));
- const replies=session.messages.filter(m=>m.type==="ai");
- lastReply=replies.length?replies[replies.length-1].text:"";
+chat.innerHTML="";
+const session=currentSession();
+document.getElementById("chatTitle").textContent=session?"💬 "+getTitle(session):"💬 New Chat";
+
+if(!session||session.messages.length===0){
+const welcome=document.createElement("div");
+welcome.className="welcome";
+const title=document.createElement("strong");
+title.textContent="नमस्ते! 👋";
+const description=document.createElement("span");
+description.textContent="MY CLOUD AI में आपका स्वागत है। अपना सवाल हिंदी या English में लिखें।";
+welcome.append(title,description);
+chat.appendChild(welcome);
+lastReply="";
+return;
+}
+
+session.messages.forEach(m=>{
+const div=document.createElement("div");
+div.className="msg "+m.type;
+div.textContent=m.text;
+chat.appendChild(div);
+});
+
+const replies=session.messages.filter(m=>m.type==="ai");
+lastReply=replies.length?replies[replies.length-1].text:"";
+chat.scrollTop=chat.scrollHeight;
+}
+
+function renderHistory(){
+historyList.innerHTML="";
+const query=historySearch.value.toLowerCase().trim();
+
+const filtered=sessions.filter(session=>{
+const title=getTitle(session).toLowerCase();
+const messages=session.messages.map(m=>m.text).join(" ").toLowerCase();
+return title.includes(query)||messages.includes(query);
+});
+
+if(filtered.length===0){
+const empty=document.createElement("div");
+empty.className="history-empty";
+empty.textContent=sessions.length?"कोई Chat नहीं मिली।":"अभी कोई पुरानी Chat नहीं है।";
+historyList.appendChild(empty);
+return;
+}
+
+filtered.forEach(session=>{
+const button=document.createElement("button");
+button.type="button";
+button.className="history-item"+(session.id===currentId?" active":"");
+
+const title=document.createElement("strong");
+title.textContent="💬 "+getTitle(session);
+
+const detail=document.createElement("small");
+detail.textContent=session.messages.length+" messages";
+
+button.append(title,detail);
+button.addEventListener("click",()=>{
+if(busy)return;
+currentId=session.id;
+render();
+renderHistory();
+});
+historyList.appendChild(button);
+});
+}
+
+function deleteCurrent(){
+if(busy)return;
+const session=currentSession();
+if(!session)return;
+
+if(!confirm("क्या आप यह पूरी Chat Delete करना चाहते हैं?"))return;
+
+sessions=sessions.filter(s=>s.id!==currentId);
+currentId=sessions.length?sessions[0].id:null;
+
+if(!currentId){
+newSession();
+return;
+}
+
+save();
+render();
+renderHistory();
+}
+
+function clearCurrent(){
+if(busy)return;
+const session=currentSession();
+if(!session)return;
+
+if(!confirm("इस Chat के सभी Messages साफ करें?"))return;
+
+session.messages=[];
+lastReply="";
+save();
+render();
+renderHistory();
+setStatus("Chat साफ हो गई।");
 }
 
 async function sendMessage(){
- const message=input.value.trim();
- if(!message||send.disabled)return;
+const message=input.value.trim();
+if(!message||busy)return;
 
- const config=window.MY_CLOUD_CONFIG;
- if(!config||!config.supabaseAnonKey){
-  addSystem("Error: Supabase configuration नहीं मिली।");
-  return;
- }
-
- addMessage(message,"user");
- input.value="";
- send.disabled=true;
- send.textContent="...";
-
- const waiting=addMessage("AI जवाब तैयार कर रहा है...","ai");
-
- try{
-  const response=await fetch(FUNCTION_URL,{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "apikey":config.supabaseAnonKey
-   },
-   body:JSON.stringify({message})
-  });
-
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||data.message||("HTTP "+response.status));
-  if(!data.success||!data.reply)throw new Error(data.error||"AI से जवाब नहीं मिला।");
-
-  waiting.textContent=data.reply;
-  const session=currentSession();
-  if(session){
-   const item=session.messages[session.messages.length-1];
-   if(item&&item.text==="AI जवाब तैयार कर रहा है..."){
-    item.text=data.reply;
-    save();
-   }
-  }
-  lastReply=data.reply;
- }catch(error){
-  const errorText="समस्या: "+error.message;
-  waiting.textContent=errorText;
-  const session=currentSession();
-  if(session){
-   const item=session.messages[session.messages.length-1];
-   if(item&&item.text==="AI जवाब तैयार कर रहा है..."){
-    item.text=errorText;
-    save();
-   }
-  }
- }finally{
-  send.disabled=false;
-  send.textContent="Send";
-  input.focus();
- }
+const config=window.MY_CLOUD_CONFIG;
+if(!config||!config.supabaseAnonKey){
+addSystem("Error: Supabase configuration नहीं मिली।");
+setStatus("Configuration Error");
+return;
 }
 
-document.getElementById("newChat").addEventListener("click",()=>{
- newSession();
+if(!currentSession())newSession();
+
+addMessage(message,"user",true);
+input.value="";
+input.style.height="48px";
+
+busy=true;
+send.disabled=true;
+send.textContent="...";
+setStatus("Gemini जवाब तैयार कर रहा है...");
+
+const waiting=addMessage("AI जवाब तैयार कर रहा है...","ai",false);
+
+try{
+const response=await fetch(FUNCTION_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":config.supabaseAnonKey
+},
+body:JSON.stringify({message})
 });
 
-document.getElementById("clearChat").addEventListener("click",()=>{
- const session=currentSession();
- if(!session)return;
- if(confirm("इस Chat की History साफ करें?")){
-  session.messages=[];
-  lastReply="";
-  save();
-  render();
- }
-});
+let data;
+try{
+data=await response.json();
+}catch(e){
+throw new Error("Server से सही जवाब नहीं मिला।");
+}
+
+if(!response.ok){
+throw new Error(data.error||data.message||("HTTP "+response.status));
+}
+if(!data.success||!data.reply){
+throw new Error(data.error||"AI से जवाब नहीं मिला।");
+}
+
+waiting.textContent=data.reply;
+const session=currentSession();
+if(session){
+session.messages.push({text:data.reply,type:"ai"});
+save();
+}
+lastReply=data.reply;
+setStatus("जवाब मिल गया ✓");
+renderHistory();
+
+}catch(error){
+const errorText="समस्या: "+error.message;
+waiting.textContent=errorText;
+const session=currentSession();
+if(session){
+session.messages.push({text:errorText,type:"ai"});
+save();
+}
+lastReply=errorText;
+setStatus("जवाब प्राप्त नहीं हुआ।");
+renderHistory();
+
+}finally{
+busy=false;
+send.disabled=false;
+send.textContent="Send";
+input.focus();
+}
+}
+
+document.getElementById("newChat").addEventListener("click",newSession);
+document.getElementById("clearChat").addEventListener("click",clearCurrent);
+document.getElementById("deleteChat").addEventListener("click",deleteCurrent);
 
 document.getElementById("copyLast").addEventListener("click",async()=>{
- if(!lastReply){addSystem("कॉपी करने के लिए कोई जवाब नहीं है।");return;}
- try{
-  await navigator.clipboard.writeText(lastReply);
-  addSystem("AI का जवाब कॉपी हो गया।");
- }catch(e){
-  addSystem("कॉपी नहीं हुआ। कृपया जवाब को दबाकर Copy करें।");
- }
+if(!lastReply){
+addSystem("कॉपी करने के लिए कोई जवाब नहीं है।");
+return;
+}
+try{
+await navigator.clipboard.writeText(lastReply);
+setStatus("AI का जवाब कॉपी हो गया ✓");
+}catch(e){
+addSystem("कॉपी नहीं हुआ। जवाब को दबाकर Copy करें।");
+}
 });
 
 send.addEventListener("click",sendMessage);
 
 input.addEventListener("keydown",event=>{
- if(event.key==="Enter"&&!event.shiftKey){
-  event.preventDefault();
-  sendMessage();
- }
+if(event.key==="Enter"&&!event.shiftKey){
+event.preventDefault();
+sendMessage();
+}
 });
 
-try{
- const saved=localStorage.getItem(STORAGE_KEY);
- if(saved)sessions=JSON.parse(saved);
-}catch(e){sessions=[];}
+input.addEventListener("input",()=>{
+input.style.height="48px";
+input.style.height=Math.min(input.scrollHeight,130)+"px";
+});
 
-if(!Array.isArray(sessions))sessions=[];
-if(sessions.length){
- currentId=sessions[sessions.length-1].id;
- render();
-}else{
- newSession();
+historySearch.addEventListener("input",renderHistory);
+
+document.getElementById("theme").addEventListener("click",()=>{
+const root=document.documentElement;
+const dark=root.dataset.theme!=="dark";
+root.dataset.theme=dark?"dark":"light";
+localStorage.setItem(THEME_KEY,dark?"dark":"light");
+});
+
+function applyTheme(){
+const saved=localStorage.getItem(THEME_KEY);
+document.documentElement.dataset.theme=saved==="dark"?"dark":"light";
 }
+
+try{
+const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+sessions=Array.isArray(saved)?saved:[];
+}catch(e){
+sessions=[];
+}
+
+sessions=sessions.filter(s=>s&&typeof s==="object"&&Array.isArray(s.messages));
+sessions.forEach(s=>{
+if(!s.id)s.id=makeId();
+});
+
+applyTheme();
+
+if(sessions.length){
+currentId=sessions[0].id;
+render();
+renderHistory();
+}else{
+newSession();
+}
+
+})();
 </script>
 </body>
 </html>
