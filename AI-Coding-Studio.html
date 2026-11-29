@@ -153,6 +153,9 @@ h1{color:#2457d6}
   </button>
 
   <p id="myCodeLoadStatus" role="status" aria-live="polite"></p>
+  <button id="myCodeCloudUpdate" type="button">
+  🔄 Update Existing Project
+  </button>  
   </div>
 <p id="myCodeCloudStatus" role="status" aria-live="polite"></p>
 <iframe id="myCodePreview" title="Code Preview"
@@ -336,6 +339,51 @@ loadButton.onclick = async () => {
     loadButton.disabled = false;
   }
 };
+document.getElementById("myCodeCloudUpdate").onclick = async () => {
+  const button = document.getElementById("myCodeCloudUpdate");
+  const status = document.getElementById("myCodeLoadStatus");
+
+  button.disabled = true;
+  status.textContent = "Project अपडेट हो रहा है...";
+
+  try {
+    const cloud = window.MY_CLOUD;
+    if (!cloud || !cloud.client || !cloud.user) {
+      throw new Error("पहले Login करें।");
+    }
+
+    const { data: authData, error: authError } =
+      await cloud.client.auth.getUser();
+
+    if (authError || !authData.user) {
+      throw new Error("दोबारा Login करें।");
+    }
+
+    const selected = fileSelect.value;
+    if (!selected) {
+      throw new Error("पहले Open Project से Project चुनें।");
+    }
+
+    const path = authData.user.id + "/" + selected;
+    const blob = new Blob([editor.value], {
+      type: "text/html;charset=utf-8"
+    });
+
+    const { error } = await cloud.client.storage
+      .from(window.MY_CLOUD_CONFIG.storageBucket)
+      .update(path, blob, {
+        contentType: "text/html;charset=utf-8"
+      });
+
+    if (error) throw error;
+
+    status.textContent = "✅ पुराना Project अपडेट हो गया!";
+  } catch (error) {
+    status.textContent = "❌ " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+};  
 })();
   </script>
 </body>
