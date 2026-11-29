@@ -1,19 +1,200 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a"><title>Help & Support | MY CLOUD AI</title><style>
-:root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
-[data-theme=dark]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
-header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
-header .wrap,main,.foot{max-width:1100px;margin:auto}h1{margin:0;font-size:clamp(24px,5vw,36px)}header p{margin:6px 0 0;color:#e4edff}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a,.btn{color:white;background:#ffffff22;border:1px solid #ffffff44;padding:8px 12px;border-radius:10px;text-decoration:none}
-main{padding:20px 14px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14285a">
+<title>Help Center | MY CLOUD AI</title>
+<style>
+:root{--bg:#f3f6fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
+[data-theme="dark"]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,Arial,sans-serif}
+header{padding:24px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
+.wrap,main,footer{max-width:1050px;margin:auto}
+h1{font-size:clamp(26px,5vw,38px);margin:0}
+header p{color:#e4edff;margin:7px 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+nav a{color:white;text-decoration:none;padding:7px 11px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff18}
+main{padding:20px 14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 input{flex:1;min-width:180px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
-button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);text-decoration:none;min-height:100px}
-.card:hover{border-color:var(--accent);transform:translateY(-1px)}.card b{display:block;font-size:16px}.card small{color:var(--muted)}
-section{margin:20px 0}.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted)}
-footer{padding:20px 14px;text-align:center;color:var(--muted)}a{color:var(--accent)}
-@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:11px}}
-</style></head><body><header><div class="wrap"><h1>☁️ Help & Support</h1><p>How to use MY CLOUD AI.</p><nav><a href="index.html">⌂ Home</a><a href="AI-Video-Studio.html">Video</a><a href="AI-Image-Studio.html">Image</a><a href="AI-Chat-Studio.html">Chat</a><a href="AI-Audio-Studio.html">Audio</a><a href="GPU-Cloud.html">Cloud</a></nav></div></header><main><div class='note'><ol><li>Choose a studio.</li><li>Open a provider's official website.</li><li>Check its current free plan and terms.</li><li>Keep private information secure.</li></ol></div></main><footer>MY CLOUD AI • Tool directory • External services have their own terms and limits.</footer><script>
-(function(){const saved=localStorage.getItem('mycloud-theme');if(saved==='dark')document.documentElement.dataset.theme='dark';const t=document.getElementById('theme');if(t)t.onclick=()=>{const d=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=d?'dark':'light';localStorage.setItem('mycloud-theme',d?'dark':'light')};const s=document.getElementById('search');if(s)s.addEventListener('input',()=>{const q=s.value.toLowerCase();document.querySelectorAll('[data-search]').forEach(el=>el.hidden=!el.dataset.search.includes(q))});})();
-</script></body></html>
+button{padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer}
+section{margin:20px 0}
+.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{display:block;color:var(--ink);text-decoration:none}
+.card b{display:block;font-size:16px}
+.card small{color:var(--muted)}
+.card:hover{border-color:var(--accent)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-bottom:0}
+.muted{color:var(--muted)}
+[hidden]{display:none!important}
+footer{text-align:center;padding:22px 14px;color:var(--muted)}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>❓ Help Center</h1>
+<p>MY CLOUD AI इस्तेमाल करने में सहायता और मार्गदर्शन।</p>
+<nav>
+<a href="index.html">⌂ Home</a>
+<a href="AI-Workspace.html">Workspace</a>
+<a href="AI-Chat-Studio.html">Chat</a>
+<a href="My-Files.html">My Files</a>
+<a href="Profile.html">Profile</a>
+<a href="About.html">About</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="toolbar">
+<input id="search" type="search" placeholder="अपना सवाल खोजें...">
+<button id="theme">🌙 Theme बदलें</button>
+</div>
+
+<section class="panel">
+<h2>👋 MY CLOUD AI में आपका स्वागत है</h2>
+<p>यह Help Center आपको वेबसाइट के अलग-अलग फीचर्स इस्तेमाल करने में मदद करता है। नीचे अपना सवाल खोजें या संबंधित सहायता पढ़ें।</p>
+<p class="muted">किसी भी बाहरी सेवा के नियम और सुविधाएँ उस सेवा का प्रदाता तय करता है।</p>
+</section>
+
+<section>
+<h2>📚 शुरुआत कैसे करें?</h2>
+<div class="grid">
+<a class="card" href="Signup.html"><b>👤 नया अकाउंट बनाएँ</b><small>Signup पेज से अकाउंट बनाएँ।</small></a>
+<a class="card" href="Login.html"><b>🔐 लॉगिन करें</b><small>अपने अकाउंट में प्रवेश करें।</small></a>
+<a class="card" href="AI-Workspace.html"><b>🧩 Workspace</b><small>सभी स्टूडियो एक जगह देखें।</small></a>
+<a class="card" href="Settings.html"><b>⚙️ Settings</b><small>Theme और अन्य सेटिंग बदलें।</small></a>
+</div>
+</section>
+
+<section>
+<h2>❔ अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
+
+<details class="faq">
+<summary>MY CLOUD AI क्या है?</summary>
+<p>यह AI और Cloud Tools की एक स्वतंत्र Directory है, जहाँ से आप अलग-अलग ऑनलाइन टूल्स और स्टूडियो तक पहुँच सकते हैं।</p>
+</details>
+
+<details class="faq">
+<summary>अकाउंट कैसे बनाएँ?</summary>
+<p>Signup पेज खोलें, अपनी जानकारी भरें और अकाउंट बनाने के निर्देशों का पालन करें।</p>
+</details>
+
+<details class="faq">
+<summary>लॉगिन कैसे करें?</summary>
+<p>Login पेज खोलें और अपने रजिस्टर्ड Email और Password से लॉगिन करें।</p>
+</details>
+
+<details class="faq">
+<summary>Chat Studio कैसे इस्तेमाल करें?</summary>
+<p>Chat Studio खोलें, अपना सवाल लिखें और Send बटन दबाएँ। AI का जवाब स्क्रीन पर दिखाई देगा।</p>
+</details>
+
+<details class="faq">
+<summary>My Files में फाइल कैसे अपलोड करें?</summary>
+<p>My Files खोलें, Upload File बटन दबाएँ और अपने डिवाइस से फाइल चुनें। अपलोड पूरी होने पर फाइल सूची में दिखाई देगी।</p>
+</details>
+
+<details class="faq">
+<summary>Workspace में Favorite कैसे बनाएँ?</summary>
+<p>Workspace में किसी स्टूडियो के Favorite बटन का इस्तेमाल करें। आपकी पसंद उसी ब्राउज़र में सेव होती है।</p>
+</details>
+
+<details class="faq">
+<summary>Dark और Light Theme कैसे बदलें?</summary>
+<p>Theme बदलें बटन दबाएँ या Settings पेज में Theme विकल्प इस्तेमाल करें।</p>
+</details>
+
+<details class="faq">
+<summary>क्या सभी AI टूल्स मुफ्त हैं?</summary>
+<p>नहीं। कुछ सेवाओं में मुफ्त उपयोग उपलब्ध हो सकता है और कुछ में भुगतान करना पड़ सकता है। उनकी वर्तमान शर्तें आधिकारिक वेबसाइट पर जाँचें।</p>
+</details>
+
+<details class="faq">
+<summary>मेरी फाइलें कहाँ सेव होती हैं?</summary>
+<p>My Files की फाइलें आपके लॉगिन अकाउंट से जुड़े Supabase Storage में सेव होती हैं। अपने अकाउंट की सुरक्षा बनाए रखें।</p>
+</details>
+
+<details class="faq">
+<summary>क्या मेरा डेटा दूसरे डिवाइस पर मिलेगा?</summary>
+<p>Supabase अकाउंट से जुड़ी फाइलें और डेटा अकाउंट के माध्यम से उपलब्ध हो सकते हैं। Browser LocalStorage में सेव की गई पसंद और जानकारी उसी ब्राउज़र तक सीमित रहती है।</p>
+</details>
+
+<details class="faq">
+<summary>अगर कोई पेज नहीं खुलता तो क्या करें?</summary>
+<p>इंटरनेट कनेक्शन जाँचें, पेज Refresh करें और कुछ समय बाद दोबारा कोशिश करें।</p>
+</details>
+
+<details class="faq">
+<summary>क्या MY CLOUD AI बाहरी वेबसाइटों को नियंत्रित करता है?</summary>
+<p>नहीं। बाहरी वेबसाइटों की उपलब्धता, कीमत, अकाउंट और उपयोग की शर्तें संबंधित प्रदाता नियंत्रित करते हैं।</p>
+</details>
+</section>
+
+<section>
+<h2>🔗 उपयोगी पेज</h2>
+<div class="grid">
+<a class="card" href="Profile.html"><b>👤 Profile</b><small>अकाउंट की जानकारी</small></a>
+<a class="card" href="My-Files.html"><b>📁 My Files</b><small>अपनी फाइलें देखें</small></a>
+<a class="card" href="AI-Workspace.html"><b>🧩 Workspace</b><small>स्टूडियो मैनेज करें</small></a>
+<a class="card" href="Settings.html"><b>⚙️ Settings</b><small>सेटिंग बदलें</small></a>
+<a class="card" href="Privacy.html"><b>🔒 Privacy Policy</b><small>गोपनीयता की जानकारी</small></a>
+<a class="card" href="Terms.html"><b>📜 Terms</b><small>उपयोग की शर्तें</small></a>
+</div>
+</section>
+
+<section class="panel">
+<h2>🔐 सुरक्षा सुझाव</h2>
+<ul>
+<li>अपना Password किसी के साथ साझा न करें।</li>
+<li>निजी API Secret को सार्वजनिक कोड में न डालें।</li>
+<li>केवल आधिकारिक वेबसाइटों पर लॉगिन करें।</li>
+<li>साझा डिवाइस पर काम पूरा होने के बाद लॉगआउट करें।</li>
+</ul>
+</section>
+</main>
+
+<footer>
+MY CLOUD AI © 2026<br>
+Help Center • स्वतंत्र AI और Cloud Tools Directory
+</footer>
+
+<script>
+(function(){
+const root=document.documentElement;
+function setTheme(){
+root.dataset.theme=localStorage.getItem('mycloud-theme')==='dark'?'dark':'light';
+}
+setTheme();
+
+document.getElementById('theme').addEventListener('click',function(){
+const dark=root.dataset.theme!=='dark';
+root.dataset.theme=dark?'dark':'light';
+localStorage.setItem('mycloud-theme',dark?'dark':'light');
+});
+
+const search=document.getElementById('search');
+const faqs=[...document.querySelectorAll('.faq')];
+const cards=[...document.querySelectorAll('.card')];
+
+search.addEventListener('input',function(){
+const q=this.value.trim().toLowerCase();
+faqs.forEach(function(item){
+item.hidden=!item.textContent.toLowerCase().includes(q);
+});
+cards.forEach(function(item){
+item.hidden=!item.textContent.toLowerCase().includes(q);
+});
+});
+})();
+</script>
+</body>
+</html>
