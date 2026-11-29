@@ -173,6 +173,7 @@
     );
 
     env.allowLocalModels = false;
+    env.useBrowserCache = true; 
     env.backends.onnx.wasm.numThreads = 1;
 
     const model = language === "hi"
