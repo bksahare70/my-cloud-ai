@@ -365,7 +365,7 @@ $('micStatus').textContent='Text साफ कर दिया गया।';
 let recorder=null;
 let stream=null;
 let chunks=[];
-
+let latestRecordingBlob=null;
 $('recordBtn').onclick=async()=>{
 if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
 $('recordStatus').textContent='इस ब्राउज़र में Audio Recording उपलब्ध नहीं है।';
