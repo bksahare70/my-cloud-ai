@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14285a">
+ 
+<script src="./config.js"></script>
+<script src="./cloud-client.js" defer></script>
+<script src="./mycloud-files.js" defer></script>
+  
 <title>AI Image Studio | MY CLOUD AI</title>
 <style>
 :root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#635bff;--line:#dce5f2}
@@ -56,6 +61,22 @@ footer{text-align:center;padding:22px;color:var(--muted);border-top:1px solid va
 <div class="toolbar">
 <input id="search" type="search" placeholder="🔍 AI Image Tool खोजें...">
 <button id="theme" type="button">🌙 Dark / ☀️ Light</button>
+  
+<section class="note" id="myImageStorage">
+<h2>📁 My All Files — Image Storage</h2>
+<p>अपने फोन से इमेज चुनें और उसे Private Cloud में सेव करें।</p>
+
+<input id="myImageInput" type="file" accept="image/*" style="width:100%;margin:10px 0">
+
+<img id="myImagePreview" alt="Image Preview" hidden style="display:block;max-width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin:12px auto">
+
+<p id="myImageStatus">अभी कोई इमेज नहीं चुनी गई है।</p>
+
+<button id="myImageDownload" type="button" disabled>⬇️ Download Image</button>
+<button id="myImageSave" type="button" disabled>📁 Save to My All Files</button>
+
+</section>
+  
 </div>
 <p id="status" class="empty" aria-live="polite" hidden></p>
 
@@ -152,5 +173,101 @@ input.addEventListener('input',filter);
 filter();
 })();
 </script>
+  
+<script>
+(function(){
+"use strict";
+
+let selectedImage=null;
+let previewUrl=null;
+
+const input=document.getElementById("myImageInput");
+const preview=document.getElementById("myImagePreview");
+const status=document.getElementById("myImageStatus");
+const download=document.getElementById("myImageDownload");
+const save=document.getElementById("myImageSave");
+
+input.addEventListener("change",function(){
+selectedImage=input.files&&input.files[0];
+
+if(previewUrl){
+URL.revokeObjectURL(previewUrl);
+previewUrl=null;
+}
+
+if(!selectedImage){
+preview.hidden=true;
+download.disabled=true;
+save.disabled=true;
+status.textContent="इमेज नहीं चुनी गई।";
+return;
+}
+
+if(!selectedImage.type.startsWith("image/")){
+selectedImage=null;
+input.value="";
+preview.hidden=true;
+download.disabled=true;
+save.disabled=true;
+status.textContent="कृपया सही Image फाइल चुनें।";
+return;
+}
+
+previewUrl=URL.createObjectURL(selectedImage);
+preview.src=previewUrl;
+preview.hidden=false;
+download.disabled=false;
+save.disabled=false;
+status.textContent="✓ "+selectedImage.name+" चुनी गई।";
+});
+
+download.addEventListener("click",function(){
+if(!selectedImage)return;
+
+const url=URL.createObjectURL(selectedImage);
+const link=document.createElement("a");
+link.href=url;
+link.download=selectedImage.name||"MY-CLOUD-Image";
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),2000);
+status.textContent="Image Download शुरू हो गया।";
+});
+
+save.addEventListener("click",async function(){
+if(!selectedImage)return;
+
+if(!window.MYCloudFiles){
+status.textContent="Cloud Storage लोड हो रहा है। थोड़ी देर बाद कोशिश करें।";
+return;
+}
+
+if(!window.MYCloudFiles.ready()){
+status.textContent="पहले MY CLOUD AI में Login करें।";
+return;
+}
+
+save.disabled=true;
+status.textContent="Cloud में इमेज सेव हो रही है...";
+
+try{
+await window.MYCloudFiles.save(selectedImage,{
+filename:selectedImage.name,
+category:"Image"
+});
+
+status.textContent="✓ Image My All Files में सेव हो गई!";
+}catch(error){
+status.textContent="समस्या: "+error.message;
+}finally{
+save.disabled=false;
+}
+});
+
+})();
+</script>
+  
 </body>
 </html>
