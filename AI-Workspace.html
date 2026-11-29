@@ -206,7 +206,20 @@ main{padding:15px 11px}
 </section>
 
 <div id="empty">कोई परिणाम नहीं मिला। दूसरा शब्द खोजें।</div>
-
+<section class="cloud-panel" id="workspace-notes">
+<h2>📝 Workspace Notes</h2>
+<p>अपने विचार और काम की योजना यहाँ लिखें।</p>
+<input id="workspace-note-title" type="text" maxlength="100" placeholder="नोट का शीर्षक" style="width:100%;box-sizing:border-box;padding:11px;margin:8px 0">
+<textarea id="workspace-note-body" rows="9" placeholder="यहाँ लिखना शुरू करें..." style="width:100%;box-sizing:border-box;min-height:180px;padding:12px"></textarea>
+<p id="workspace-note-status">नोट इस डिवाइस पर सेव होगा।</p>
+<div class="cloud-links">
+<button type="button" id="workspace-note-download">⬇️ Download TXT</button>
+<button type="button" id="workspace-note-copy">📋 Copy</button>
+<button type="button" id="workspace-note-cloud">📁 Save to My All Files</button>
+<button type="button" id="workspace-note-clear">🗑️ Clear</button>
+</div>
+<p>Auto-save इसी डिवाइस के ब्राउज़र में होगा। दूसरे डिवाइस के लिए My All Files में सेव करें।</p>
+</section>
 <div class="note">
 <strong>महत्वपूर्ण जानकारी:</strong>
 बाहरी AI और Cloud सेवाओं की कीमत, फ्री लिमिट और नियम उनके अपने प्रदाता तय करते हैं।
@@ -511,7 +524,83 @@ setTimeout(updateCloudStatus,1500);
 setTimeout(updateCloudStatus,3500);
 })();
 </script>
+<script>
+(function(){
+"use strict";
+const KEY="mycloud-workspace-note-v1";
+const title=document.getElementById("workspace-note-title");
+const body=document.getElementById("workspace-note-body");
+const status=document.getElementById("workspace-note-status");
+if(!title||!body||!status)return;
+function msg(t){status.textContent=t;}
+function getText(){
+return (title.value.trim()||"MY CLOUD AI Workspace Note")+"\n"+"=".repeat(40)+"\n\n"+body.value;
+}
+try{
+const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+if(saved){
+title.value=saved.title||"";
+body.value=saved.body||"";
+}
+}catch(e){msg("पुराना नोट नहीं खुल पाया।");}
+function autoSave(){
+try{
+localStorage.setItem(KEY,JSON.stringify({
+title:title.value,body:body.value,updatedAt:Date.now()
+}));
+msg("✓ इस डिवाइस पर Auto-saved");
+}catch(e){msg("Auto-save उपलब्ध नहीं। TXT Download करें।");}
+}
+title.addEventListener("input",autoSave);
+body.addEventListener("input",autoSave);
 
+document.getElementById("workspace-note-download").onclick=()=>{
+const blob=new Blob(["\uFEFF"+getText()],{type:"text/plain;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="workspace-note.txt";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+msg("✓ TXT डाउनलोड शुरू हुआ");
+};
+
+document.getElementById("workspace-note-copy").onclick=async()=>{
+try{
+await navigator.clipboard.writeText(getText());
+msg("✓ नोट कॉपी हो गया");
+}catch(e){msg("Copy उपलब्ध नहीं है।");}
+};
+
+document.getElementById("workspace-note-cloud").onclick=async()=>{
+if(!body.value.trim()&&!title.value.trim()){
+msg("पहले नोट लिखें।");return;
+}
+if(!window.MYCloudFiles||!window.MYCloudFiles.ready()){
+msg("पहले Login करें।");return;
+}
+const btn=document.getElementById("workspace-note-cloud");
+btn.disabled=true;
+msg("Cloud में सेव हो रहा है...");
+try{
+await window.MYCloudFiles.save(
+new Blob(["\uFEFF"+getText()],{type:"text/plain;charset=utf-8"}),
+{filename:"Workspace-Note.txt",category:"Workspace"}
+);
+msg("✓ My All Files में सेव हो गया");
+}catch(e){msg(e.message||"Cloud Save असफल रहा।");}
+finally{btn.disabled=false;}
+};
+
+document.getElementById("workspace-note-clear").onclick=()=>{
+if(!confirm("क्या नोट साफ करना चाहते हैं?"))return;
+title.value="";
+body.value="";
+autoSave();
+msg("नोट साफ कर दिया गया।");
+};
+})();
+</script>
 </body>
   </html>
   
