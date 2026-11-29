@@ -1,11 +1,228 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14285a"><title>Settings | MY CLOUD AI</title>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14285a">
+<title>Settings | MY CLOUD AI</title>
 <style>
-:root{--bg:#f4f7fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}html[data-theme="dark"]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}header,main,footer{max-width:1000px;margin:auto}main{padding:20px 14px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}nav a{color:white;text-decoration:none;padding:8px 11px;border:1px solid #ffffff55;border-radius:9px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}button,select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}button{cursor:pointer}.muted{color:var(--muted)}footer{text-align:center;padding:22px;color:var(--muted)}
-</style></head><body><header><h1>⚙️ Settings</h1><p>Preferences are saved on this device and browser only.</p><nav><a href="index.html">⌂ Home</a><a href="AI-Workspace.html">Workspace</a><a href="Profile.html">Profile</a><a href="My-Files.html">My Files</a></nav></header>
-<main><section class="panel"><h2>Appearance</h2><div class="row"><div><b>Theme</b><div class="muted">Choose light or dark appearance on supported pages.</div></div><select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></div></section>
-<section class="panel"><h2>Text size</h2><div class="row"><div><b>Reading size</b><div class="muted">Adjust text size for this browser.</div></div><select id="textSize"><option value="100">Normal</option><option value="110">Large</option><option value="120">Extra large</option></select></div></section>
-<section class="panel"><h2>About your data</h2><p class="muted">Theme and text-size preferences are stored in this browser using local storage. Your files and account, if enabled, are handled by your configured Supabase project. External AI services have their own terms, limits and privacy policies.</p><button id="reset">Reset preferences</button><p id="status" class="muted" role="status" aria-live="polite"></p></section></main><footer>MY CLOUD AI • Free-to-start tool directory</footer>
+:root{--bg:#f3f6fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
+html[data-theme="dark"]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Arial,sans-serif}
+header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
+header,main,footer{max-width:1000px;margin:auto}
+header h1{margin:0}
+header p{color:#e4edff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+nav a{color:white;text-decoration:none;padding:8px 11px;border:1px solid #ffffff55;border-radius:9px}
+main{padding:20px 14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+select,button{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+button{cursor:pointer}
+.primary{background:var(--accent);color:white;border:0}
+.muted{color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.status{min-height:25px;color:var(--accent)}
+footer{text-align:center;padding:22px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+<h1>⚙️ <span data-i18n="title">Settings</span></h1>
+<p data-i18n="subtitle">अपनी पसंद के अनुसार MY CLOUD AI सेट करें।</p>
+<nav>
+<a href="index.html">⌂ Home</a>
+<a href="AI-Workspace.html">Workspace</a>
+<a href="Profile.html">Profile</a>
+<a href="My-Files.html">My Files</a>
+</nav>
+</header>
+
+<main>
+<section class="panel">
+<h2 data-i18n="appearance">🎨 Appearance</h2>
+<div class="row">
+<div>
+<b data-i18n="theme">Theme</b>
+<div class="muted" data-i18n="themeInfo">Light या Dark Theme चुनें।</div>
+</div>
+<select id="theme">
+<option value="light">Light</option>
+<option value="dark">Dark</option>
+</select>
+</div>
+</section>
+
+<section class="panel">
+<h2 data-i18n="reading">🔠 Reading Settings</h2>
+<div class="row">
+<div>
+<b data-i18n="textSize">Text Size</b>
+<div class="muted" data-i18n="textInfo">पढ़ने के लिए Text Size चुनें।</div>
+</div>
+<select id="textSize">
+<option value="100">Normal</option>
+<option value="110">Large</option>
+<option value="120">Extra Large</option>
+</select>
+</div>
+</section>
+
+<section class="panel">
+<h2 data-i18n="languageTitle">🌐 Language</h2>
+<div class="row">
+<div>
+<b data-i18n="language">Preferred Language</b>
+<div class="muted" data-i18n="languageInfo">Settings पेज की भाषा चुनें।</div>
+</div>
+<select id="language">
+<option value="hi">हिन्दी</option>
+<option value="en">English</option>
+</select>
+</div>
+<p class="muted" data-i18n="languageNote">यह भाषा विकल्प Settings पेज पर लागू होता है। बाकी पेजों की भाषा अलग हो सकती है।</p>
+</section>
+
+<section class="panel">
+<h2 data-i18n="dataTitle">💾 Preferences</h2>
+<p class="muted" data-i18n="dataInfo">आपकी Theme, Text Size और Language की पसंद इसी Browser में Save होती है।</p>
+<div class="actions">
+<button class="primary" id="save" data-i18n="save">Save Preferences</button>
+<button id="reset" data-i18n="reset">Reset Settings</button>
+</div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+</section>
+
+<section class="panel">
+<h2 data-i18n="securityTitle">🔐 About Your Data</h2>
+<p class="muted" data-i18n="securityInfo">यह पेज आपकी Settings को आपके Browser में सुरक्षित रखता है। Account और Cloud Files आपके configured Supabase Project से नियंत्रित होते हैं। अपनी Private API Keys किसी के साथ साझा न करें।</p>
+</section>
+</main>
+
+<footer>MY CLOUD AI • Settings</footer>
+
 <script>
-(()=>{const root=document.documentElement,theme=document.getElementById('theme'),size=document.getElementById('textSize'),status=document.getElementById('status');const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};const put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){status.textContent='Browser storage is unavailable; changes may not persist.';return false}};let t=get('mycloud-theme','light'),s=get('mycloud-text-size','100');if(!['light','dark'].includes(t))t='light';if(!['100','110','120'].includes(s))s='100';theme.value=t;size.value=s;root.dataset.theme=t;root.style.fontSize=s+'%';theme.addEventListener('change',()=>{root.dataset.theme=theme.value;put('mycloud-theme',theme.value);status.textContent='Theme preference updated.'});size.addEventListener('change',()=>{root.style.fontSize=size.value+'%';put('mycloud-text-size',size.value);status.textContent='Text size updated.'});document.getElementById('reset').addEventListener('click',()=>{theme.value='light';size.value='100';root.dataset.theme='light';root.style.fontSize='100%';try{localStorage.removeItem('mycloud-theme');localStorage.removeItem('mycloud-text-size')}catch(e){}status.textContent='Preferences reset.'})})();
-</script></body></html>
+(()=>{
+const root=document.documentElement;
+const theme=document.getElementById('theme');
+const size=document.getElementById('textSize');
+const language=document.getElementById('language');
+const status=document.getElementById('status');
+
+const translations={
+hi:{
+title:'सेटिंग्स',
+subtitle:'अपनी पसंद के अनुसार MY CLOUD AI सेट करें।',
+appearance:'🎨 दिखावट',
+theme:'थीम',
+themeInfo:'Light या Dark Theme चुनें।',
+reading:'🔠 पढ़ने की सेटिंग्स',
+textSize:'टेक्स्ट का आकार',
+textInfo:'पढ़ने के लिए Text Size चुनें।',
+languageTitle:'🌐 भाषा',
+language:'पसंदीदा भाषा',
+languageInfo:'Settings पेज की भाषा चुनें।',
+languageNote:'यह भाषा विकल्प Settings पेज पर लागू होता है। बाकी पेजों की भाषा अलग हो सकती है।',
+dataTitle:'💾 प्राथमिकताएँ',
+dataInfo:'आपकी Theme, Text Size और Language की पसंद इसी Browser में Save होती है।',
+save:'सेटिंग्स सेव करें',
+reset:'सेटिंग्स रीसेट करें',
+securityTitle:'🔐 आपके डेटा की जानकारी',
+securityInfo:'यह पेज आपकी Settings को आपके Browser में सुरक्षित रखता है। Account और Cloud Files आपके configured Supabase Project से नियंत्रित होते हैं। अपनी Private API Keys किसी के साथ साझा न करें।',
+saved:'आपकी Settings सेव हो गई हैं।',
+resetDone:'Settings रीसेट हो गई हैं।',
+error:'Browser Storage उपलब्ध नहीं है।'
+},
+en:{
+title:'Settings',
+subtitle:'Customize MY CLOUD AI according to your preferences.',
+appearance:'🎨 Appearance',
+theme:'Theme',
+themeInfo:'Choose Light or Dark Theme.',
+reading:'🔠 Reading Settings',
+textSize:'Text Size',
+textInfo:'Choose your preferred reading size.',
+languageTitle:'🌐 Language',
+language:'Preferred Language',
+languageInfo:'Choose the language for this Settings page.',
+languageNote:'This language option applies to the Settings page. Other pages may use a different language.',
+dataTitle:'💾 Preferences',
+dataInfo:'Your Theme, Text Size and Language preferences are saved in this browser.',
+save:'Save Preferences',
+reset:'Reset Settings',
+securityTitle:'🔐 About Your Data',
+securityInfo:'This page stores your settings in your browser. Your account and cloud files are managed by your configured Supabase project. Never share your private API keys.',
+saved:'Your preferences have been saved.',
+resetDone:'Settings have been reset.',
+error:'Browser storage is unavailable.'
+}
+};
+
+function get(key,fallback){
+try{return localStorage.getItem(key)||fallback}
+catch(e){return fallback}
+}
+function applyLanguage(){
+const lang=language.value;
+document.documentElement.lang=lang;
+document.querySelectorAll('[data-i18n]').forEach(el=>{
+const key=el.dataset.i18n;
+el.textContent=translations[lang][key]||key;
+});
+}
+function applySettings(){
+root.dataset.theme=theme.value;
+root.style.fontSize=size.value+'%';
+applyLanguage();
+}
+function saveSettings(){
+try{
+localStorage.setItem('mycloud-theme',theme.value);
+localStorage.setItem('mycloud-text-size',size.value);
+localStorage.setItem('mycloud-language',language.value);
+status.textContent=translations[language.value].saved;
+return true;
+}catch(e){
+status.textContent=translations[language.value].error;
+return false;
+}
+}
+
+theme.value=get('mycloud-theme','light');
+size.value=get('mycloud-text-size','100');
+language.value=get('mycloud-language','hi');
+
+if(!['light','dark'].includes(theme.value))theme.value='light';
+if(!['100','110','120'].includes(size.value))size.value='100';
+if(!['hi','en'].includes(language.value))language.value='hi';
+
+applySettings();
+
+theme.addEventListener('change',()=>{
+applySettings();
+saveSettings();
+});
+size.addEventListener('change',()=>{
+applySettings();
+saveSettings();
+});
+language.addEventListener('change',()=>{
+applyLanguage();
+saveSettings();
+});
+document.getElementById('save').addEventListener('click',saveSettings);
+
+document.getElementById('reset').addEventListener('click',()=>{
+theme.value='light';
+size.value='100';
+language.value='hi';
+applySettings();
+saveSettings();
+status.textContent=translations[language.value].resetDone;
+});
+})();
+</script>
+</body>
+</html>
