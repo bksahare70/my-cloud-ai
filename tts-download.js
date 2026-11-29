@@ -1,41 +1,41 @@
-/* MY CLOUD AI — Local AI Voice Generator
-   Generates real WAV audio in the browser.
-   No API key or per-request payment.
+/* MY CLOUD AI — Responsive Local TTS
+   Hindi + English mixed-script WAV generation.
+   Runs on-device; no paid API.
 */
 (() => {
   "use strict";
-
   if (window.__MYCLOUD_LOCAL_TTS__) return;
   window.__MYCLOUD_LOCAL_TTS__ = true;
 
   const $ = id => document.getElementById(id);
+  const pipelines = Object.create(null);
+  let outputBlob = null, outputUrl = null;
+  let busy = false, cancelRequested = false;
 
   const style = document.createElement("style");
   style.textContent = `
-    #localTTSPanel .tts-row {
-      display:flex;gap:9px;flex-wrap:wrap;margin-top:12px
-    }
-    #localTTSPanel .tts-row button {flex:1 1 145px}
-    #localTTSPanel .tts-info {
-      padding:11px;border:1px solid var(--line,#dce5f2);
-      border-radius:10px;background:var(--bg,#f3f6fc);
-      color:var(--muted,#64748b);margin-top:10px
-    }
-    #localTTSPanel audio {width:100%;margin-top:12px}
-    #localTTSPanel select {
-      width:100%;padding:11px;border:1px solid var(--line);
-      border-radius:10px;background:var(--bg);color:var(--ink)
-    }
+    #localTTSPanel .tts-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+    #localTTSPanel .tts-row button{flex:1 1 145px}
+    #localTTSPanel .tts-info{padding:11px;border:1px solid var(--line,#dce5f2);border-radius:10px;background:var(--bg,#f3f6fc);color:var(--muted,#64748b);margin-top:10px}
+    #localTTSPanel audio{width:100%;margin-top:12px}
+    #localTTSPanel select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+    #localTTSPanel .tts-progress{height:8px;border-radius:99px;background:var(--line,#dce5f2);overflow:hidden;margin-top:10px}
+    #localTTSPanel .tts-progress>span{display:block;height:100%;width:0;background:var(--accent,#2563eb);transition:width .15s}
   `;
   document.head.appendChild(style);
 
-  let pipelines = {};
-  let outputBlob = null;
-  let outputUrl = null;
-  let busy = false;
-
   function status(msg) {
-    if ($("localTTSStatus")) $("localTTSStatus").textContent = msg;
+    const el = $("localTTSStatus");
+    if (el) el.textContent = msg;
+  }
+
+  function yieldUI() {
+    return new Promise(resolve => setTimeout(resolve, 40));
+  }
+
+  function progress(value) {
+    const el = $("localTTSProgress");
+    if (el) el.style.width = Math.max(0, Math.min(100, value)) + "%";
   }
 
   function addPanel() {
@@ -44,49 +44,42 @@
     const panel = document.createElement("section");
     panel.id = "localTTSPanel";
     panel.className = "panel";
-
     panel.innerHTML = `
       <h2>🎙️ AI Voice Generator — WAV Download</h2>
-      <p>AI मॉडल से असली ऑडियो बनाएँ और डाउनलोड करें।</p>
+      <p>Hindi, English और mixed Hindi-English script से WAV बनाएँ।</p>
 
-      <label for="localTTSLanguage">भाषा चुनें</label>
+      <label for="localTTSLanguage">भाषा मोड</label>
       <select id="localTTSLanguage">
-        <option value="hi">हिंदी</option>
-        <option value="en">English</option>
+        <option value="auto">Auto — Hindi + English mix</option>
+        <option value="hi">केवल हिंदी</option>
+        <option value="en">English only</option>
       </select>
 
       <div class="tts-info">
-        पहली बार मॉडल डाउनलोड होगा। Hindi मॉडल लगभग 114 MB है।
-        डाउनलोड पूरा होने तक पेज खुला रखें।
+        फोन को हल्का रखने के लिए एक बार में अधिकतम 10 भरी हुई लाइनें और 1,500 अक्षर रखें।
+        पहली बार मॉडल डाउनलोड होगा; अगली बार browser cache से तेज़ हो सकता है।
       </div>
 
       <div class="tts-row">
-        <button class="primary" id="localTTSGenerate">
-          🎙️ Generate Voice
-        </button>
-        <button id="localTTSStop">⏹ Stop Preview</button>
+        <button class="primary" id="localTTSGenerate">🎙️ Generate Voice</button>
+        <button id="localTTSCancel" disabled>⏹ Stop</button>
       </div>
 
-      <div class="status" id="localTTSStatus">
-        ऊपर Script लिखें और Generate Voice दबाएँ।
-      </div>
+      <div class="status" id="localTTSStatus">ऊपर Script लिखें और Generate Voice दबाएँ।</div>
+      <div class="tts-progress"><span id="localTTSProgress"></span></div>
 
       <audio id="localTTSPlayer" controls hidden></audio>
 
       <div class="tts-row" id="localTTSActions" hidden>
-        <button class="primary" id="localTTSDownload">
-          ⬇️ Download WAV
-        </button>
-        <button id="localTTSCloud">
-          ☁ Save to My All Files
-        </button>
+        <button class="primary" id="localTTSDownload">⬇️ Download WAV</button>
+        <button id="localTTSCloud">☁ Save to My All Files</button>
       </div>
 
       <div class="tts-info">
-        <b>महत्वपूर्ण:</b> इस मॉडल की मूल लाइसेंस शर्तें
-        Non-commercial हैं। Monetized YouTube या व्यावसायिक
-        उपयोग के लिए commercial-use अनुमति वाला मॉडल चाहिए।
-        इसमें अलग Male/Female/Kids voice selection उपलब्ध नहीं है।
+        <b>आवाज़ के बारे में:</b> अभी इस्तेमाल होने वाले MMS Hindi/English मॉडल में
+        असली Male/Female/Kids voice चुनने का विकल्प नहीं है।
+        पुराने Voice Style/Pitch controls डिवाइस की Speak सुविधा पर लागू होते हैं,
+        इस WAV मॉडल पर नहीं। MMS मॉडल की Non-commercial लाइसेंस शर्तें लागू हो सकती हैं।
       </div>
     `;
 
@@ -96,10 +89,9 @@
 
     $("localTTSGenerate").onclick = generate;
 
-    $("localTTSStop").onclick = () => {
-      $("localTTSPlayer").pause();
-      $("localTTSPlayer").currentTime = 0;
-      status("Preview रोक दिया गया।");
+    $("localTTSCancel").onclick = () => {
+      cancelRequested = true;
+      status("रोकने का अनुरोध भेजा गया है…");
     };
 
     $("localTTSDownload").onclick = () => {
@@ -128,72 +120,84 @@
     };
   }
 
-  function splitText(text, limit = 240) {
-    const sentences = text.match(/[^.!?।]+[.!?।]*/gu) || [text];
+  function detectSegments(text, mode) {
+    if (mode !== "auto") return [{ language: mode, text }];
+
+    const tokens = text.match(/[\u0900-\u097F]+|[A-Za-z]+(?:['’][A-Za-z]+)*|\d+|[^\s]+|\s+/gu) || [];
+    const out = [];
+    let previous = "hi";
+
+    for (const token of tokens) {
+      let language = previous;
+      if (/[\u0900-\u097F]/u.test(token)) language = "hi";
+      else if (/[A-Za-z]/u.test(token)) language = "en";
+
+      previous = language;
+      const last = out[out.length - 1];
+
+      if (last && last.language === language) last.text += token;
+      else out.push({ language, text: token });
+    }
+
+    return out.filter(item => item.text.trim());
+  }
+
+  function splitText(text, limit = 150) {
+    const words = text.match(/\S+\s*/gu) || [text];
     const chunks = [];
     let current = "";
 
-    for (const sentence of sentences) {
-      const s = sentence.trim();
-      if (!s) continue;
+    for (const word of words) {
+      if (current && current.length + word.length > limit) {
+        chunks.push(current.trim());
+        current = "";
+      }
 
-      if ((current + " " + s).trim().length <= limit) {
-        current = (current + " " + s).trim();
-      } else {
-        if (current) chunks.push(current);
-
-        if (s.length <= limit) {
-          current = s;
-        } else {
-          const words = s.split(/\s+/);
+      if (word.length > limit) {
+        for (let i = 0; i < word.length; i += limit) {
+          if (current) chunks.push(current.trim());
           current = "";
-          for (const word of words) {
-            if ((current + " " + word).trim().length > limit && current) {
-              chunks.push(current);
-              current = word;
-            } else {
-              current = (current + " " + word).trim();
-            }
-          }
+          chunks.push(word.slice(i, i + limit));
         }
+      } else {
+        current += word;
       }
     }
 
-    if (current) chunks.push(current);
+    if (current.trim()) chunks.push(current.trim());
     return chunks;
   }
 
   async function loadModel(language) {
     if (pipelines[language]) return pipelines[language];
 
-    status("AI engine लोड हो रहा है...");
+    status((language === "hi" ? "Hindi" : "English") + " voice model लोड हो रहा है…");
 
     const { pipeline, env } = await import(
       "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2"
     );
 
     env.allowLocalModels = false;
-    env.useBrowserCache = true; 
+    env.useBrowserCache = true;
     env.backends.onnx.wasm.numThreads = 1;
 
     const model = language === "hi"
       ? "Xenova/mms-tts-hin"
       : "Xenova/mms-tts-eng";
 
-    pipelines[language] = await pipeline(
-      "text-to-speech",
-      model,
-      {
-        quantized: true,
-        progress_callback: p => {
-          if (p?.status === "progress" && Number.isFinite(p.progress)) {
-            status("मॉडल डाउनलोड: " + Math.round(p.progress) + "%");
-          } else if (p?.status) {
-            status("मॉडल: " + p.status);
-          }
+    pipelines[language] = await pipeline("text-to-speech", model, {
+      quantized: true,
+      progress_callback: p => {
+        if (p?.status === "progress" && Number.isFinite(p.progress)) {
+          status(
+            (language === "hi" ? "Hindi" : "English") +
+            " मॉडल डाउनलोड: " + Math.round(p.progress) + "%"
+          );
+        } else if (p?.status) {
+          status("मॉडल: " + p.status);
         }
       }
-    );
+    });
 
     return pipelines[language];
   }
@@ -227,7 +231,6 @@
     view.setUint32(40, samples.length * 2, true);
 
     let offset = 44;
-
     for (let i = 0; i < samples.length; i++) {
       const x = Math.max(-1, Math.min(1, samples[i]));
       view.setInt16(offset, x < 0 ? x * 32768 : x * 32767, true);
@@ -242,25 +245,52 @@
 
     const text = $("speechText")?.value.trim();
     if (!text) return status("पहले Script लिखें।");
-    if (text.length > 6000) {
-      return status("एक बार में अधिकतम 6000 अक्षर रखें।");
+
+    if (text.length > 1500) {
+      return status("फोन को फ्रीज़ होने से बचाने के लिए स्क्रिप्ट 1,500 अक्षर तक रखें।");
+    }
+
+    const lineCount = text.split(/\r?\n/).filter(line => line.trim()).length;
+    if (lineCount > 10) {
+      return status("एक बार में अधिकतम 10 भरी हुई लाइनें रखें।");
     }
 
     busy = true;
+    cancelRequested = false;
     $("localTTSGenerate").disabled = true;
+    $("localTTSCancel").disabled = false;
     $("localTTSActions").hidden = true;
+    progress(0);
 
     try {
-      const language = $("localTTSLanguage").value;
-      const synth = await loadModel(language);
-      const parts = splitText(text);
+      const mode = $("localTTSLanguage").value;
+      const segments = detectSegments(text, mode);
+      const tasks = [];
+
+      for (const segment of segments) {
+        for (const chunk of splitText(segment.text)) {
+          tasks.push({ language: segment.language, text: chunk });
+        }
+      }
+
       const audioParts = [];
       let sampleRate = 16000;
 
-      for (let i = 0; i < parts.length; i++) {
-        status("आवाज़ बनाई जा रही है: " + (i + 1) + "/" + parts.length);
+      for (let i = 0; i < tasks.length; i++) {
+        if (cancelRequested) throw new Error("आपने जनरेशन रोक दिया।");
 
-        const result = await synth(parts[i]);
+        const task = tasks[i];
+
+        status(
+          "आवाज़ बन रही है: " + (i + 1) + "/" + tasks.length +
+          " (" + (task.language === "hi" ? "हिंदी" : "English") + ")"
+        );
+
+        const synth = await loadModel(task.language);
+
+        if (cancelRequested) throw new Error("आपने जनरेशन रोक दिया।");
+
+        const result = await synth(task.text);
 
         if (!result?.audio?.length) {
           throw new Error("इस हिस्से की आवाज़ नहीं बन पाई।");
@@ -269,14 +299,17 @@
         sampleRate = result.sampling_rate || sampleRate;
         audioParts.push(result.audio);
 
-        if (i < parts.length - 1) {
-          audioParts.push(new Float32Array(
-            Math.round(sampleRate * 0.18)
-          ));
+        if (i < tasks.length - 1) {
+          audioParts.push(new Float32Array(Math.round(sampleRate * 0.12)));
         }
+
+        progress(((i + 1) / tasks.length) * 100);
+        await yieldUI();
       }
 
-      const total = audioParts.reduce((n, p) => n + p.length, 0);
+      if (cancelRequested) throw new Error("आपने जनरेशन रोक दिया।");
+
+      const total = audioParts.reduce((sum, part) => sum + part.length, 0);
       const combined = new Float32Array(total);
       let offset = 0;
 
@@ -302,6 +335,7 @@
     } finally {
       busy = false;
       $("localTTSGenerate").disabled = false;
+      $("localTTSCancel").disabled = true;
     }
   }
 
@@ -311,4 +345,4 @@
     addPanel();
   }
 })();
-  
+       
