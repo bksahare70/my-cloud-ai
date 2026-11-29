@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#14285a">
 <title>MY CLOUD AI - Chat Studio</title>
+
+<script src="./config.js"></script>
+<script src="./cloud-client.js" defer></script>
+<script src="./mycloud-files.js" defer></script>
+
 <style>
 :root{
 --bg:#f3f6fc;--panel:#fff;--ink:#17233d;
@@ -80,8 +85,8 @@ header h1{font-size:19px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <div class="header-inner">
 <h1>🤖 MY CLOUD AI — Chat Studio</h1>
@@ -90,13 +95,13 @@ header h1{font-size:19px}
 <a href="index.html">⌂ Dashboard</a>
 <a href="AI-Workspace.html">🧠 Workspace</a>
 <a href="AI-Prompt-Studio.html">✍️ Prompt Studio</a>
+<a href="My-Files.html">📁 My All Files</a>
 <button id="theme" type="button">🌙 / ☀️ Theme</button>
 </nav>
 </div>
 </header>
 
 <main class="app">
-
 <aside class="panel history">
 <div class="history-head">
 <h2>🕘 Chat History</h2>
@@ -111,6 +116,8 @@ header h1{font-size:19px}
 <strong id="chatTitle">💬 New Chat</strong>
 <div class="toolbar">
 <button id="copyLast" type="button">📋 Copy Reply</button>
+<button id="downloadChat" type="button">⬇️ Download Chat</button>
+<button id="saveChat" type="button">📁 Save to My All Files</button>
 <button id="clearChat" type="button">🗑️ Clear</button>
 <button id="deleteChat" type="button">Delete Chat</button>
 </div>
@@ -134,12 +141,10 @@ MY CLOUD AI में आपका स्वागत है।<br>
 <div class="hint">Enter = Send · Shift + Enter = नई लाइन</div>
 </div>
 </section>
-
 </main>
 
 <footer>MY CLOUD AI © 2026</footer>
 
-<script src="./config.js"></script>
 <script>
 (function(){
 'use strict';
@@ -327,6 +332,99 @@ render();
 renderHistory();
 setStatus("Chat साफ हो गई।");
 }
+
+/* Chat को TXT फाइल में बदलना */
+function createChatFile(){
+const session=currentSession();
+
+if(!session||session.messages.length===0){
+throw new Error("इस Chat में अभी कोई Message नहीं है।");
+}
+
+const lines=[
+"MY CLOUD AI - CHAT EXPORT",
+"Chat: "+getTitle(session),
+"Date: "+new Date().toLocaleString(),
+"----------------------------------------",
+""
+];
+
+session.messages.forEach(message=>{
+const role=message.type==="user"?"आप":"MY CLOUD AI";
+lines.push(role+":");
+lines.push(message.text);
+lines.push("");
+});
+
+return new Blob(
+["\uFEFF"+lines.join("\n")],
+{type:"text/plain;charset=utf-8"}
+);
+}
+
+function safeFilename(name){
+return String(name||"Chat")
+.replace(/[^a-zA-Z0-9-_]/g,"-")
+.slice(0,45)||"Chat";
+}
+
+/* Chat Download */
+document.getElementById("downloadChat").addEventListener("click",()=>{
+try{
+const blob=createChatFile();
+const filename="MY-CLOUD-Chat-"+safeFilename(getTitle(currentSession()))+".txt";
+
+if(window.MYCloudFiles&&window.MYCloudFiles.download){
+window.MYCloudFiles.download(blob,filename);
+}else{
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+link.href=url;
+link.download=filename;
+document.body.appendChild(link);
+link.click();
+link.remove();
+setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+setStatus("Chat TXT फाइल डाउनलोड हो गई ✓");
+}catch(error){
+setStatus(error.message);
+}
+});
+
+/* Chat को Private Cloud में Save करना */
+document.getElementById("saveChat").addEventListener("click",async()=>{
+const button=document.getElementById("saveChat");
+
+try{
+const blob=createChatFile();
+
+if(!window.MYCloudFiles){
+throw new Error("Cloud Storage अभी लोड नहीं हुआ। कुछ सेकंड बाद कोशिश करें।");
+}
+
+if(!window.MYCloudFiles.ready()){
+throw new Error("पहले MY CLOUD AI में Login करें।");
+}
+
+button.disabled=true;
+setStatus("My All Files में Chat सेव हो रही है...");
+
+const filename="MY-CLOUD-Chat-"+safeFilename(getTitle(currentSession()))+".txt";
+
+const result=await window.MYCloudFiles.save(blob,{
+filename:filename,
+category:"Chat"
+});
+
+setStatus("✓ Chat My All Files में सेव हो गई!");
+}catch(error){
+setStatus(error.message||"Chat सेव नहीं हो पाई।");
+}finally{
+button.disabled=false;
+}
+});
 
 async function sendMessage(){
 const message=input.value.trim();
