@@ -39,15 +39,15 @@ small,.muted{color:var(--muted)}audio{width:100%;margin-top:12px}footer{text-ali
 <h2>🗣️ 1. Text to Speech</h2>
 <label for="speechText">अपना Script लिखें</label><textarea id="speechText" placeholder="यहाँ हिंदी या English में लिखें..."></textarea>
 <div class="grid">
-<div><label for="voiceSelect">डिवाइस की Voice</label><select id="voiceSelect"><option value="">Default Voice</option></select></div>
+<div><label for="voiceSelect">डिवाइस की Voice (Google को प्राथमिकता)</label><select id="voiceSelect"><option value="">Default Voice</option></select></div>
 <div><label for="langSelect">Language</label><select id="langSelect"><option value="hi-IN">हिंदी</option><option value="en-IN">English India</option><option value="en-US">English US</option><option value="en-GB">English UK</option></select></div>
-<div><label for="styleSelect">Voice Style (Pitch)</label><select id="styleSelect"><option value="1">Normal</option><option value="0.75">Deep / Low</option><option value="1.35">High / Kids-style effect</option></select></div>
+<div><label for="styleSelect">Voice Style (Pitch)</label><select id="styleSelect"><option value="1">Normal / Clear</option><option value="0.75">Deep / Low</option><option value="1.35">High / Kids-style effect</option></select></div>
 <div><label for="rate">Speed: <span id="rateValue">1</span></label><input id="rate" type="range" min=".5" max="2" step=".1" value="1"></div>
 <div><label for="pitch">Pitch: <span id="pitchValue">1</span></label><input id="pitch" type="range" min="0" max="2" step=".1" value="1"></div>
 </div>
 <div class="actions"><button class="primary" id="speakBtn">▶ Speak</button><button id="pauseBtn">⏸ Pause</button><button id="resumeBtn">▶ Resume</button><button id="stopBtn">⏹ Stop</button><button id="clearTextBtn">Clear</button></div>
 <div class="status" id="speechStatus">डिवाइस की उपलब्ध आवाज़ें लोड हो रही हैं।</div>
-<p class="note">महत्वपूर्ण: Male/Female/Kids की असली पहचान हर ब्राउज़र नहीं बताता। यहाँ डिवाइस की उपलब्ध आवाज़ और Pitch effect इस्तेमाल होते हैं। Browser TTS का audio सीधे export होना समर्थित नहीं है; रिकॉर्डिंग सुविधा नीचे उपलब्ध है।</p>
+<p class="note">Google Voice तभी प्राथमिकता से चुनी जाएगी जब फोन में उपलब्ध हो। Normal / Clear में Pitch और Speed सामान्य रखे गए हैं। Browser TTS का audio सीधे export होना समर्थित नहीं है।</p>
 </section>
 
 <section class="panel">
@@ -98,16 +98,43 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 if(get('mycloud-theme')==='dark')root.dataset.theme='dark';
 $('themeBtn').onclick=()=>{const d=root.dataset.theme!=='dark';root.dataset.theme=d?'dark':'light';set('mycloud-theme',d?'dark':'light')};
-function cloudReady(){return window.MYCloudFiles&&window.MYCloudFiles.ready&&window.MYCloudFiles.ready()}
 async function saveCloud(blob,filename,category){if(!window.MYCloudFiles)throw Error('Cloud helper load नहीं हुआ। पेज refresh करें।');return await window.MYCloudFiles.save(blob,{filename,category})}
 function status(id,msg){$(id).textContent=msg}
 document.addEventListener('mycloud-ready',()=>status('cloudStatus','Cloud connection तैयार है।'));
 
+/* Google voice priority + language selection */
 const speech=window.speechSynthesis;let voices=[];
-function loadVoices(){if(!speech)return;voices=speech.getVoices();const s=$('voiceSelect'),old=s.value;s.innerHTML='<option value="">Default Voice</option>';voices.forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=v.name+' ('+v.lang+')';s.appendChild(o)});if(old)s.value=old}
-if(speech){loadVoices();speech.onvoiceschanged=loadVoices}
-$('rate').oninput=()=>status('speechStatus','Speed: '+$('rate').value);
-$('pitch').oninput=()=>status('speechStatus','Pitch: '+$('pitch').value);
+function loadVoices(preserveSelection=true){
+ if(!speech)return;
+ voices=speech.getVoices();
+ const s=$('voiceSelect');
+ const old=preserveSelection?s.value:'';
+ const lang=$('langSelect').value.toLowerCase();
+ s.innerHTML='<option value="">Default Voice</option>';
+ const ordered=voices.map((v,i)=>({v,i}))
+ .sort((a,b)=>Number(/google/i.test(b.v.name))-Number(/google/i.test(a.v.name)));
+ ordered.forEach(({v,i})=>{
+  const o=document.createElement('option');
+  o.value=String(i);
+  o.textContent=(/google/i.test(v.name)?'Google • ':'')+v.name+' ('+v.lang+')';
+  s.appendChild(o);
+ });
+ if(old && voices[Number(old)])s.value=old;
+ else{
+  const prefix=lang.slice(0,2);
+  const google=ordered.find(x=>/google/i.test(x.v.name)&&x.v.lang.toLowerCase().startsWith(prefix));
+  const match=ordered.find(x=>x.v.lang.toLowerCase().startsWith(prefix));
+  if(google)s.value=String(google.i);
+  else if(match)s.value=String(match.i);
+ }
+}
+if(speech){
+ loadVoices(false);
+ speech.onvoiceschanged=()=>loadVoices(true);
+ $('langSelect').addEventListener('change',()=>loadVoices(false));
+}
+$('rate').oninput=()=>{$('rateValue').textContent=$('rate').value;status('speechStatus','Speed: '+$('rate').value)};
+$('pitch').oninput=()=>{$('pitchValue').textContent=$('pitch').value;status('speechStatus','Pitch: '+$('pitch').value)};
 $('styleSelect').onchange=()=>{$('pitch').value=$('styleSelect').value;$('pitchValue').textContent=$('pitch').value};
 $('speakBtn').onclick=()=>{if(!speech)return status('speechStatus','इस browser में TTS उपलब्ध नहीं।');const t=$('speechText').value.trim();if(!t)return status('speechStatus','पहले Script लिखें।');speech.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=$('langSelect').value;u.rate=+$('rate').value;u.pitch=+$('pitch').value;const n=$('voiceSelect').value;if(n!==''&&voices[+n])u.voice=voices[+n];u.onstart=()=>status('speechStatus','बोलना शुरू...');u.onend=()=>status('speechStatus','बोलना पूरा हुआ।');u.onerror=e=>status('speechStatus','Voice Error: '+e.error);speech.speak(u)};
 $('pauseBtn').onclick=()=>{if(speech&&speech.speaking)speech.pause()};
@@ -120,7 +147,7 @@ const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;let recog=nul
 if(Rec){recog=new Rec();recog.continuous=true;recog.interimResults=true;recog.onstart=()=>{listening=true;status('micStatus','सुन रहा हूँ...')};recog.onresult=e=>{let f='',p='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i][0].transcript;if(e.results[i].isFinal)f+=x+' ';else p+=x}if(f)$('resultText').value+=f;status('micStatus',p?'सुन रहा हूँ: '+p:'आवाज़ पहचानी जा रही है...')};recog.onerror=e=>status('micStatus','Mic Error: '+e.error);recog.onend=()=>{listening=false;status('micStatus','Microphone बंद है।')}}else{$('micBtn').disabled=true;status('micStatus','इस browser में Speech Recognition उपलब्ध नहीं। Chrome में प्रयास करें।')}
 $('micBtn').onclick=()=>{if(recog&&!listening){recog.lang=$('recognitionLang').value;try{recog.start()}catch(e){status('micStatus','Mic शुरू नहीं हो पाया।')}}};
 $('stopMicBtn').onclick=()=>{if(recog&&listening)recog.stop()};
-$('copyTextBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('resultText').value);status('micStatus','Text Copy हो गया।')}catch(e){$('resultText').select();status('micStatus','Text select है, Copy करें।')}};
+$('copyTextBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('resultText').value);status('micStatus','Text Copy हो गया।')}catch(e){$('resultText').select();status('micStatus','Text select है, Copy करें.')}};
 $('clearResultBtn').onclick=()=>$('resultText').value='';
 
 let recorder=null,stream=null,chunks=[],latestRecordingBlob=null;
@@ -139,5 +166,6 @@ $('exportWavBtn').onclick=async()=>{try{editedBlob=await renderEdit();if(editedU
 $('saveEditedBtn').onclick=async()=>{try{if(!editedBlob)editedBlob=await renderEdit();const r=await saveCloud(editedBlob,sourceName+'-edited.wav','Audio');status('editorStatus','Edited WAV My All Files में सेव हो गया: '+r.name)}catch(e){status('editorStatus',e.message)}};
 })();
 </script>
-  <script src="tts-download.js"></script>
-</body></html>
+<script src="tts-download.js"></script>
+</body>
+</html>
