@@ -78,6 +78,16 @@ footer{text-align:center;padding:22px;color:var(--muted);border-top:1px solid va
 </section>
   
 </div>
+ <section class="note" id="myImageTools">
+<h2>🪄 Image Resize & Compress</h2>
+<p>इमेज को छोटा करें और JPG में डाउनलोड करें।</p>
+<label>नई चौड़ाई (px)</label>
+<input id="myImageWidth" type="number" min="100" max="6000" value="1200">
+<label>JPG Quality (0.3 से 1)</label>
+<input id="myImageQuality" type="number" min="0.3" max="1" step="0.05" value="0.85">
+<button id="myImageCompress" type="button" disabled>Compress & Download JPG</button>
+<p id="myImageCompressStatus">पहले ऊपर इमेज चुनें।</p>
+ </section>
 <p id="status" class="empty" aria-live="polite" hidden></p>
 
 <section class="section">
@@ -268,6 +278,71 @@ save.disabled=false;
 
 })();
 </script>
-  
+  <script>
+(function(){
+const input=document.getElementById("myImageInput");
+const button=document.getElementById("myImageCompress");
+const status=document.getElementById("myImageCompressStatus");
+if(!input||!button)return;
+let file=null;
+
+input.addEventListener("change",()=>{
+file=input.files&&input.files[0];
+button.disabled=!(file&&file.type.startsWith("image/"));
+});
+
+button.onclick=async()=>{
+if(!file)return;
+button.disabled=true;
+status.textContent="इमेज तैयार हो रही है...";
+let url=null;
+
+try{
+const image=new Image();
+url=URL.createObjectURL(file);
+await new Promise((ok,no)=>{
+image.onload=ok;
+image.onerror=no;
+image.src=url;
+});
+
+const width=Math.max(100,Math.min(6000,
+Number(document.getElementById("myImageWidth").value)||1200));
+
+const scale=Math.min(1,width/image.naturalWidth);
+const canvas=document.createElement("canvas");
+canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+
+canvas.getContext("2d").drawImage(
+image,0,0,canvas.width,canvas.height
+);
+
+const quality=Math.max(.3,Math.min(1,
+Number(document.getElementById("myImageQuality").value)||.85));
+
+const blob=await new Promise(ok=>
+canvas.toBlob(ok,"image/jpeg",quality)
+);
+
+if(!blob)throw Error("JPG नहीं बन पाया।");
+
+const out=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=out;
+a.download="compressed-image.jpg";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(out),2000);
+
+status.textContent="✓ JPG डाउनलोड शुरू हुआ।";
+}catch(e){
+status.textContent="Error: "+e.message;
+}finally{
+if(url)URL.revokeObjectURL(url);
+button.disabled=!file;
+}
+};
+})();
+ </script>
 </body>
 </html>
