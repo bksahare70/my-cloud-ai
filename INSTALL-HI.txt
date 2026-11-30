@@ -1,0 +1,11 @@
+MY CLOUD AI — INSTALLATION (Hindi)
+
+1. ZIP खोलें और ui-enhancements.js फाइल निकालें।
+2. GitHub Repository में पुरानी ui-enhancements.js खोलें।
+3. Edit (पेंसिल) दबाकर पुराना पूरा कोड हटाएँ।
+4. नई ui-enhancements.js का पूरा कोड paste करें।
+5. Commit Changes करें।
+6. Website को Chrome में खोलकर Hard Refresh करें (Android: page reload; जरूरत हो तो site cache clear करें)।
+
+ध्यान दें: config.js, cloud-client.js, mycloud-files.js और tts-download.js को न बदलें।
+Assistant केवल MY CLOUD AI website guide है; यह Google Assistant या बाहरी AI model नहीं है। Voice browser/device support पर निर्भर है।
