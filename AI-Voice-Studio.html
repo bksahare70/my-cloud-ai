@@ -166,7 +166,6 @@ $('exportWavBtn').onclick=async()=>{try{editedBlob=await renderEdit();if(editedU
 $('saveEditedBtn').onclick=async()=>{try{if(!editedBlob)editedBlob=await renderEdit();const r=await saveCloud(editedBlob,sourceName+'-edited.wav','Audio');status('editorStatus','Edited WAV My All Files में सेव हो गया: '+r.name)}catch(e){status('editorStatus',e.message)}};
 })();
 </script>
-<script src="tts-download.js"></script>
 
 <script src="ui-enhancements.js" defer></script>
 </body>
