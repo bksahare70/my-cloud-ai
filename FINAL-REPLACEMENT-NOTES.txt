@@ -1,0 +1,29 @@
+MY CLOUD AI — ONE-TIME COMPLETE REPLACEMENT
+============================================
+
+1. Download and extract this ZIP.
+2. Open the `my-cloud-ai-main` folder.
+3. Upload all files INSIDE that folder to the ROOT of your GitHub repository:
+   https://github.com/bksahare70/my-cloud-ai
+4. Choose Replace for matching files.
+5. IMPORTANT: Keep your current live `config.js` if it contains the working Supabase URL and public/publishable key. Do not replace a newer working config with an older copy from this ZIP.
+6. Commit the changes and wait for GitHub Pages deployment.
+7. Open https://bksahare70.github.io/my-cloud-ai/ and refresh.
+
+WHAT CHANGES
+- Opening animation and live clock.
+- Home, Back, Forward, Apps, Top, Bottom, Undo, Redo, Settings and Hide/Reopen navigation.
+- Mobile app-like quick navigation and app launcher.
+- Shared settings for theme, colours, brightness, text size, font, contrast, icon size, navigation placement, animation and touch effects.
+- Hindi, English and Hinglish website guide assistant.
+- Prompt Studio Home/Workspace/My All Files/Settings navigation.
+- New Multiple Upload design with drag/drop and selected-file details.
+- My Files retains its existing private cloud integration and IndexedDB upload queue.
+
+IMPORTANT
+- The assistant is a built-in website guide, not a live Google Assistant or external AI model.
+- Speech features depend on browser/device support and permissions.
+- Preferences are stored locally on the current device.
+- Cloud storage still depends on your existing Supabase configuration, login, policies, quotas and file-size limits.
+- This package does not provide unlimited storage, a private AI model server, GPU or background jobs.
+- After upload, test the site on your actual phone. Static checks cannot guarantee that every browser/provider feature works identically.

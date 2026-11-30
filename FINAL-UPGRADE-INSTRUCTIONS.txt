@@ -1,69 +1,29 @@
-MY CLOUD AI — FINAL MOBILE + DESKTOP REPLACEMENT
-================================================
+MY CLOUD AI — ONE-TIME COMPLETE REPLACEMENT
+============================================
 
-THIS IS THE ONE COMPLETE REPLACEMENT PACKAGE
-Use this ZIP as the complete website file set. Do not upload only selected files.
-
-INSTALL / REPLACE
-1. Keep a backup of the current GitHub repository.
-2. Extract this ZIP on your phone or computer.
-3. Open the extracted `my-cloud-ai-main` folder.
-4. Upload the CONTENTS of that folder to the ROOT of:
+1. Download and extract this ZIP.
+2. Open the `my-cloud-ai-main` folder.
+3. Upload all files INSIDE that folder to the ROOT of your GitHub repository:
    https://github.com/bksahare70/my-cloud-ai
-5. Replace matching files when prompted. Keep the backup HTML pages.
-6. IMPORTANT: if the live repository has a newer working `config.js`, keep that live `config.js` instead of replacing it with the archive copy.
-7. Commit the upload and wait for GitHub Pages deployment.
-8. Open https://bksahare70.github.io/my-cloud-ai/ and refresh. On mobile, reload once more if the browser shows an older cached page.
+4. Choose Replace for matching files.
+5. IMPORTANT: Keep your current live `config.js` if it contains the working Supabase URL and public/publishable key. Do not replace a newer working config with an older copy from this ZIP.
+6. Commit the changes and wait for GitHub Pages deployment.
+7. Open https://bksahare70.github.io/my-cloud-ai/ and refresh.
 
-WHAT IS INCLUDED / PRESERVED
-- Dashboard, Chat, Image, Video, Voice, Audio, Coding, Design, Prompt, Productivity and Workspace pages.
-- My Files / shared storage UI, Downloads, Storage Cloud, GPU Cloud, Cloud Notebook, Automation and Integration pages.
-- Login, Signup, Profile, Settings, Help, About, Privacy and Terms pages.
-- Existing Cloud client, file manager scripts, voice download script, project config and original backup pages.
-- One shared responsive UI layer loaded by all 28 active HTML pages.
+WHAT CHANGES
+- Opening animation and live clock.
+- Home, Back, Forward, Apps, Top, Bottom, Undo, Redo, Settings and Hide/Reopen navigation.
+- Mobile app-like quick navigation and app launcher.
+- Shared settings for theme, colours, brightness, text size, font, contrast, icon size, navigation placement, animation and touch effects.
+- Hindi, English and Hinglish website guide assistant.
+- Prompt Studio Home/Workspace/My All Files/Settings navigation.
+- New Multiple Upload design with drag/drop and selected-file details.
+- My Files retains its existing private cloud integration and IndexedDB upload queue.
 
-MOBILE APP-LIKE DESIGN
-- Persistent mobile bottom navigation: Home, Workspace, Chat, Files and Settings.
-- Touch-friendly responsive layout for narrow phone screens; wider layout remains available on tablets and computers.
-- Floating control dock with Back, Forward, Undo, Redo, Top, Bottom, Settings and Help.
-
-UNIVERSAL SETTINGS
-- Brightness 50–150%; font size 80–150%; System/Arial/Verdana/Georgia/Monospace fonts.
-- Light/Dark/System theme and accent colour.
-- Gallery photo background, resized/compressed locally in the browser.
-- Navigation top/bottom, floating/inline, left/center/right and horizontal/vertical.
-- Tool icon size/shape, custom image icons on supported cards, and card drag-reordering.
-- Smooth animations can be disabled.
-- Hindi/English manual and problem-report helper.
-
-FINAL FIXES IN THIS BUILD
-- Repaired an incomplete dashboard Cloud-status script found in the previous archive.
-- Removed literal escaped-newline text accidentally left beside the shared UI script tags.
-- Fixed the navigation direction setting so its saved choice is restored correctly.
-- Extended dashboard card customization to support wrapped cards.
-- Checked local HTML links, JavaScript syntax and shared UI inclusion.
-
-CONFIGURATION SAFETY
-- The supplied `config.js` is retained from the project archive.
-- If the live repository has a newer working Supabase configuration, do not overwrite it with an older copy.
-- Only Supabase URL and public/publishable key belong in browser code.
-- Never put service_role keys, passwords, private API keys or access tokens in browser files.
-- Keep the Storage bucket private and preserve the user's folder-based Storage policies.
-
-TEST AFTER DEPLOYMENT
-- Open dashboard and each main Studio page.
-- Test mobile bottom navigation and the floating dock.
-- Open Settings and test brightness, font, theme, accent colour, gallery image, navigation layout and animation switch.
-- Test Undo/Redo in a supported text field; test Back/Forward and Top/Bottom.
-- Test custom icons and drag-reorder where supported by the page/browser.
-- Test Signup/Login and My All Files using a harmless test file.
-- Test each AI provider separately.
-
-IMPORTANT LIMITATIONS
-- Static checks do not equal a live browser/device test. A 100% bug-free guarantee is not possible.
-- Preferences, gallery background, custom icons and card order are saved only in this browser/device.
-- Undo/Redo is best-effort for supported text fields; it cannot undo every action inside external editors.
-- GitHub Pages is static hosting. This package does not create its own AI model server, GPU, unlimited storage or background automation.
-- Supabase features depend on the existing project, Auth settings, Storage bucket and policies.
-- AI generation depends on external provider availability, accounts, quotas, APIs and pricing. ₹0/free usage cannot be guaranteed by the website.
-- The Help panel prepares a problem report; it does not automatically diagnose or fix every issue.
+IMPORTANT
+- The assistant is a built-in website guide, not a live Google Assistant or external AI model.
+- Speech features depend on browser/device support and permissions.
+- Preferences are stored locally on the current device.
+- Cloud storage still depends on your existing Supabase configuration, login, policies, quotas and file-size limits.
+- This package does not provide unlimited storage, a private AI model server, GPU or background jobs.
+- After upload, test the site on your actual phone. Static checks cannot guarantee that every browser/provider feature works identically.

@@ -1,7 +1,7 @@
-MY CLOUD AI — FINAL MOBILE + DESKTOP REPLACEMENT
-Version: 2026.11.30
-Base: MY-CLOUD-AI-MOBILE-APP-DESIGN.zip (the latest prepared project archive)
-Core files preserved: all original project pages, Studio files, Cloud client, file manager, and configuration.
-Final fixes: repaired incomplete dashboard Cloud-status script; removed stray escaped-newline markup; synchronized navigation direction setting; enabled wrapped dashboard-card icon/reorder support.
+MY CLOUD AI — UNIVERSAL MOBILE + DESKTOP UPGRADE
+Version: 2026.11.30-U1
+Base: Uploaded my-cloud-ai-main (10).zip
 Shared UI: ui-enhancements.js
-Manual: MY-CLOUD-AI-MANUAL.html
+Shared Cloud Files: mycloud-files.js
+Main upgrades: global navigation, live clock, opening animation, app launcher, shared settings, touch effects, multilingual website guide assistant, Prompt Studio Home navigation, upgraded My All Files upload UI.
+Configuration safety: preserve a newer working live config.js.

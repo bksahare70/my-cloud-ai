@@ -1,51 +1,54 @@
-# MY CLOUD AI — Final Mobile + Desktop Replacement
+# MY CLOUD AI — Universal Mobile + Desktop Upgrade
 
-This package is based on the latest prepared mobile-app-design project archive. It preserves the existing project pages and integrations, and includes a repaired shared UI layer.
+This is the complete replacement package based on the uploaded 48-file MY CLOUD AI project. Existing pages, cloud scripts, backup pages and configuration are retained; the shared interface and requested pages are upgraded.
 
-## Main areas retained
-- Dashboard, AI Chat, Image, Video, Voice, Audio, Coding, Design, Prompt, Productivity and Workspace.
-- My Files / shared storage UI, Downloads, Storage Cloud, GPU Cloud, Cloud Notebook, Automation and Integration.
-- Login, Signup, Profile, Settings, Help, About, Privacy and Terms.
-- Existing Cloud client, file manager, voice download script, configuration and backup pages.
+## Included upgrades
 
-## Mobile app-like interface
-- Persistent mobile bottom navigation: Home, Workspace, Chat, Files and Settings.
-- Responsive phone layout and wider tablet/desktop layout.
-- Floating controls for Back, Forward, Undo, Redo, Top, Bottom, Settings and Help.
+- Animated MY CLOUD AI opening screen on the first page open in a browser tab.
+- Live local device clock with date and seconds.
+- Global navigation on all active pages: Home, Back, Forward, Apps, Top, Bottom, Undo, Redo, Settings and Hide/Reopen.
+- Mobile bottom quick navigation and an app-launcher grid for the main MY CLOUD AI pages.
+- Smooth internal page transitions and optional touch feedback.
+- Shared settings: Light/Dark/System theme, accent colour, brightness, text scale, font, high contrast, app icon size, navigation position/layout, animation switch, touch effects, clock visibility, assistant visibility and compact layout.
+- Built-in website guide assistant with Hindi, English and Hinglish answers, optional browser speech input and spoken answers.
+- Prompt Studio now has visible Home, Workspace, My All Files and Settings links.
+- My All Files multiple upload panels have a refreshed design, file selection summary and drag/drop support.
+- My Files upload area has a redesigned drop zone, selected-file list and retains the existing IndexedDB pending-upload queue and sequential upload flow.
+- Existing Supabase integration and shared `MYCloudFiles.save()` / `download()` interface are retained.
 
-## Universal UI settings
-- Brightness 50–150%, font size 80–150%, and five font families.
-- Light/Dark/System theme and accent colour.
-- Gallery photo background with browser-side image resizing.
-- Navigation top/bottom, floating/inline, left/center/right and horizontal/vertical.
-- Tool icon size/shape, custom gallery icons on supported cards, and drag-to-reorder.
-- Smooth animations can be disabled.
-- Hindi/English manual and problem-report helper.
+## Install once
 
-## Fixes in this final package
-- Repaired the incomplete Cloud-status script at the end of `index.html`.
-- Removed stray escaped-newline markup before the shared UI script tags.
-- Fixed restoration of the navigation direction setting.
-- Added support for wrapped dashboard cards in the icon customization/reorder layer.
+1. Keep a backup of the current GitHub repository.
+2. Extract this ZIP and open the `my-cloud-ai-main` folder.
+3. Upload the CONTENTS of that folder to the repository root: `bksahare70/my-cloud-ai`.
+4. Replace matching files when GitHub asks.
+5. **Important:** if the live repository has a newer working `config.js`, keep that live file. Do not overwrite it with the archive copy.
+6. Commit the replacement and wait for GitHub Pages to deploy.
+7. Open `https://bksahare70.github.io/my-cloud-ai/` and refresh.
 
-## Installation
-1. Back up the current GitHub repository.
-2. Extract this ZIP and open `my-cloud-ai-main`.
-3. Upload the folder's contents to the repository root and replace matching files.
-4. If the live repository contains a newer working `config.js`, keep that live file instead of overwriting it.
-5. Commit and wait for GitHub Pages deployment.
+## Files changed
 
-## Validation performed
-- All 28 active HTML pages include the shared UI script.
-- Local HTML links were checked; no missing local targets were found.
-- Standalone JavaScript and inline JavaScript syntax checks passed.
+- `ui-enhancements.js` — shared global UI, clock, app launcher, navigation, settings and assistant.
+- `mycloud-files.js` — shared cloud save/download API and upgraded multiple-upload panel.
+- `AI-Prompt-Studio.html` — visible Home and page navigation.
+- `My-Files.html` — refreshed multiple-upload UI, drag/drop and selected-file preview.
+- `Settings.html` — legacy theme and text-size controls now sync with shared settings.
+- `README.md`, `VERSION.txt`, and final installation notes.
+
+## Honest limitations
+
+- The assistant is a built-in website guide, not a live Google Assistant or AI model. It answers from the website's feature guide; it does not call a paid AI API.
+- Speech input/output depends on browser support and microphone permission. The assistant can always be used by typing.
+- Clock time comes from the phone/computer's local clock.
+- UI preferences are saved in this browser/device and do not automatically sync to other devices.
+- Uploads still depend on the existing Supabase project, login, private bucket policies, network and provider quotas. The panel cannot increase free storage or file-size limits.
+- The durable pending upload queue on My Files uses browser IndexedDB. Keep the page open while a current upload is in progress.
+- GitHub Pages is static hosting; this package does not add a self-hosted AI model, GPU, unlimited storage or background automation.
+- Static checks do not replace testing on the user's actual phone/browser. No software update can honestly guarantee zero issues on every device.
+
+## Validation in this package
+
+- JavaScript syntax checks passed for shared scripts and inline scripts.
+- Internal local HTML/script links were checked; no missing local targets were found.
+- Shared UI script is included in all 28 active pages.
 - ZIP integrity is checked after packaging.
-- Actual live mobile/desktop browser testing still needs to be done after deployment.
-
-## Important limitations
-- UI preferences and gallery images are stored locally in this browser/device and do not automatically sync to other devices.
-- Undo/Redo is best-effort for supported text fields, not every embedded editor action.
-- GitHub Pages is static hosting; this package does not add a private backend, self-hosted AI model, GPU, unlimited storage or background automation.
-- Supabase Auth/Storage require the existing project configuration and correct policies.
-- AI generation depends on external provider accounts, API access, quotas, service availability and pricing. ₹0/free use cannot be guaranteed by the website.
-- The Help panel prepares a problem report; it does not automatically repair every issue.

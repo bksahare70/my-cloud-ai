@@ -109,13 +109,13 @@ if(!['light','dark'].includes(theme.value))theme.value='light';
 if(!['100','110','120'].includes(size.value))size.value='100';
 if(!['hi','en'].includes(language.value))language.value='hi';
 applySettings();
-theme.onchange=()=>{applySettings();saveSettings()};
-size.onchange=()=>{applySettings();saveSettings()};
+theme.onchange=()=>{applySettings();saveSettings();if(window.MYCloudSettings)window.MYCloudSettings.setTheme(theme.value)};
+size.onchange=()=>{applySettings();saveSettings();if(window.MYCloudSettings)window.MYCloudSettings.setTextScale(size.value)};
 language.onchange=()=>{applyLanguage();saveSettings()};
 document.getElementById('save').onclick=saveSettings;
 document.getElementById('reset').onclick=()=>{
 theme.value='light';size.value='100';language.value='hi';
-applySettings();saveSettings();status.textContent=translations.hi.resetDone;
+applySettings();saveSettings();if(window.MYCloudSettings){window.MYCloudSettings.setTheme('light');window.MYCloudSettings.setTextScale('100')}status.textContent=translations.hi.resetDone;
 };
 document.getElementById('mycloud-open-settings').addEventListener('click',()=>{
 if(window.MYCloudSettings && typeof window.MYCloudSettings.open==='function') window.MYCloudSettings.open();

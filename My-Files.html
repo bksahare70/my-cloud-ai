@@ -15,6 +15,19 @@
 header{padding:16px max(16px,calc((100% - 1080px)/2));background:#08162beF;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}header h1{font-size:18px;margin:0;font-weight:750}nav{display:flex;gap:8px;flex-wrap:wrap}a{color:#9bc9ff;text-decoration:none}nav a{padding:8px 11px;border:1px solid #345477;border-radius:12px;background:#132844;font-size:13px}
 main{max-width:1080px;margin:22px auto;padding:0 14px 30px}.panel{background:linear-gradient(155deg,#122542,#0d1b31);border:1px solid var(--line);padding:19px;border-radius:22px;box-shadow:0 16px 42px #0003}h2{margin:0 0 7px;font-size:21px}h3{margin:20px 0 9px}.notice{padding:13px;background:#112f4e;border:1px solid #28527a;border-radius:14px;line-height:1.5;color:#dcecff}
 input,button,select{padding:12px;border-radius:12px;border:1px solid #35516f;font-size:14px}input,select{background:#09182b;color:var(--ink);max-width:100%}button{background:#1d3d63;color:white;border:1px solid #3c6590;cursor:pointer;font-weight:650;margin:3px}button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:not-allowed}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.toolbar input{flex:1;min-width:145px}.file{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;margin:9px 0;background:#132945;border:1px solid #294666;border-radius:15px;flex-wrap:wrap}.file-name{overflow-wrap:anywhere;flex:1;min-width:130px}.meta,.small{font-size:12px;color:var(--muted);margin-top:5px}.empty{text-align:center;padding:28px 12px;color:var(--muted);border:1px dashed #365271;border-radius:14px}#files{width:100%;background:#09182b;color:var(--ink);border:1px dashed #5c82aa;padding:15px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.stat{background:#132945;border:1px solid #294666;padding:13px;border-radius:15px;min-width:0}.stat strong{display:block;font-size:23px}.progress-box{background:#0b1a2f;border:1px solid #294666;padding:14px;border-radius:16px;margin:12px 0}.progress-track{height:10px;background:#203651;border-radius:20px;overflow:hidden;margin-top:8px}.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#34d399);transition:width .15s}.progress-label{font-size:13px;margin-top:7px;color:#dbeafe}.upload-item{padding:11px;margin:8px 0;background:#132945;border:1px solid #294666;border-radius:12px;overflow-wrap:anywhere}.upload-item progress{width:100%;height:12px;accent-color:#34d399}.actions{display:flex;flex-wrap:wrap;gap:5px}.filter{min-width:145px}
+.upload-studio{margin:18px 0;padding:clamp(14px,3vw,22px);border:1px solid #3c6590;border-radius:20px;background:linear-gradient(145deg,#17385d,#10233e 62%,#1c2850);box-shadow:0 14px 36px #0003}
+.upload-studio h3{margin:0 0 6px;font-size:20px;color:#f5f9ff}
+.upload-studio .upload-subtitle{color:#c5d8ef;line-height:1.55;margin:0 0 14px}
+#filesDrop{display:grid;place-items:center;gap:7px;min-height:140px;padding:18px;border:2px dashed #75a7df;border-radius:17px;background:#0b1d35;color:#f4f8ff;text-align:center;cursor:pointer;transition:.2s}
+#filesDrop.drag{border-color:#60a5fa;background:#183b62;transform:scale(.995)}
+#filesDrop strong{font-size:16px}#filesDrop span{font-size:12px;color:#b6cce6}
+#filesDrop input{display:block;width:100%;max-width:100%;margin-top:8px;background:#122d4d;color:#fff;border:1px solid #547aa3}
+#selectedPreview{display:grid;gap:7px;margin-top:10px}
+.selected-file{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff1c;overflow-wrap:anywhere}
+.selected-file b{font-size:20px}.selected-file span{min-width:0;overflow-wrap:anywhere;flex:1}.selected-file small{color:#b6cce6}
+.upload-studio .toolbar{margin:12px 0}
+.upload-studio .progress-box{background:#091a30;border-color:#355578}
+@media(max-width:560px){#filesDrop{min-height:125px}.upload-studio{border-radius:17px}}
 @media(max-width:560px){header{display:block;padding:13px 14px}nav{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav a{text-align:center}main{margin:12px auto;padding:0 10px 24px}.panel{padding:14px;border-radius:18px}.file{display:block}.file button{margin-top:9px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:19px}.toolbar button{flex:1}}
 </style>
 </head>
@@ -39,10 +52,15 @@ input,button,select{padding:12px;border-radius:12px;border:1px solid #35516f;fon
 <div id="app" hidden>
 <p id="who"></p>
 
-<h3>⚡ Fast Multiple Upload</h3>
-<p class="small">एक साथ कई फोटो, वीडियो, ऑडियो और डॉक्यूमेंट चुनें। मोबाइल नेटवर्क के लिए एक-एक करके upload होगा। पेज बदलने पर pending queue सेव रहेगी; upload पूरा होने तक इस पेज को खुला रखें।</p>
-
+<section class="upload-studio" id="uploadStudio">
+<h3>⬆️ My All Files — Smart Multiple Upload</h3>
+<p class="upload-subtitle">एक साथ कई फोटो, वीडियो, ऑडियो और डॉक्यूमेंट चुनें। Drag & Drop भी करें। मोबाइल नेटवर्क के लिए सुरक्षित queue में एक-एक करके upload होगा।</p>
+<label id="filesDrop" for="files">
+<strong>📂 यहाँ Tap करें या Files Drop करें</strong>
+<span>Photos · Videos · Audio · PDF · Documents · Multiple selection</span>
 <input type="file" id="files" multiple>
+</label>
+<div id="selectedPreview" aria-live="polite"></div>
 <div class="toolbar">
 <button id="upload">⬆ Upload / Resume Files</button>
 <button id="clearQueue">✖ Clear Selection</button>
@@ -281,7 +299,7 @@ async function startUpload(){
  document.getElementById('uploadQueue').innerHTML='';let jobs=[];
  try{
   for(const file of selected){const id=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));const path=currentUser.id+'/'+Date.now()+'-'+safeName(file.name);const job={id,path,file,createdAt:Date.now(),userId:currentUser.id};await queuePut(job);jobs.push(job)}
-  document.getElementById('files').value='';document.getElementById('totalSelected').textContent='0';
+  document.getElementById('files').value='';document.getElementById('totalSelected').textContent='0';showSelectedFiles([]);
   await processPendingUploads(jobs);
  }catch(error){statusBox.textContent='Queue Error: '+error.message}
  finally{uploadRunning=false;uploadBtn.disabled=false;document.getElementById('clearQueue').disabled=false;await refreshPendingNote();await refresh()}
@@ -392,15 +410,44 @@ document.getElementById('upload').onclick=startUpload;
 document.getElementById('clearQueue').onclick=()=>{
 if(uploadRunning)return;
 document.getElementById('files').value='';
+showSelectedFiles([]);
 document.getElementById('uploadQueue').innerHTML='';
 document.getElementById('totalSelected').textContent='0';
 updateOverall(0);
 setUploadStatus('Selection Clear हो गई।');
 };
 
-document.getElementById('files').addEventListener('change',e=>{
-document.getElementById('totalSelected').textContent=e.target.files.length;
+function showSelectedFiles(files){
+const preview=document.getElementById('selectedPreview');
+preview.innerHTML='';
+const arr=Array.from(files||[]);
+document.getElementById('totalSelected').textContent=arr.length;
+const total=arr.reduce((n,f)=>n+f.size,0);
+const sizeText=total<1024?total+' B':total<1048576?(total/1024).toFixed(1)+' KB':(total/1048576).toFixed(2)+' MB';
+if(!arr.length){preview.innerHTML='<div class="small">अभी कोई नई file select नहीं हुई है।</div>';return;}
+arr.slice(0,25).forEach(f=>{
+const row=document.createElement('div');row.className='selected-file';
+const ext=(f.name.split('.').pop()||'').toLowerCase();
+const icon=f.type.startsWith('image/')?'🖼️':f.type.startsWith('video/')?'🎬':f.type.startsWith('audio/')?'🎵':['pdf'].includes(ext)?'📕':'📄';
+const b=document.createElement('b');b.textContent=icon;
+const name=document.createElement('span');name.textContent=f.name;
+const meta=document.createElement('small');meta.textContent=f.size<1048576?(f.size/1024).toFixed(1)+' KB':(f.size/1048576).toFixed(2)+' MB';
+row.append(b,name,meta);preview.append(row);
 });
+if(arr.length>25){const more=document.createElement('div');more.className='small';more.textContent='और '+(arr.length-25)+' files';preview.append(more);}
+const summary=document.createElement('div');summary.className='small';summary.textContent=arr.length+' files · Total '+sizeText;preview.prepend(summary);
+}
+document.getElementById('files').addEventListener('change',e=>showSelectedFiles(e.target.files));
+const filesDrop=document.getElementById('filesDrop');
+['dragenter','dragover'].forEach(type=>filesDrop.addEventListener(type,e=>{e.preventDefault();filesDrop.classList.add('drag')}));
+['dragleave','drop'].forEach(type=>filesDrop.addEventListener(type,e=>{e.preventDefault();filesDrop.classList.remove('drag')}));
+filesDrop.addEventListener('drop',e=>{
+const dt=new DataTransfer();
+Array.from(e.dataTransfer.files||[]).forEach(f=>dt.items.add(f));
+document.getElementById('files').files=dt.files;
+showSelectedFiles(dt.files);
+});
+
 
 document.getElementById('search').addEventListener('input',showFiles);
 document.getElementById('filter').addEventListener('change',showFiles);

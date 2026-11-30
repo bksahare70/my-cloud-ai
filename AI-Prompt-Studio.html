@@ -13,6 +13,10 @@ body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#172033}
 header{background:#172b4d;color:white;padding:20px;text-align:center}
 header h1{margin:0 0 8px}
 header p{margin:0;color:#dce6f7}
+header .prompt-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+header .prompt-nav a{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid #ffffff55;border-radius:12px;color:#fff;text-decoration:none;background:#ffffff16;font-weight:700}
+header .prompt-nav a:hover{background:#ffffff2e}
+@media(max-width:520px){header{padding:16px 12px}header .prompt-nav a{flex:1;justify-content:center;font-size:13px}}
 main{max-width:850px;margin:22px auto;padding:0 14px}
 .card{background:white;padding:18px;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 14px #0000000c}
 h2{font-size:19px;margin-top:0}
@@ -39,6 +43,12 @@ body.dark .small{color:#b4c1d4}
 <header>
 <h1>✨ MY CLOUD AI</h1>
 <p>AI Prompt Studio - अपना AI Prompt बनाएं और सेव करें</p>
+<nav class="prompt-nav" aria-label="Main navigation">
+<a href="index.html">⌂ Home</a>
+<a href="AI-Workspace.html">🧠 Workspace</a>
+<a href="My-Files.html">📁 My All Files</a>
+<a href="Settings.html">⚙️ Settings</a>
+</nav>
 </header>
 
 <main>
