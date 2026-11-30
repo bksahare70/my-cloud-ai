@@ -1,11 +1,17 @@
-MY CLOUD AI — INSTALLATION (Hindi)
+MY CLOUD AI — CINEMATIC INTRO + UI/SETTINGS/ASSISTANT FIX
 
-1. ZIP खोलें और ui-enhancements.js फाइल निकालें।
-2. GitHub Repository में पुरानी ui-enhancements.js खोलें।
-3. Edit (पेंसिल) दबाकर पुराना पूरा कोड हटाएँ।
-4. नई ui-enhancements.js का पूरा कोड paste करें।
-5. Commit Changes करें।
-6. Website को Chrome में खोलकर Hard Refresh करें (Android: page reload; जरूरत हो तो site cache clear करें)।
+INSTALL (Android / GitHub):
+1. ZIP extract karein.
+2. GitHub repository kholen: https://github.com/bksahare70/my-cloud-ai
+3. ui-enhancements.js file kholen aur Edit (pencil) dabayein.
+4. Purana poora code select karke hataayein.
+5. Is ZIP ke ui-enhancements.js ka poora code paste karein.
+6. Commit changes karein.
+7. Website kholkar reload karein. Agar purana version dikhe to Chrome me site reload/cache clear karein.
 
-ध्यान दें: config.js, cloud-client.js, mycloud-files.js और tts-download.js को न बदलें।
-Assistant केवल MY CLOUD AI website guide है; यह Google Assistant या बाहरी AI model नहीं है। Voice browser/device support पर निर्भर है।
+IMPORTANT:
+- Sirf ui-enhancements.js replace karna hai.
+- index.html, config.js, cloud-client.js, mycloud-files.js, tts-download.js aur storage files ko na badlein.
+- Existing pages already ui-enhancements.js load karte hain; isliye ek hi shared file se upgrade sabhi main pages par lagega.
+- Welcome intro har browser tab/session me pehli baar dikhega. Animations Settings se off karne par intro bhi nahi chalega.
+- Assistant website guide hai; browser voice support ke hisaab se voice input/output chalega. Yeh Google Assistant ya cloud AI model nahi hai.
