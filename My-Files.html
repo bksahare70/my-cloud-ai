@@ -10,46 +10,12 @@
 <script src="cloud-client.js" defer></script>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg,#101827);color:var(--text,#fff)}
-header{padding:18px;background:#17243a;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header h1{font-size:21px;margin:0}
-nav{display:flex;gap:12px;flex-wrap:wrap}
-a{color:#69baff;text-decoration:none}
-main{max-width:1000px;margin:25px auto;padding:15px}
-.panel{background:var(--panel,#1b2940);padding:20px;border-radius:14px}
-h2{margin-top:0}
-input,button,select{padding:12px;border-radius:8px;border:1px solid #52627a;font-size:15px}
-input,select{background:#fff;color:#111;max-width:100%}
-button{background:#2563eb;color:white;border:0;cursor:pointer;margin:4px}
-button:disabled{opacity:.5;cursor:not-allowed}
-.notice{padding:12px;background:#263b58;border-radius:8px;line-height:1.5}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.toolbar input{flex:1;min-width:140px}
-.file{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px;margin:9px 0;background:#26364e;border-radius:9px;flex-wrap:wrap}
-.file-name{overflow-wrap:anywhere;flex:1;min-width:130px}
-.meta{font-size:12px;color:#c5d2e3;margin-top:5px}
-.empty{text-align:center;padding:25px;color:#c5d2e3}
-#files{width:100%;background:#fff;color:#111}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.stat{background:#263b58;padding:12px;border-radius:9px;flex:1;min-width:120px}
-.stat strong{display:block;font-size:21px}
-.progress-box{background:#263b58;padding:14px;border-radius:10px;margin:12px 0}
-.progress-track{height:12px;background:#101827;border-radius:20px;overflow:hidden;margin-top:8px}
-.progress-fill{height:100%;width:0%;background:#22c55e;transition:width .15s}
-.progress-label{font-size:13px;margin-top:7px;color:#dbeafe}
-.upload-item{padding:10px;margin:8px 0;background:#17243a;border-radius:8px;overflow-wrap:anywhere}
-.upload-item progress{width:100%;height:12px}
-.small{font-size:12px;color:#c5d2e3}
-.actions{display:flex;flex-wrap:wrap;gap:4px}
-.filter{min-width:145px}
-@media(max-width:500px){
-header{display:block}
-nav{margin-top:14px}
-.file{display:block}
-.file button{margin-top:10px}
-.panel{padding:14px}
-}
+:root{--bg:#071326;--panel:#101f38;--panel2:#172b49;--line:#294363;--ink:#f3f7ff;--muted:#a9bdd8;--accent:#5b9cff;--good:#31d0a0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at top,#15345b 0,#071326 58%);color:var(--ink);min-height:100vh}
+header{padding:16px max(16px,calc((100% - 1080px)/2));background:#08162beF;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}header h1{font-size:18px;margin:0;font-weight:750}nav{display:flex;gap:8px;flex-wrap:wrap}a{color:#9bc9ff;text-decoration:none}nav a{padding:8px 11px;border:1px solid #345477;border-radius:12px;background:#132844;font-size:13px}
+main{max-width:1080px;margin:22px auto;padding:0 14px 30px}.panel{background:linear-gradient(155deg,#122542,#0d1b31);border:1px solid var(--line);padding:19px;border-radius:22px;box-shadow:0 16px 42px #0003}h2{margin:0 0 7px;font-size:21px}h3{margin:20px 0 9px}.notice{padding:13px;background:#112f4e;border:1px solid #28527a;border-radius:14px;line-height:1.5;color:#dcecff}
+input,button,select{padding:12px;border-radius:12px;border:1px solid #35516f;font-size:14px}input,select{background:#09182b;color:var(--ink);max-width:100%}button{background:#1d3d63;color:white;border:1px solid #3c6590;cursor:pointer;font-weight:650;margin:3px}button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:not-allowed}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.toolbar input{flex:1;min-width:145px}.file{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;margin:9px 0;background:#132945;border:1px solid #294666;border-radius:15px;flex-wrap:wrap}.file-name{overflow-wrap:anywhere;flex:1;min-width:130px}.meta,.small{font-size:12px;color:var(--muted);margin-top:5px}.empty{text-align:center;padding:28px 12px;color:var(--muted);border:1px dashed #365271;border-radius:14px}#files{width:100%;background:#09182b;color:var(--ink);border:1px dashed #5c82aa;padding:15px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.stat{background:#132945;border:1px solid #294666;padding:13px;border-radius:15px;min-width:0}.stat strong{display:block;font-size:23px}.progress-box{background:#0b1a2f;border:1px solid #294666;padding:14px;border-radius:16px;margin:12px 0}.progress-track{height:10px;background:#203651;border-radius:20px;overflow:hidden;margin-top:8px}.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#34d399);transition:width .15s}.progress-label{font-size:13px;margin-top:7px;color:#dbeafe}.upload-item{padding:11px;margin:8px 0;background:#132945;border:1px solid #294666;border-radius:12px;overflow-wrap:anywhere}.upload-item progress{width:100%;height:12px;accent-color:#34d399}.actions{display:flex;flex-wrap:wrap;gap:5px}.filter{min-width:145px}
+@media(max-width:560px){header{display:block;padding:13px 14px}nav{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav a{text-align:center}main{margin:12px auto;padding:0 10px 24px}.panel{padding:14px;border-radius:18px}.file{display:block}.file button{margin-top:9px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:19px}.toolbar button{flex:1}}
 </style>
 </head>
 
@@ -66,18 +32,19 @@ nav{margin-top:14px}
 
 <main>
 <section class="panel">
-<h2>📁 My Private Files</h2>
+<h2>📁 My All Files</h2>
+<p class="small">आपकी सभी फाइलें एक ही Private Cloud जगह पर। Upload queue सुरक्षित रहेगी और पेज पर वापस आने पर pending files फिर शुरू होंगी।</p>
 <p class="notice" id="status">आपकी Private Storage तैयार की जा रही है...</p>
 
 <div id="app" hidden>
 <p id="who"></p>
 
 <h3>⚡ Fast Multiple Upload</h3>
-<p class="small">एक साथ कई फाइलें चुनें। अधिकतम 3 फाइलें एक साथ अपलोड होंगी।</p>
+<p class="small">एक साथ कई फोटो, वीडियो, ऑडियो और डॉक्यूमेंट चुनें। मोबाइल नेटवर्क के लिए एक-एक करके upload होगा। पेज बदलने पर pending queue सेव रहेगी; upload पूरा होने तक इस पेज को खुला रखें।</p>
 
 <input type="file" id="files" multiple>
 <div class="toolbar">
-<button id="upload">⬆ Upload Files</button>
+<button id="upload">⬆ Upload / Resume Files</button>
 <button id="clearQueue">✖ Clear Selection</button>
 </div>
 
@@ -88,6 +55,7 @@ nav{margin-top:14px}
 </div>
 <div class="progress-label" id="overallLabel">अभी कोई Upload नहीं चल रहा।</div>
 <div id="uploadQueue"></div>
+<div class="small" id="pendingQueueNote" role="status">Pending uploads जाँचे जा रहे हैं...</div>
 </div>
 
 <div class="stats">
@@ -137,6 +105,12 @@ let allFiles=[];
 let currentUser=null;
 let initialized=false;
 let uploadRunning=false;
+const QUEUE_DB='mycloud-upload-queue-v2';
+const QUEUE_STORE='pending';
+function openQueueDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(QUEUE_DB,1);req.onupgradeneeded=()=>req.result.createObjectStore(QUEUE_STORE,{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function queuePut(job){const db=await openQueueDB();return new Promise((resolve,reject)=>{const tx=db.transaction(QUEUE_STORE,'readwrite');tx.objectStore(QUEUE_STORE).put(job);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};});}
+async function queueAll(){const db=await openQueueDB();return new Promise((resolve,reject)=>{const tx=db.transaction(QUEUE_STORE,'readonly');const req=tx.objectStore(QUEUE_STORE).getAll();req.onsuccess=()=>{db.close();resolve(req.result||[])};req.onerror=()=>{db.close();reject(req.error)};});}
+async function queueDelete(id){const db=await openQueueDB();return new Promise((resolve,reject)=>{const tx=db.transaction(QUEUE_STORE,'readwrite');tx.objectStore(QUEUE_STORE).delete(id);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};});}
 
 function safeName(name){
 return String(name||'file')
@@ -265,177 +239,69 @@ function delay(ms){
 return new Promise(resolve=>setTimeout(resolve,ms));
 }
 
-/* Upload with real progress and automatic retry */
-async function uploadOne(file,index,total){
-const sb=window.MY_CLOUD?.client;
-const config=window.MY_CLOUD_CONFIG;
-
-if(!sb||!config){
-throw new Error('Cloud connection उपलब्ध नहीं है।');
-}
-
+/* Durable mobile upload queue: pending File objects survive page navigation. */
+async function uploadOne(job,index,total){
+const sb=window.MY_CLOUD?.client,config=window.MY_CLOUD_CONFIG;
+if(!sb||!config)throw new Error('Cloud connection उपलब्ध नहीं है।');
 const {data:sessionData,error:sessionError}=await sb.auth.getSession();
-
-if(sessionError||!sessionData.session){
-throw new Error('Login session नहीं मिली। दोबारा Login करें।');
-}
-
-const token=sessionData.session.access_token;
-const bucket=config.storageBucket;
-const filename=Date.now()+'-'+index+'-'+safeName(file.name);
-const path=currentUser.id+'/'+filename;
-
-const endpoint=config.supabaseUrl.replace(/\/$/,'')+
-'/storage/v1/object/'+
-encodeURIComponent(bucket)+'/'+
-path.split('/').map(encodeURIComponent).join('/');
-
-const item=document.createElement('div');
-item.className='upload-item';
-
-const title=document.createElement('div');
-title.textContent=file.name;
-
-const progress=document.createElement('progress');
-progress.max=100;
-progress.value=0;
-
-const label=document.createElement('div');
-label.className='small';
-label.textContent='Preparing...';
-
-item.append(title,progress,label);
-document.getElementById('uploadQueue').append(item);
-
+if(sessionError||!sessionData.session)throw new Error('Login session नहीं मिली। दोबारा Login करें।');
+const token=sessionData.session.access_token,bucket=config.storageBucket;
+const endpoint=config.supabaseUrl.replace(/\/$/,'')+'/storage/v1/object/'+encodeURIComponent(bucket)+'/'+job.path.split('/').map(encodeURIComponent).join('/');
+const item=document.createElement('div');item.className='upload-item';
+const title=document.createElement('div');title.textContent=job.file.name;
+const progress=document.createElement('progress');progress.max=100;progress.value=0;
+const label=document.createElement('div');label.className='small';label.textContent='Upload तैयार हो रहा है...';
+item.append(title,progress,label);document.getElementById('uploadQueue').append(item);
 for(let attempt=1;attempt<=3;attempt++){
-try{
-label.textContent='Uploading... Attempt '+attempt+'/3';
-
-await new Promise((resolve,reject)=>{
-const xhr=new XMLHttpRequest();
-xhr.open('POST',endpoint,true);
-xhr.setRequestHeader('Authorization','Bearer '+token);
-xhr.setRequestHeader('apikey',config.supabaseAnonKey);
-xhr.setRequestHeader('x-upsert','false');
-xhr.setRequestHeader('Content-Type',file.type||'application/octet-stream');
-
-xhr.upload.onprogress=e=>{
-if(e.lengthComputable){
-const percent=Math.round((e.loaded/e.total)*100);
-progress.value=percent;
-label.textContent='Uploading '+percent+'%';
-}
-};
-
-xhr.onload=()=>{
-if(xhr.status>=200&&xhr.status<300){
-progress.value=100;
-label.textContent='✅ Upload Complete';
-resolve();
-}else{
-let message='Upload failed: '+xhr.status;
-try{
-const response=JSON.parse(xhr.responseText);
-message=response.message||response.error||message;
-}catch(e){}
-reject(new Error(message));
-}
-};
-
-xhr.onerror=()=>reject(new Error('Network error'));
-xhr.ontimeout=()=>reject(new Error('Upload timeout'));
-xhr.send(file);
-});
-
-return {ok:true};
-
-}catch(error){
-if(attempt===3){
-label.textContent='❌ Failed: '+error.message;
-throw error;
-}
-
-label.textContent='Retrying... '+error.message;
-await delay(1000*attempt);
+ try{
+  label.textContent='Uploading · प्रयास '+attempt+'/3';
+  await new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();xhr.open('POST',endpoint,true);xhr.timeout=180000;
+   xhr.setRequestHeader('Authorization','Bearer '+token);xhr.setRequestHeader('apikey',config.supabaseAnonKey);
+   xhr.setRequestHeader('x-upsert','true');xhr.setRequestHeader('Content-Type',job.file.type||'application/octet-stream');
+   xhr.upload.onprogress=e=>{if(e.lengthComputable){progress.value=Math.round(e.loaded/e.total*100);label.textContent='Uploading '+progress.value+'%'}};
+   xhr.onload=()=>{if(xhr.status>=200&&xhr.status<300){progress.value=100;label.textContent='✓ Upload पूरा';resolve()}else{let msg='Upload failed: HTTP '+xhr.status;try{const r=JSON.parse(xhr.responseText);msg=r.message||r.error||msg}catch(e){}reject(new Error(msg))}};
+   xhr.onerror=()=>reject(new Error('Network error — internet जाँचें'));xhr.ontimeout=()=>reject(new Error('Upload timeout — फिर कोशिश करें'));xhr.send(job.file);
+  });
+  return true;
+ }catch(error){if(attempt===3){label.textContent='✕ '+error.message;throw error}label.textContent='Connection फिर से कोशिश कर रहा है...';await delay(1200*attempt)}
 }
 }
-}
-
 async function startUpload(){
-if(uploadRunning)return;
-
-const selected=Array.from(document.getElementById('files').files||[]);
-
-if(!selected.length){
-statusBox.textContent='पहले Files चुनें।';
-return;
+ if(uploadRunning)return;
+ const selected=Array.from(document.getElementById('files').files||[]);
+ if(!currentUser){statusBox.textContent='कृपया Login करें।';return}
+ if(!selected.length){
+  const pending=await queueAll();
+  if(!pending.some(j=>j.userId===currentUser.id)){statusBox.textContent='पहले Files चुनें।';return}
+  uploadRunning=true;const resumeBtn=document.getElementById('upload');resumeBtn.disabled=true;
+  try{await processPendingUploads(pending)}finally{uploadRunning=false;resumeBtn.disabled=false;await refreshPendingNote();await refresh()}
+  return;
+ }
+ uploadRunning=true;const uploadBtn=document.getElementById('upload');uploadBtn.disabled=true;document.getElementById('clearQueue').disabled=true;
+ document.getElementById('uploadQueue').innerHTML='';let jobs=[];
+ try{
+  for(const file of selected){const id=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));const path=currentUser.id+'/'+Date.now()+'-'+safeName(file.name);const job={id,path,file,createdAt:Date.now(),userId:currentUser.id};await queuePut(job);jobs.push(job)}
+  document.getElementById('files').value='';document.getElementById('totalSelected').textContent='0';
+  await processPendingUploads(jobs);
+ }catch(error){statusBox.textContent='Queue Error: '+error.message}
+ finally{uploadRunning=false;uploadBtn.disabled=false;document.getElementById('clearQueue').disabled=false;await refreshPendingNote();await refresh()}
 }
-
-if(!currentUser){
-statusBox.textContent='कृपया Login करें।';
-return;
+async function processPendingUploads(preloaded){
+ if(uploadRunning&& !preloaded)return;
+ const jobs=preloaded||await queueAll();const mine=jobs.filter(j=>currentUser&&j.userId===currentUser.id);
+ if(!mine.length){await refreshPendingNote();return}
+ let completed=0,failed=0;
+ document.getElementById('uploadQueue').innerHTML='';updateOverall(0);setUploadStatus('Pending upload शुरू हो रहे हैं...');
+ for(let i=0;i<mine.length;i++){
+  const job=mine[i];
+  try{await uploadOne(job,i,mine.length);await queueDelete(job.id);completed++}
+  catch(error){failed++;console.error(error);}
+  updateOverall(Math.round((i+1)/mine.length*100));setUploadStatus('Processed '+(i+1)+'/'+mine.length+' · Failed '+failed);
+ }
+ statusBox.textContent=failed?'⚠️ '+completed+' सफल · '+failed+' pending/failed. Refresh या फिर Upload दबाकर retry करें।':'✅ '+completed+' Files सफलतापूर्वक Upload हो गईं।';
+ await refreshPendingNote();
 }
-
-uploadRunning=true;
-
-const uploadBtn=document.getElementById('upload');
-uploadBtn.disabled=true;
-document.getElementById('clearQueue').disabled=true;
-
-document.getElementById('uploadQueue').innerHTML='';
-document.getElementById('totalSelected').textContent=selected.length;
-
-let completed=0;
-let failed=0;
-let nextIndex=0;
-
-updateOverall(0);
-setUploadStatus('Upload शुरू हो रहा है...');
-
-async function worker(){
-while(true){
-const index=nextIndex++;
-if(index>=selected.length)return;
-
-try{
-await uploadOne(selected[index],index,selected.length);
-}catch(error){
-failed++;
-console.error(error);
-}
-
-completed++;
-updateOverall(Math.round((completed/selected.length)*100));
-setUploadStatus(
-'Processed '+completed+'/'+selected.length+
-' · Failed '+failed
-);
-}
-}
-
-/* 3 parallel uploads */
-await Promise.all([
-worker(),
-worker(),
-worker()
-]);
-
-uploadRunning=false;
-uploadBtn.disabled=false;
-document.getElementById('clearQueue').disabled=false;
-
-document.getElementById('files').value='';
-document.getElementById('totalSelected').textContent='0';
-
-if(failed===0){
-statusBox.textContent='✅ सभी '+completed+' Files सफलतापूर्वक Upload हो गईं।';
-}else{
-statusBox.textContent='⚠️ '+(completed-failed)+' सफल, '+failed+' असफल। असफल फाइलें फिर से चुनकर Upload करें।';
-}
-
-await refresh();
-}
-
+async function refreshPendingNote(){try{const jobs=await queueAll();const mine=jobs.filter(j=>currentUser&&j.userId===currentUser.id);document.getElementById('pendingQueueNote').textContent=mine.length?'⏳ '+mine.length+' फाइलें pending हैं। इसी पेज पर रहकर Resume Upload करें।':'✓ कोई pending upload नहीं है।';document.getElementById('totalSelected').textContent=mine.length;}catch(e){document.getElementById('pendingQueueNote').textContent='Upload queue इस browser में उपलब्ध नहीं है।'}}
 async function downloadFile(file){
 const sb=window.MY_CLOUD?.client;
 const bucket=window.MY_CLOUD_CONFIG?.storageBucket;
@@ -511,6 +377,9 @@ app.hidden=false;
 document.getElementById('who').textContent='👤 Signed in: '+currentUser.email;
 
 await refresh();
+await refreshPendingNote();
+const pending=await queueAll();
+if(pending.some(j=>j.userId===currentUser.id)){statusBox.textContent='पुरानी pending files मिलीं। Resume Upload बटन दबाएँ।';}
 }
 
 document.addEventListener('mycloud-ready',init);
@@ -520,7 +389,6 @@ init();
 }
 
 document.getElementById('upload').onclick=startUpload;
-
 document.getElementById('clearQueue').onclick=()=>{
 if(uploadRunning)return;
 document.getElementById('files').value='';
