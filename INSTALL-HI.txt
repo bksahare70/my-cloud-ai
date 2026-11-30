@@ -1,17 +1,17 @@
-MY CLOUD AI — CINEMATIC INTRO + UI/SETTINGS/ASSISTANT FIX
+MY CLOUD AI — UI / SETTINGS / TEXT ASSISTANT UPDATE
 
-INSTALL (Android / GitHub):
-1. ZIP extract karein.
-2. GitHub repository kholen: https://github.com/bksahare70/my-cloud-ai
-3. ui-enhancements.js file kholen aur Edit (pencil) dabayein.
-4. Purana poora code select karke hataayein.
-5. Is ZIP ke ui-enhancements.js ka poora code paste karein.
-6. Commit changes karein.
-7. Website kholkar reload karein. Agar purana version dikhe to Chrome me site reload/cache clear karein.
+1. GitHub repository खोलें और ui-enhancements.js फाइल खोलें।
+2. Edit (pencil) दबाएँ।
+3. पुराना पूरा code हटाएँ और ZIP में दी गई नई ui-enhancements.js का पूरा code paste करें।
+4. Commit changes करें।
+5. सुनिश्चित करें कि हर HTML page में </body> से ठीक पहले यह script मौजूद हो:
+   <script src="ui-enhancements.js"></script>
+   अगर किसी पेज में पहले से है तो दूसरी बार न जोड़ें।
+6. GitHub Pages update होने के बाद वेबसाइट refresh करें। Android Chrome में जरूरत पड़े तो site data/cache refresh करें।
 
-IMPORTANT:
-- Sirf ui-enhancements.js replace karna hai.
-- index.html, config.js, cloud-client.js, mycloud-files.js, tts-download.js aur storage files ko na badlein.
-- Existing pages already ui-enhancements.js load karte hain; isliye ek hi shared file se upgrade sabhi main pages par lagega.
-- Welcome intro har browser tab/session me pehli baar dikhega. Animations Settings se off karne par intro bhi nahi chalega.
-- Assistant website guide hai; browser voice support ke hisaab se voice input/output chalega. Yeh Google Assistant ya cloud AI model nahi hai.
+NOTES
+- यह update config.js, cloud-client.js, mycloud-files.js या storage settings को नहीं बदलता।
+- Assistant केवल built-in website guide और current page headings/buttons के आधार पर text replies देता है। यह external AI service नहीं है।
+- Speech/Speak feature इस version में हटाया गया है।
+- Settings इसी browser/device के localStorage में save होती हैं।
+- Welcome intro एक tab session में एक बार दिखता है। इसे Settings में बंद किया जा सकता है।
