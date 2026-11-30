@@ -1,43 +1,178 @@
-/* MY CLOUD AI — Universal UI v2: navigation, 12h clock, assistant voice, advanced settings, touch effects */
-(()=>{'use strict';
- if(window.__MYCLOUD_UNIVERSAL_UI_V2__) return; window.__MYCLOUD_UNIVERSAL_UI_V2__=true;
- const KEY='mycloud-universal-ui-v2';
- const defaults={theme:'system',accent:'#3978f6',brightness:100,textScale:100,font:'system',contrast:'high',animations:'on',touch:'on',iconSize:27,dockPosition:'bottom',clock:'on',timeFormat:'12h',assistant:'on',assistantVoice:'on',compact:'off'};
- const apps=[['🏠','Home','index.html','Main dashboard'],['🧠','Workspace','AI-Workspace.html','Workspace'],['💬','Chat','AI-Chat-Studio.html','AI chat'],['🎨','Image','AI-Image-Studio.html','Image tools'],['🎬','Video','AI-Video-Studio.html','Video tools'],['🎙️','Voice','AI-Voice-Studio.html','Voice studio'],['🎵','Audio','AI-Audio-Studio.html','Audio tools'],['💻','Coding','AI-Coding-Studio.html','Coding studio'],['✍️','Prompt','AI-Prompt-Studio.html','Prompt builder'],['📁','My Files','My-Files.html','Private files'],['⬇️','Downloads','Downloads.html','Downloads'],['☁️','Storage','Storage-Cloud.html','Cloud storage'],['⚙️','Settings','Settings.html','App settings'],['❓','Help','Help.html','Help and guide']];
- const $=(s,r=document)=>r.querySelector(s), read=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}}; let S=read();
- const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
- const css=document.createElement('style');css.id='mca-universal-v2-style';css.textContent=`
- :root{--mca-accent:${S.accent};--mca-scale:1;--mca-panel:#101d33;--mca-ink:#f5f7ff;--mca-field:#0b1729;--mca-font:system-ui,sans-serif}
- body{font-family:var(--mca-font)!important;font-size:calc(16px * var(--mca-scale))}
- a,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
- button,a,.card,.quick-card{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
- button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--mca-accent)!important;outline-offset:3px}
- .mca-clock{position:fixed;top:9px;right:9px;z-index:99980;padding:8px 12px;border:1px solid #ffffff55;border-radius:15px;background:#101f38ee;color:#fff;box-shadow:0 7px 24px #0004;backdrop-filter:blur(14px);font:600 13px system-ui;pointer-events:none}.mca-clock strong{font-size:16px;font-variant-numeric:tabular-nums}.mca-clock small{display:block;font-size:10px;opacity:.85;text-align:right}
- .mca-dock{position:fixed;z-index:99985;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:5px;align-items:center;padding:7px;border:1px solid #ffffff35;border-radius:20px;background:#09162eee;color:#fff;box-shadow:0 9px 30px #0005;backdrop-filter:blur(16px);max-width:calc(100vw - 12px);overflow-x:auto;scrollbar-width:none}.mca-dock::-webkit-scrollbar{display:none}.mca-dock[data-position=top]{top:54px;bottom:auto}.mca-dock[data-position=left],.mca-dock[data-position=right]{top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column}.mca-dock[data-position=left]{left:7px;right:auto}.mca-dock[data-position=right]{right:7px;left:auto}.mca-dock button,.mca-reopen{border:0!important;background:#20395f!important;color:#fff!important;border-radius:13px!important;min-width:39px;min-height:39px;padding:6px!important;margin:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 11px system-ui!important}.mca-dock button span{font-size:17px}.mca-dock button small{font-size:9px;color:#fff!important;white-space:nowrap}.mca-dock button.primary{background:var(--mca-accent)!important}.mca-reopen{position:fixed;right:12px;bottom:12px;z-index:99986;width:48px;height:48px;border-radius:50%!important;display:none;font-size:21px!important}.mca-reopen.show{display:flex}.mca-dock.hide{display:none}
- .mca-modal{position:fixed;inset:0;z-index:100010;display:none;align-items:center;justify-content:center;padding:12px;background:#020817c9;backdrop-filter:blur(10px)}.mca-modal.open{display:flex;animation:mcaFade .2s ease}.mca-dialog{width:min(720px,100%);max-height:88vh;overflow:auto;background:var(--mca-panel);color:var(--mca-ink);border:1px solid #94a3b866;border-radius:22px;padding:17px;box-shadow:0 24px 80px #0008;animation:mcaRise .25s ease}.mca-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-17px;padding:2px 0 12px;background:var(--mca-panel);z-index:2}.mca-head h2{margin:0;font-size:21px}.mca-close{border:0;border-radius:10px;background:#64748b;color:white;padding:9px 13px}.mca-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mca-field{padding:11px;border:1px solid #94a3b855;border-radius:14px;min-width:0}.mca-field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.mca-field input,.mca-field select{width:100%;padding:9px;border-radius:9px;border:1px solid #94a3b877;background:var(--mca-field);color:var(--mca-ink);font:inherit}.mca-field input[type=checkbox]{width:20px;height:20px;accent-color:var(--mca-accent)}.mca-note{font-size:12px;opacity:.8;line-height:1.5}.mca-btnrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}.mca-btnrow button,.mca-send{border:0;border-radius:11px;padding:10px 14px;background:var(--mca-accent);color:#fff;font-weight:700}.mca-appgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mca-app{display:grid;justify-items:center;gap:5px;padding:13px 6px;border:1px solid #94a3b855;border-radius:17px;background:#64748b18;color:inherit;text-decoration:none}.mca-app b{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,var(--mca-accent),#7849c8);color:white;font-size:25px;box-shadow:0 7px 18px #0003}.mca-app span{font-weight:700;font-size:13px}.mca-app small{font-size:10px;opacity:.75}
- .mca-assist{position:fixed;right:13px;bottom:82px;z-index:99990;width:56px;height:56px;border:2px solid #ffffffaa;border-radius:20px;background:linear-gradient(145deg,var(--mca-accent),#754bd1);color:white;font-size:25px;box-shadow:0 8px 25px #0005;display:grid;place-items:center}.mca-chat{position:fixed;right:12px;bottom:148px;z-index:100000;width:min(370px,calc(100vw - 24px));background:var(--mca-panel);color:var(--mca-ink);border:1px solid #94a3b866;border-radius:20px;padding:13px;box-shadow:0 18px 55px #0007;display:none}.mca-chat.open{display:block;animation:mcaRise .2s ease}.mca-chatlog{height:230px;overflow:auto;padding:8px;background:#64748b18;border-radius:13px}.mca-msg{max-width:92%;padding:9px 11px;margin:7px 0;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.45}.mca-msg.bot{background:#64748b25}.mca-msg.user{margin-left:auto;background:var(--mca-accent);color:white}.mca-chatrow{display:flex;gap:6px;margin-top:9px}.mca-chatrow input{min-width:0;flex:1;padding:10px;border-radius:10px;border:1px solid #94a3b877;background:var(--mca-field);color:var(--mca-ink)}.mca-chatrow button{border:0;border-radius:10px;padding:9px 11px;background:var(--mca-accent);color:white}.mca-touch-ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff9 0%,#fff4 35%,transparent 72%);transform:scale(0);animation:mcaRipple .55s ease-out forwards;z-index:5}.mca-touch-ring{outline:3px solid var(--mca-accent)!important;outline-offset:2px;box-shadow:0 0 0 5px color-mix(in srgb,var(--mca-accent) 20%,transparent)!important}
- .mca-splash{position:fixed;inset:0;z-index:100020;display:grid;place-items:center;background:radial-gradient(circle at 20% 20%,#3676ca,#101a3a 55%,#070d1c);color:#fff;transition:opacity .55s,visibility .55s}.mca-splash.hide{opacity:0;visibility:hidden;pointer-events:none}.mca-splashbox{text-align:center;animation:mcaRise .7s ease}.mca-logo{width:94px;height:94px;margin:auto auto 15px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,#58a7ff,#7c4be1);font-size:43px;box-shadow:0 0 0 10px #ffffff13,0 18px 50px #0006;animation:mcaPulse 1.5s ease-in-out infinite}.mca-splash h1{margin:0;font-size:clamp(25px,7vw,38px)}.mca-splash p{color:#dbeafe}.mca-progress{width:190px;height:4px;margin:18px auto;background:#ffffff30;border-radius:9px;overflow:hidden}.mca-progress i{display:block;width:40%;height:100%;background:white;animation:mcaLoad 1.1s infinite}
- html.mca-no-motion *,html.mca-no-motion *:before,html.mca-no-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.mca-high-contrast body{filter:contrast(1.08)}html.mca-high-contrast body :is(p,li,label,small,span,h1,h2,h3,h4){text-shadow:0 0 .01px currentColor}html.mca-high-contrast body :is(input,textarea,select){border:2px solid #64748b!important}body.mca-dock-space{padding-bottom:78px}body.mca-dock-space .mca-chat{bottom:150px}
- @keyframes mcaFade{from{opacity:0}to{opacity:1}}@keyframes mcaRise{from{opacity:0;transform:translateY(17px) scale(.98)}to{opacity:1;transform:none}}@keyframes mcaPulse{50%{transform:scale(1.07)}}@keyframes mcaLoad{to{transform:translateX(280%)}}@keyframes mcaRipple{to{transform:scale(3.2);opacity:0}}
- @media(max-width:560px){.mca-clock{top:6px;right:6px;padding:6px 9px}.mca-clock small{display:none}.mca-dock{gap:3px;padding:5px;bottom:8px}.mca-dock button{min-width:34px;min-height:35px;padding:5px!important}.mca-dock button small{font-size:8px}.mca-grid{grid-template-columns:1fr 1fr}.mca-dialog{padding:13px}.mca-appgrid{gap:7px}.mca-assist{bottom:73px;width:51px;height:51px}.mca-chat{bottom:132px}}@media(max-width:365px){.mca-grid{grid-template-columns:1fr}.mca-dock button:nth-child(7),.mca-dock button:nth-child(8){display:none}}
- `;document.head.appendChild(css);
- const el=(tag,attrs={},parent=document.body)=>{const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='text')n.textContent=v;else if(k==='class')n.className=v;else n.setAttribute(k,v)});parent.appendChild(n);return n};
- const modal=(title)=>{const m=el('div',{class:'mca-modal'});const d=el('section',{class:'mca-dialog',role:'dialog','aria-modal':'true'},m);const h=el('div',{class:'mca-head'},d);el('h2',{text:title},h);const c=el('button',{class:'mca-close',type:'button',text:'Close'},h);c.onclick=()=>m.classList.remove('open');m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')});return {m,d,open:()=>m.classList.add('open')}};
- const splash=el('div',{class:'mca-splash','aria-hidden':'true'});const sb=el('div',{class:'mca-splashbox'},splash);el('div',{class:'mca-logo',text:'☁️'},sb);el('h1',{text:'MY CLOUD AI'},sb);el('p',{text:'Your AI workspace is getting ready'},sb);const pr=el('div',{class:'mca-progress'},sb);el('i',{},pr);setTimeout(()=>splash.classList.add('hide'),1250);setTimeout(()=>splash.remove(),1900);
- const clock=el('div',{class:'mca-clock','aria-label':'Live clock'});el('strong',{text:'--:--'},clock);el('small',{text:'MY CLOUD AI · LIVE'},clock);const clockText=$('strong',clock);function tick(){const now=new Date();clockText.textContent=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:S.timeFormat!=='24h'});clock.lastChild.textContent=now.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short'})}tick();setInterval(tick,1000);
- const dock=el('nav',{class:'mca-dock','aria-label':'MY CLOUD AI controls'});const reopen=el('button',{class:'mca-reopen',type:'button',text:'☰','aria-label':'Show navigation'});let dockHidden=false;
- const openApps=()=>appsModal.open();const openSettings=()=>settingsModal.open();const btn=(ico,label,fn)=>{const b=el('button',{type:'button','aria-label':label},dock);el('span',{text:ico},b);el('small',{text:label},b);b.onclick=fn;return b};
- btn('⌂','Home',()=>location.href='index.html').classList.add('primary');btn('‹','Back',()=>history.length>1?history.back():location.assign('index.html'));btn('▦','Apps',openApps);btn('↑','Top',()=>scrollTo({top:0,behavior:S.animations==='on'?'smooth':'auto'}));btn('↓','Bottom',()=>scrollTo({top:document.documentElement.scrollHeight,behavior:S.animations==='on'?'smooth':'auto'}));btn('⚙','Settings',openSettings);btn('×','Hide',()=>{dockHidden=true;dock.classList.add('hide');reopen.classList.add('show')});reopen.onclick=()=>{dockHidden=false;dock.classList.remove('hide');reopen.classList.remove('show')};
- const appsModal=modal('MY CLOUD AI · Apps');const ag=el('div',{class:'mca-appgrid'},appsModal.d);apps.forEach(([ico,name,url,desc])=>{const a=el('a',{class:'mca-app',href:url},ag);el('b',{text:ico},a);el('span',{text:name},a);el('small',{text:desc},a)});
- const settingsModal=modal('Advanced Display & Experience Settings');const grid=el('div',{class:'mca-grid'},settingsModal.d);
- const field=(label,type,key,opts)=>{const box=el('div',{class:'mca-field'},grid);el('label',{text:label},box);let input;if(type==='select'){input=el('select',{},box);opts.forEach(([v,t])=>{const o=el('option',{value:v,text:t},input)});input.value=S[key]}else{input=el('input',{type},box);input.value=S[key];if(type==='checkbox')input.checked=S[key]==='on';if(type==='color')input.value=S[key]}input.addEventListener('change',()=>{S[key]=type==='checkbox'?(input.checked?'on':'off'):type==='range'?+input.value:input.value;save();apply()});if(type==='range'){input.min=opts[0];input.max=opts[1];input.step=opts[2]||1;input.addEventListener('input',()=>{S[key]=+input.value;save();apply()})}return input};
- field('Theme','select','theme',[['system','System'],['dark','Dark'],['light','Light']]);field('Accent colour','color','accent');field('Brightness','range','brightness',[70,130,1]);field('Text size','range','textScale',[85,145,5]);field('Font style','select','font',[['system','System'],['arial','Arial'],['verdana','Verdana'],['serif','Serif'],['mono','Monospace']]);field('Text visibility','select','contrast',[['high','High contrast'],['normal','Normal']]);field('Clock','select','clock',[['on','Show'],['off','Hide']]);field('Clock format','select','timeFormat',[['12h','12 hour (AM/PM)'],['24h','24 hour']]);field('Animations','select','animations',[['on','Advanced smooth ON'],['off','OFF']]);field('Touch effects','select','touch',[['on','Visible effects ON'],['off','OFF']]);field('Navigation position','select','dockPosition',[['bottom','Bottom'],['top','Top'],['left','Left'],['right','Right'],['hidden','Hidden']]);field('Assistant voice','select','assistantVoice',[['on','Speak replies ON'],['off','Speak replies OFF']]);field('Assistant','select','assistant',[['on','Show assistant'],['off','Hide assistant']]);
- const actions=el('div',{class:'mca-btnrow'},settingsModal.d);const reset=el('button',{type:'button',text:'Reset settings'},actions);reset.onclick=()=>{S={...defaults};save();location.reload()};const close=el('button',{type:'button',text:'Done'},actions);close.onclick=()=>settingsModal.m.classList.remove('open');
- const assistant=el('button',{class:'mca-assist',type:'button',text:'✦','aria-label':'Open MY CLOUD AI Assistant'});const chat=el('section',{class:'mca-chat','aria-label':'Website assistant'});const chathead=el('div',{class:'mca-head'},chat);el('strong',{text:'MY CLOUD AI Assistant'},chathead);const chatclose=el('button',{class:'mca-close',text:'×',type:'button'},chathead);const log=el('div',{class:'mca-chatlog'},chat);const row=el('div',{class:'mca-chatrow'},chat);const input=el('input',{type:'text',placeholder:'पूछें: Prompt कैसे बनाऊँ? / Ask me…'},row);const send=el('button',{type:'button',text:'Send'},row);const mic=el('button',{type:'button',text:'🎙️'},row);const speaker=el('button',{type:'button',text:'🔊'},row);
- let lastAnswer='';function say(text){if(S.assistantVoice!=='on'||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0900-\u097F]/.test(text)?'hi-IN':'en-IN';u.rate=0.98;const vs=speechSynthesis.getVoices();const v=vs.find(x=>x.lang===u.lang)||vs.find(x=>x.lang.startsWith(u.lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
- function addMsg(text,who){el('div',{class:'mca-msg '+who,text},log);log.scrollTop=log.scrollHeight}
- function answer(q){const x=q.toLowerCase();if(/prompt|प्रॉम्प्ट/.test(x))return 'AI Prompt Studio खोलें। Category चुनें, Main Idea लिखें, Style और Additional Details भरें, फिर Build Prompt दबाएँ। तैयार Prompt Copy, Save या Download कर सकते हैं।';if(/file|upload|फाइल|अपलोड|storage/.test(x))return 'My Files खोलें। Choose Files से फोटो, वीडियो, ऑडियो या डॉक्यूमेंट चुनें और Upload दबाएँ। Cloud upload आपके configured storage और free plan limits पर निर्भर है।';if(/voice|आवाज|बोल|mic|माइक/.test(x))return 'AI Voice Studio में Text to Speech के लिए script लिखें और Speak दबाएँ। बोलकर लिखने के लिए Start Speaking दबाएँ और microphone permission दें।';if(/image|फोटो|चित्र/.test(x))return 'AI Image Studio खोलें, prompt लिखें और उपलब्ध image tool के निर्देशों का पालन करें।';if(/video|वीडियो/.test(x))return 'AI Video Studio खोलें। Prompt और उपलब्ध settings भरें। Generation की सुविधा संबंधित service और उसकी limits पर निर्भर है।';if(/chat|चैट/.test(x))return 'AI Chat Studio खोलें, अपना सवाल लिखें और Send दबाएँ। जवाब के लिए configured AI service उपलब्ध होना जरूरी है।';if(/setting|सेटिंग|colour|color|रंग|touch|टच|animation/.test(x))return 'Advanced Settings खोलने के लिए नीचे navigation bar में ⚙ दबाएँ। यहाँ theme, colour, brightness, text size, contrast, animation, touch effects, clock format और assistant voice बदल सकते हैं।';if(/home|होम|वापस|back/.test(x))return 'Home icon दबाकर dashboard पर लौटें। Back icon पिछला page खोलता है। Apps icon से किसी भी studio में जा सकते हैं।';return 'मैं MY CLOUD AI वेबसाइट का built-in guide हूँ। Prompt Studio, My Files, Voice, Image, Video, Chat, Settings, navigation या upload के बारे में पूछें। अधिक जानकारी के लिए Help page भी खोल सकते हैं।'}
- function ask(){const q=input.value.trim();if(!q)return;addMsg(q,'user');input.value='';lastAnswer=answer(q);addMsg(lastAnswer,'bot');say(lastAnswer)}
- assistant.onclick=()=>{chat.classList.toggle('open');if(chat.classList.contains('open')&&!log.children.length){const hi='नमस्ते! मैं MY CLOUD AI Assistant हूँ। वेबसाइट चलाने में आपकी मदद करूँगा। आप हिंदी, English या Hinglish में पूछ सकते हैं।';addMsg(hi,'bot');say(hi)}};chatclose.onclick=()=>chat.classList.remove('open');send.onclick=ask;input.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});speaker.onclick=()=>{if(lastAnswer)say(lastAnswer);else say('नमस्ते! मैं MY CLOUD AI Assistant हूँ।')};
- const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;if(Recognition){rec=new Recognition();rec.lang='hi-IN';rec.continuous=false;rec.interimResults=false;rec.onresult=e=>{input.value=e.results[0][0].transcript;ask()};rec.onerror=e=>addMsg('Mic error: '+e.error+'. आप text लिखकर भी पूछ सकते हैं।','bot');rec.onend=()=>{mic.textContent='🎙️'}}mic.onclick=()=>{if(!rec){addMsg('इस browser में voice input उपलब्ध नहीं है। Text में सवाल लिखें।','bot');return}try{mic.textContent='⏹';rec.start()}catch(e){mic.textContent='🎙️';addMsg('Mic पहले से चालू है या permission नहीं मिली।','bot')}};
- function apply(){S=read();document.documentElement.style.setProperty('--mca-accent',S.accent);document.documentElement.style.setProperty('--mca-scale',Math.max(.85,Math.min(1.45,(+S.textScale||100)/100)));const dark=S.theme==='dark'||(S.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.style.setProperty('--mca-panel',dark?'#101d33':'#fff');document.documentElement.style.setProperty('--mca-ink',dark?'#f5f7ff':'#172033');document.documentElement.style.setProperty('--mca-field',dark?'#0b1729':'#fff');const fonts={system:'system-ui,sans-serif',arial:'Arial,sans-serif',verdana:'Verdana,sans-serif',serif:'Georgia,serif',mono:'ui-monospace,monospace'};document.documentElement.style.setProperty('--mca-font',fonts[S.font]||fonts.system);document.documentElement.classList.t
+/* MY CLOUD AI — Ultimate UI Upgrade
+   Safe, dependency-free enhancement layer. Works with the existing HTML pages. */
+(() => {
+  'use strict';
+  if (window.__MCA_ULTIMATE_UI__) return;
+  window.__MCA_ULTIMATE_UI__ = true;
+
+  const $ = (s, root = document) => root.querySelector(s);
+  const make = (tag, attrs = {}, parent) => {
+    const el = document.createElement(tag);
+    Object.entries(attrs).forEach(([k, v]) => {
+      if (k === 'text') el.textContent = v;
+      else if (k === 'html') el.innerHTML = v;
+      else if (k === 'style') el.style.cssText = v;
+      else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
+      else el.setAttribute(k, v);
+    });
+    if (parent) parent.appendChild(el);
+    return el;
+  };
+  const get = (k, d) => { try { const v = localStorage.getItem('mca_' + k); return v === null ? d : v; } catch (_) { return d; } };
+  const set = (k, v) => { try { localStorage.setItem('mca_' + k, String(v)); } catch (_) {} };
+  const pages = [
+    ['⌂','Home','index.html'],['💬','AI Chat','AI-Chat-Studio.html'],['🖼️','AI Image','AI-Image-Studio.html'],
+    ['🎬','AI Video','AI-Video-Studio.html'],['🎙️','AI Voice','AI-Voice-Studio.html'],['🧠','Workspace','AI-Workspace.html'],
+    ['✨','Prompt Studio','AI-Prompt-Studio.html'],['💻','Coding','AI-Coding-Studio.html'],['📁','My Files','My-Files.html'],
+    ['🎨','Design','AI-Design-Studio.html'],['🔊','Audio','AI-Audio-Studio.html'],['⚡','Productivity','AI-Productivity.html'],
+    ['☁️','Storage','Storage-Cloud.html'],['📓','Notebook','Cloud-Notebook.html'],['🧰','Automation','Automation-Hub.html'],
+    ['🔗','Integrations','Integration-Center.html'],['👤','Profile','Profile.html'],['⚙️','Settings','Settings.html'],['❔','Help','Help.html'],['ℹ️','About','About.html']
+  ];
+
+  const css = `
+  :root{--mca-accent:${get('accent','#6d5dfc')};--mca-bg:${get('bg','#0d1428')};--mca-text:${get('text','#f4f6ff')};--mca-scale:${get('font','16')}px}
+  body.mca-ultimate{font-size:var(--mca-scale);transition:background .25s,color .25s}
+  #mca-clock{position:fixed;z-index:9997;top:10px;right:12px;padding:7px 11px;border:1px solid #ffffff30;border-radius:14px;background:#111a2ddd;color:#fff;font:600 12px/1.3 system-ui;backdrop-filter:blur(12px);box-shadow:0 5px 20px #0003}
+  #mca-dock{position:fixed;z-index:9998;right:10px;bottom:82px;display:flex;flex-direction:column;gap:7px;padding:8px;border:1px solid #ffffff2b;border-radius:22px;background:#10182deF;box-shadow:0 10px 35px #0006;backdrop-filter:blur(16px);max-height:72vh;overflow:auto;transition:transform .25s,opacity .25s}
+  #mca-dock button{width:47px;min-height:43px;border:0;border-radius:14px;background:#ffffff12;color:#fff;font:600 18px system-ui;cursor:pointer;display:grid;place-items:center;gap:0}
+  #mca-dock button small{font:10px system-ui;color:#e9eaff}
+  #mca-dock button:active,.mca-app:active{transform:scale(.92)}
+  #mca-dock .mca-primary{background:var(--mca-accent);color:#fff}
+  #mca-reopen{position:fixed;z-index:9999;right:10px;bottom:92px;width:48px;height:48px;border:0;border-radius:50%;background:var(--mca-accent);color:#fff;font-size:22px;box-shadow:0 6px 22px #0005;display:none}
+  #mca-reopen.show{display:block}
+  #mca-apps,#mca-settings,#mca-assistant{position:fixed;z-index:10000;inset:0;background:#050914bF;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:16px}
+  .mca-panel{width:min(680px,100%);max-height:88vh;overflow:auto;border:1px solid #ffffff25;border-radius:25px;padding:19px;background:#111a30;color:#f5f6ff;box-shadow:0 20px 70px #0008;font:14px system-ui}
+  .mca-panel h2{margin:0 0 14px;font-size:21px}.mca-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .mca-close{border:0;border-radius:12px;padding:8px 12px;background:#ffffff18;color:#fff;font-size:18px}
+  .mca-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
+  .mca-app{border:1px solid #ffffff1d;border-radius:17px;padding:13px 7px;background:#ffffff0d;color:#fff;text-decoration:none;text-align:center;display:flex;flex-direction:column;gap:7px;align-items:center;transition:transform .18s,background .18s}
+  .mca-app b{font-size:25px}.mca-app span{font-size:12px}
+  .mca-field{display:grid;gap:6px;margin:12px 0}.mca-field label{color:#dce2ff;font-weight:600}.mca-field input,.mca-field select,.mca-field textarea{width:100%;box-sizing:border-box;border:1px solid #ffffff30;border-radius:12px;padding:11px;background:#091126;color:#fff;font:inherit}
+  .mca-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.mca-action{border:0;border-radius:13px;padding:10px 14px;background:var(--mca-accent);color:#fff;font-weight:700;cursor:pointer}.mca-action.alt{background:#ffffff18}
+  #mca-assistant-log{min-height:130px;max-height:42vh;overflow:auto;padding:10px;border-radius:14px;background:#080f20;margin:10px 0}
+  .mca-msg{padding:9px 11px;border-radius:12px;margin:7px 0;white-space:pre-wrap;line-height:1.45}.mca-msg.bot{background:#ffffff12}.mca-msg.user{background:#6556e8;margin-left:12%}
+  #mca-bottom-apps{position:fixed;z-index:9996;left:50%;bottom:9px;transform:translateX(-50%);display:flex;gap:5px;padding:7px;border:1px solid #ffffff2b;border-radius:20px;background:#10182deF;backdrop-filter:blur(15px);box-shadow:0 8px 28px #0006;max-width:calc(100vw - 20px);overflow-x:auto}
+  #mca-bottom-apps a{min-width:49px;padding:5px 7px;border-radius:13px;color:#fff;text-decoration:none;text-align:center;font:11px system-ui;display:grid;gap:2px}
+  #mca-bottom-apps a b{font-size:19px}#mca-bottom-apps a.active{background:var(--mca-accent)}
+  body{padding-bottom:65px!important}
+  .mca-ripple{position:relative;overflow:hidden}.mca-ripple-effect{position:absolute;border-radius:50%;pointer-events:none;background:#ffffff55;transform:scale(0);animation:mcaRipple .55s ease-out forwards}
+  @keyframes mcaRipple{to{transform:scale(1);opacity:0}}
+  #mca-splash{position:fixed;z-index:10001;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#283d78,#080d1c 70%);color:#fff;font:700 25px system-ui;letter-spacing:1px;transition:opacity .5s}
+  #mca-splash span{display:block;text-align:center;animation:mcaPop .8s ease both}#mca-splash small{display:block;font-size:11px;letter-spacing:3px;margin-top:10px;color:#b9c8ff}
+  @keyframes mcaPop{from{opacity:0;transform:translateY(15px) scale(.94)}to{opacity:1;transform:none}}
+  @media(max-width:520px){#mca-dock{right:7px;bottom:78px;padding:6px}#mca-dock button{width:42px;min-height:40px}#mca-clock{top:7px;right:7px;font-size:11px} .mca-panel{padding:15px}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  `;
+  make('style',{id:'mca-ultimate-style',text:css},document.head);
+  document.body.classList.add('mca-ultimate');
+
+  // Opening animation: once per browser tab/session.
+  if (!sessionStorage.getItem('mca_splash_seen')) {
+    const splash = make('div',{id:'mca-splash'},document.body);
+    make('div',{html:'<span>MY CLOUD AI<small>YOUR SMART DIGITAL WORKSPACE</small></span>'},splash);
+    sessionStorage.setItem('mca_splash_seen','1');
+    setTimeout(()=>{splash.style.opacity='0';setTimeout(()=>splash.remove(),550)},1050);
+  }
+
+  const clock = make('div',{id:'mca-clock','aria-live':'off'},document.body);
+  const updateClock = () => { const d=new Date(); clock.textContent=d.toLocaleDateString(undefined,{weekday:'short',day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}); };
+  updateClock();setInterval(updateClock,1000);
+
+  const appsLayer=make('div',{id:'mca-apps'},document.body);
+  const appsPanel=make('section',{class:'mca-panel','aria-label':'Apps'},appsLayer);
+  const appsHead=make('div',{class:'mca-head'},appsPanel);make('h2',{text:'🚀 MY CLOUD AI Apps'},appsHead);
+  make('button',{class:'mca-close',text:'✕','aria-label':'Close apps',onclick:()=>appsLayer.style.display='none'},appsHead);
+  const appGrid=make('div',{class:'mca-grid'},appsPanel);
+  pages.forEach(([ico,label,url])=>{const a=make('a',{class:'mca-app',href:url},appGrid);make('b',{text:ico},a);make('span',{text:label},a)});
+  appsLayer.addEventListener('click',e=>{if(e.target===appsLayer)appsLayer.style.display='none'});
+
+  const settingsLayer=make('div',{id:'mca-settings'},document.body);
+  const settingsPanel=make('section',{class:'mca-panel'},settingsLayer);
+  const settingsHead=make('div',{class:'mca-head'},settingsPanel);make('h2',{text:'⚙️ Advanced Settings'},settingsHead);
+  make('button',{class:'mca-close',text:'✕',onclick:()=>settingsLayer.style.display='none'},settingsHead);
+  const field=(label,control)=>{const w=make('div',{class:'mca-field'},settingsPanel);make('label',{text:label},w);w.appendChild(control);return control};
+  const accent=make('input',{type:'color',value:get('accent','#6d5dfc')});field('Theme / Accent Colour',accent);
+  const bg=make('select',{});[['Dark','dark'],['Light','light'],['Midnight Blue','blue']].forEach(([n,v])=>make('option',{value:v,text:n},bg));bg.value=get('theme','dark');field('Appearance',bg);
+  const font=make('input',{type:'range',min:'13',max:'22',value:get('font','16')});field('Font Size',font);
+  const brightness=make('input',{type:'range',min:'70',max:'120',value:get('brightness','100')});field('Brightness',brightness);
+  const motion=make('select',{});[['On','on'],['Off','off']].forEach(([n,v])=>make('option',{value:v,text:n},motion));motion.value=get('motion','on');field('Animations',motion);
+  const touch=make('select',{});[['On','on'],['Off','off']].forEach(([n,v])=>make('option',{value:v,text:n},touch));touch.value=get('touch','on');field('Touch Ripple Effects',touch);
+  const speech=make('select',{});[['Speak assistant replies','on'],['Text only','off']].forEach(([n,v])=>make('option',{value:v,text:n},speech));speech.value=get('speech','on');field('Assistant Voice',speech);
+  const settingActions=make('div',{class:'mca-actions'},settingsPanel);
+  const applySettings=()=>{
+    set('accent',accent.value);set('theme',bg.value);set('font',font.value);set('brightness',brightness.value);set('motion',motion.value);set('touch',touch.value);set('speech',speech.value);
+    document.documentElement.style.setProperty('--mca-accent',accent.value);document.documentElement.style.setProperty('--mca-scale',font.value+'px');document.body.style.filter='brightness('+brightness.value+'%)';
+    document.body.classList.toggle('mca-no-motion',motion.value==='off');
+    if(bg.value==='light'){document.body.style.background='#f3f5fb';document.body.style.color='#172039'}else if(bg.value==='blue'){document.body.style.background='#0b1732';document.body.style.color='#f4f6ff'}else{document.body.style.background='';document.body.style.color=''}
+    settingsLayer.style.display='none';toast('Settings applied');
+  };
+  make('button',{class:'mca-action',text:'Save & Apply',onclick:applySettings},settingActions);
+  make('button',{class:'mca-action alt',text:'Reset',onclick:()=>{['accent','theme','font','brightness','motion','touch','speech'].forEach(k=>{try{localStorage.removeItem('mca_'+k)}catch(_){}});location.reload()}},settingActions);
+  settingsLayer.addEventListener('click',e=>{if(e.target===settingsLayer)settingsLayer.style.display='none'});
+  // Apply saved settings on each page.
+  document.documentElement.style.setProperty('--mca-accent',get('accent','#6d5dfc'));
+  document.documentElement.style.setProperty('--mca-scale',get('font','16')+'px');
+  document.body.style.filter='brightness('+get('brightness','100')+'%)';
+  if(get('theme','dark')==='light'){document.body.style.background='#f3f5fb';document.body.style.color='#172039'}
+  if(get('theme','dark')==='blue')document.body.style.background='#0b1732';
+
+  const dock=make('nav',{id:'mca-dock','aria-label':'Quick controls'},document.body);
+  const reopen=make('button',{id:'mca-reopen',text:'☰','aria-label':'Show controls',onclick:()=>{dock.style.display='flex';reopen.classList.remove('show')}},document.body);
+  const scroll=(where)=>window.scrollTo({top:where==='top'?0:document.documentElement.scrollHeight,behavior:get('motion','on')==='off'?'auto':'smooth'});
+  const dockButton=(ico,label,fn)=>{const b=make('button',{'aria-label':label,title:label},dock);make('span',{text:ico},b);make('small',{text:label},b);b.addEventListener('click',fn);return b};
+  dockButton('⌂','Home',()=>location.href='index.html');
+  dockButton('‹','Back',()=>{if(history.length>1)history.back();else location.href='index.html'});
+  dockButton('▦','Apps',()=>appsLayer.style.display='flex');
+  dockButton('↑','Top',()=>scroll('top'));dockButton('↓','Bottom',()=>scroll('bottom'));
+  dockButton('↶','Undo',()=>historyEdit('undo'));dockButton('↷','Redo',()=>historyEdit('redo'));
+  dockButton('⚙','Settings',()=>settingsLayer.style.display='flex');
+  dockButton('🤖','Guide',()=>assistantLayer.style.display='flex');
+  dockButton('×','Hide',()=>{dock.style.display='none';reopen.classList.add('show')});
+
+  const bottom=make('nav',{id:'mca-bottom-apps','aria-label':'App shortcuts'},document.body);
+  pages.slice(0,5).forEach(([ico,label,url])=>{const a=make('a',{href:url,class:location.pathname.toLowerCase().endsWith(url.toLowerCase())?'active':''},bottom);make('b',{text:ico},a);make('span',{text:label},a)});
+
+  function toast(message){let t=$('#mca-toast');if(!t){t=make('div',{id:'mca-toast',style:'position:fixed;z-index:10003;left:50%;bottom:80px;transform:translateX(-50%);background:#151d35;color:white;padding:10px 16px;border-radius:14px;box-shadow:0 5px 20px #0006;font:13px system-ui'},document.body)}t.textContent=message;t.style.display='block';clearTimeout(t._timer);t._timer=setTimeout(()=>t.style.display='none',2200)}
+
+  // Local guide assistant: feature help only, not a cloud AI model.
+  const assistantLayer=make('div',{id:'mca-assistant'},document.body);
+  const assistantPanel=make('section',{class:'mca-panel'},assistantLayer);
+  const assistantHead=make('div',{class:'mca-head'},assistantPanel);make('h2',{text:'🤖 MY CLOUD AI Guide'},assistantHead);
+  make('button',{class:'mca-close',text:'✕',onclick:()=>assistantLayer.style.display='none'},assistantHead);
+  make('p',{text:'Website ke features ke baare mein Hindi, English ya Hinglish mein poochhein.'},assistantPanel);
+  const log=make('div',{id:'mca-assistant-log','aria-live':'polite'},assistantPanel);
+  const askRow=make('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},assistantPanel);
+  const ask=make('input',{type:'text',placeholder:'Jaise: Prompt kaise banayein?',style:'flex:1;min-width:180px;border:1px solid #ffffff30;border-radius:12px;padding:12px;background:#091126;color:white'} ,askRow);
+  const send=make('button',{class:'mca-action',text:'Send'},askRow);
+  const mic=make('button',{class:'mca-action alt',text:'🎤 Speak'},askRow);
+  function addMessage(text,who){make('div',{class:'mca-msg '+who,text},log);log.scrollTop=log.scrollHeight}
+  function guideAnswer(q){const s=q.toLowerCase();
+    if(/prompt|प्रॉम्प्ट/.test(s))return 'AI Prompt Studio खोलें → Category चुनें → Main Idea लिखें → Style और Additional Details भरें → Build Prompt दबाएँ।';
+    if(/file|storage|upload|download|फाइल/.test(s))return 'My Files खोलें। वहाँ उपलब्ध upload/download controls से अपनी फाइलें manage करें। Cloud saving के लिए सही login और Supabase configuration जरूरी हो सकती है।';
+    if(/voice|आवाज|speech| बोल/.test(s))return 'AI Voice Studio में Text-to-Speech, voice/language और speed चुनें। Browser की voice availability आपके फोन और browser पर निर्भर करती है।';
+    if(/image|फोटो|चित्र/.test(s))return 'AI Image Studio खोलें, अपना image prompt लिखें और उपलब्ध Generate/Download controls इस्तेमाल करें।';
+    if(/video|वीडियो/.test(s))return 'AI Video Studio खोलें। Prompt और उपलब्ध settings भरकर generation शुरू करें। Video generation सेवा की availability पर निर्भर है।';
+    if(/chat|बात|प्रश्न/.test(s))return 'AI Chat Studio खोलें और message भेजें। जवाब के लिए configured AI service और internet connection जरूरी है।';
+    if(/setting|रंग|font|brightness|theme/.test(s))return 'Floating dock में ⚙ Settings दबाएँ। Theme, accent colour, font size, brightness, animations, touch effects और assistant voice बदल सकते हैं।';
+    if(/home|वापस|back|navigation/.test(s))return 'Floating controls में Home, Back, Apps, Top और Bottom buttons हैं। Apps से किसी भी उपलब्ध page पर जा सकते हैं।';
+    if(/help|मदद|कैसे/.test(s))return 'Main tools: Chat, Image, Video, Voice, Workspace, Prompt Studio, Coding और My Files. Floating dock से Apps खोलें या specific tool ka naam poochhein.';
+    return 'Main website guide hoon. Prompt Studio, Chat, Image, Video, Voice, My Files, Settings ya navigation ke baare mein poochhein. Main external AI ki tarah general internet answers nahi deta.';
+  }
+  function speak(text){if(get('speech','on')==='off'||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0900-\u097F]/.test(text)?'hi-IN':'en-IN';u.rate=1; speechSynthesis.speak(u)}catch(_){}}
+  function submitQuestion(){const q=ask.value.trim();if(!q)return;addMessage(q,'user');ask.value='';const a=guideAnswer(q);addMessage(a,'bot');speak(a)}
+  send.addEventListener('click',submitQuestion);ask.addEventListener('keydown',e=>{if(e.key==='Enter')submitQuestion()});
+  mic.addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Speech recognition is not supported in this browser');return}const r=new SR();r.lang='hi-IN';r.onresult=e=>{ask.value=e.results[0][0].transcript;submitQuestion()};r.onerror=()=>toast('Mic permission ya speech recognition unavailable');r.start()});
+  assistantLayer.addEventListener('click',e=>{if(e.target===assistantLayer)assistantLayer.style.display='none'});
+  addMessage('Namaste! Main MY CLOUD AI website guide hoon. Aap kis feature ke baare mein jaana chahte hain?','bot');
+
+  // Simple undo/redo for text fields and contenteditable areas; does not interfere with forms.
+  const undoMap=new WeakMap();let lastField=null;
+  const editable=el=>el&&(el.matches('input:not([type]),input[type="text"],input[type="search"],input[type="email"],input[type="url"],textarea,[contenteditable="true"]'));
+  document.addEventListener('focusin',e=>{if(editable(e.target)){lastField=e.target;if(!undoMap.has(e.target))undoMap.set(e.target,{undo:[],redo:[],value:e.target.value??e.target.innerHTML})}});
+  document.addEventListener('input',e=>{const el=e.target;if(!editable(el))return;let st=undoMap.get(el)||{undo:[],redo:[],value:''};const v=el.value??el.innerHTML;if(v!==st.value){st.undo.push(st.value);if(st.undo.length>50)st.undo.shift();st.redo=[];st.value=v;undoMap.set(el,st);lastField=el}},true);
+  function historyEdit(mode){const el=lastField;if(!el||!editable(el)){toast('Pehle kisi text field mein type karein');return}const st=undoMap.get(el);if(!st)return;const current=el.value??el.innerHTML;const from=mode==='undo'?st.undo:st.redo;const to=mode==='undo'?st.redo:st.undo;if(!from.length){toast(mode==='undo'?'Nothing to undo':'Nothing to redo');return}to.push(current);const v=from.pop();if('value'in el)el.value=v;else el.innerHTML=v;st.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));undoMap.set(el,st);el.focus()}
+
+  // Touch ripple toggle.
+  document.addEventListener('pointerdown',e=>{if(get('touch','on')==='off')return;const target=e.target.closest('button,a,[role="button"]');if(!target)return;const rect=target.getBoundingClientRect();const size=Math.max(rect.width,rect.height)*1.5;const ripple=make('span',{class:'mca-ripple-effect',style:`width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`},target);target.classList.add('mca-ripple');setTimeout(()=>ripple.remove(),600)},true);
+  if(get('motion','on')==='off'){const st=$('#mca-ultimate-style');if(st)st.textContent+=`*{scroll-behavior:auto!important;animation:none!important;transition:none!important}`}
+})();
