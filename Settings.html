@@ -8,23 +8,15 @@
 <style>
 :root{--bg:#f3f6fc;--panel:#fff;--ink:#17233d;--muted:#64748b;--accent:#2563eb;--line:#dce5f2}
 html[data-theme="dark"]{--bg:#0b1224;--panel:#121d35;--ink:#eef4ff;--muted:#aab8d0;--accent:#60a5fa;--line:#293957}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Arial}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Arial}
 header{padding:22px 16px;background:linear-gradient(120deg,#101a3a,#1758b8,#5424a8);color:white}
-header,main,footer{max-width:1000px;margin:auto}
-header h1{margin:0}
-header p{color:#e4edff}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-nav a{color:white;text-decoration:none;padding:8px 11px;border:1px solid #ffffff55;border-radius:9px}
-main{padding:20px 14px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+header,main,footer{max-width:1000px;margin:auto}header h1{margin:0}header p{color:#e4edff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}nav a{color:white;text-decoration:none;padding:8px 11px;border:1px solid #ffffff55;border-radius:9px}
+main{padding:20px 14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 select,button{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
-button{cursor:pointer}
-.primary{background:var(--accent);color:white;border:0}
-.muted{color:var(--muted)}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.status{min-height:25px;color:var(--accent)}
+button{cursor:pointer}.primary{background:var(--accent);color:white;border:0}.muted{color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.status{min-height:25px;color:var(--accent)}
 footer{text-align:center;padding:22px;color:var(--muted)}
 </style>
 </head>
@@ -53,7 +45,7 @@ footer{text-align:center;padding:22px;color:var(--muted)}
 </section>
 <section class="panel">
 <h2>🛠️ Advanced Display & Navigation</h2>
-<p class="muted">Brightness, font style, gallery background, accent colour, floating/inline navigation, icon size और animation settings किसी भी पेज के नीचे दिए ⚙ Settings dock से बदलें।</p>
+<p class="muted">Brightness, font style, gallery background, accent colour, floating/inline navigation, icon size और animation settings बदलें।</p>
 <div class="actions"><button class="primary" id="mycloud-open-settings" type="button">Open All Display Settings</button><a href="MY-CLOUD-AI-MANUAL.html">📘 Read User Manual</a></div>
 </section>
 <section class="panel">
@@ -84,7 +76,7 @@ dataTitle:'💾 प्राथमिकताएँ',dataInfo:'आपकी The
 save:'सेटिंग्स सेव करें',reset:'सेटिंग्स रीसेट करें',
 securityTitle:'🔐 आपके डेटा की जानकारी',
 securityInfo:'यह पेज आपकी Settings को आपके Browser में सुरक्षित रखता है। Account और Cloud Files आपके Supabase Project से नियंत्रित होते हैं। अपनी Private API Keys किसी के साथ साझा न करें।',
-saved:'आपकी Settings सेव हो गई हैं।',resetDone:'Settings रीसेट हो गई हैं।',error:'Browser Storage उपलब्ध नहीं है।'
+saved:'आपकी Settings सेव हो गई हैं।',resetDone:'Settings रीसेट हो गई हैं।',error:'Browser Storage उपलब्ध नहीं है。'
 },
 en:{
 title:'Settings',subtitle:'Customize MY CLOUD AI according to your preferences.',
@@ -98,18 +90,12 @@ securityTitle:'🔐 About Your Data',
 securityInfo:'This page stores your settings in your browser. Your account and cloud files are managed by your Supabase project. Never share your private API keys.',
 saved:'Your preferences have been saved.',resetDone:'Settings have been reset.',error:'Browser storage is unavailable.'
 }};
-function get(key,fallback){
-try{return localStorage.getItem(key)||fallback}catch(e){return fallback}
-}
+function get(key,fallback){try{return localStorage.getItem(key)||fallback}catch(e){return fallback}}
 function applyLanguage(){
 const lang=language.value;document.documentElement.lang=lang;
-document.querySelectorAll('[data-i18n]').forEach(el=>{
-const key=el.dataset.i18n;el.textContent=translations[lang][key]||key;
-});
+document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;el.textContent=translations[lang][key]||key;});
 }
-function applySettings(){
-root.dataset.theme=theme.value;root.style.fontSize=size.value+'%';applyLanguage();
-}
+function applySettings(){root.dataset.theme=theme.value;root.style.fontSize=size.value+'%';applyLanguage();}
 function saveSettings(){
 try{
 localStorage.setItem('mycloud-theme',theme.value);
@@ -118,9 +104,7 @@ localStorage.setItem('mycloud-language',language.value);
 status.textContent=translations[language.value].saved;
 }catch(e){status.textContent=translations[language.value].error}
 }
-theme.value=get('mycloud-theme','light');
-size.value=get('mycloud-text-size','100');
-language.value=get('mycloud-language','hi');
+theme.value=get('mycloud-theme','light');size.value=get('mycloud-text-size','100');language.value=get('mycloud-language','hi');
 if(!['light','dark'].includes(theme.value))theme.value='light';
 if(!['100','110','120'].includes(size.value))size.value='100';
 if(!['hi','en'].includes(language.value))language.value='hi';
@@ -133,9 +117,12 @@ document.getElementById('reset').onclick=()=>{
 theme.value='light';size.value='100';language.value='hi';
 applySettings();saveSettings();status.textContent=translations.hi.resetDone;
 };
+document.getElementById('mycloud-open-settings').addEventListener('click',()=>{
+if(window.MYCloudSettings && typeof window.MYCloudSettings.open==='function') window.MYCloudSettings.open();
+else document.dispatchEvent(new Event('mycloud:open-settings'));
+});
 })();
 </script>
-
 <script src="ui-enhancements.js" defer></script>
 </body>
 </html>
