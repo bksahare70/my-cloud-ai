@@ -37,14 +37,40 @@
  .mca-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mca-field{background:#ffffff0c;border:1px solid #ffffff16;border-radius:15px;padding:11px;min-width:0}.mca-field label{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:600}.mca-field input,.mca-field select{width:100%;accent-color:var(--mca-accent);color:#f6f8ff;background:#1c2948;border:1px solid #ffffff30;border-radius:10px;padding:9px}.mca-field input[type=color]{height:40px;padding:3px}.mca-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.mca-action{border:0;border-radius:12px;padding:11px 14px;background:var(--mca-accent);color:white;font-weight:700}.mca-action.alt{background:#ffffff19;color:#fff}
  .mca-chatlog{height:min(42dvh,330px);overflow:auto;background:#070e20;border-radius:15px;padding:12px;margin:12px 0}.mca-msg{max-width:92%;padding:10px 12px;border-radius:14px;margin:8px 0;line-height:1.45;white-space:pre-wrap}.mca-msg.user{margin-left:auto;background:#334e9d}.mca-msg.bot{background:#1b2a49}.mca-chatrow{display:flex;gap:7px}.mca-chatrow input{min-width:0;flex:1;border:1px solid #ffffff2b;border-radius:12px;padding:12px;background:#fff;color:#111}.mca-small{font-size:11px;color:#bac7e8;margin-top:8px}
  .mca-appgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.mca-app{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 6px;border-radius:15px;text-decoration:none;color:white;background:#ffffff12;border:1px solid #ffffff16}.mca-app b{font-size:24px}.mca-app small{text-align:center;font-size:11px}
- .mca-splash{position:fixed;inset:0;z-index:100100;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#304b91,#080e20 65%);color:#fff;animation:mca-splash-out .55s ease 1.15s forwards}.mca-splash div{text-align:center;animation:mca-pop .55s ease}.mca-splash strong{font-size:clamp(24px,7vw,42px);letter-spacing:2px}.mca-splash small{display:block;margin-top:9px;color:#c6d5ff}@keyframes mca-splash-out{to{opacity:0;visibility:hidden;pointer-events:none}}
+ .mca-splash{position:fixed;inset:0;z-index:100100;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 43%,#253e78 0%,#101b38 42%,#030712 100%);color:#fff;perspective:1000px;isolation:isolate}
+ .mca-splash:before{content:'';position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent,#8db7ff18,transparent,#d9e8ff12,transparent);animation:mca-light-spin 8s linear infinite;pointer-events:none}
+ .mca-splash:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 25%,#0009 100%);pointer-events:none}
+ .mca-intro-scene{position:relative;z-index:2;width:min(90vw,520px);height:min(78vh,540px);display:flex;flex-direction:column;align-items:center;justify-content:center;transform-style:preserve-3d}
+ .mca-fan{position:relative;width:190px;height:230px;transform-style:preserve-3d;filter:drop-shadow(0 22px 25px #0009);animation:mca-fan-charge 2.05s cubic-bezier(.16,.78,.18,1) forwards}
+ .mca-fan-head{position:absolute;top:0;left:15px;width:160px;height:160px;border-radius:50%;border:7px solid #b8c8e5;background:radial-gradient(circle,#17294b 0 45%,#8298bb 46% 48%,#17243d 50% 100%);box-shadow:inset 0 0 18px #d6e5ff55,0 0 28px #9dc3ff66;display:grid;place-items:center}
+ .mca-fan-head:before,.mca-fan-head:after{content:'';position:absolute;inset:8px;border:2px solid #d8e5fa88;border-radius:50%}.mca-fan-head:after{inset:17px;border-color:#d8e5fa55}
+ .mca-fan-rotor{position:relative;width:112px;height:112px;border-radius:50%;animation:mca-rotor-spin .13s linear infinite;transform-style:preserve-3d}
+ .mca-fan-rotor i{position:absolute;left:45px;top:4px;width:23px;height:53px;border-radius:85% 15% 70% 30%;transform-origin:50% 52px;background:linear-gradient(90deg,#607ba6,#e4efff 45%,#7189b0);box-shadow:0 0 8px #dceaff88}
+ .mca-fan-rotor i:nth-child(2){transform:rotate(120deg)}.mca-fan-rotor i:nth-child(3){transform:rotate(240deg)}
+ .mca-fan-hub{position:absolute;left:48px;top:48px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8ca6ce 45%,#263b60 80%);box-shadow:0 0 12px #fff}
+ .mca-fan-neck{position:absolute;top:151px;left:86px;width:18px;height:47px;border-radius:10px;background:linear-gradient(90deg,#344967,#d4e0f4,#526a8e)}.mca-fan-base{position:absolute;bottom:0;left:42px;width:106px;height:17px;border-radius:50%;background:linear-gradient(#dbe7fa,#516987 55%,#172640);box-shadow:0 10px 22px #0008}
+ .mca-air{position:absolute;top:55px;width:230px;height:110px;border-top:2px solid #c9e5ff99;border-radius:50%;filter:blur(1px);opacity:0;animation:mca-air-blast .9s ease 1.25s both}.mca-air.a{transform:rotate(12deg)}.mca-air.b{transform:rotate(-12deg);animation-delay:1.32s}
+ .mca-welcome{position:absolute;top:68%;width:100%;text-align:center;opacity:0;transform:translateY(22px) scale(.92);animation:mca-welcome-in .95s cubic-bezier(.2,.8,.2,1) 2.25s forwards;text-shadow:0 4px 25px #8dbbff88}
+ .mca-welcome strong{display:block;font:900 clamp(25px,7vw,48px)/1.15 system-ui,sans-serif;letter-spacing:clamp(1px,.8vw,5px);background:linear-gradient(100deg,#fff,#a9caff 35%,#fff 65%,#85aaff);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:mca-title-shine 2.2s linear 3s infinite}
+ .mca-welcome small{display:block;margin-top:12px;color:#c9dcff;font:500 12px system-ui;letter-spacing:3px;text-transform:uppercase}
+ @keyframes mca-rotor-spin{to{transform:rotate(360deg)}}@keyframes mca-light-spin{to{transform:rotate(360deg)}}
+ @keyframes mca-fan-charge{0%{opacity:0;transform:translateZ(-900px) translateY(90px) scale(.08) rotateX(18deg)}35%{opacity:1;transform:translateZ(90px) translateY(0) scale(1.08)}62%{transform:translateZ(170px) scale(1.22)}100%{opacity:0;transform:translateZ(1100px) scale(4.8) rotateX(-8deg);filter:blur(12px)}}
+ @keyframes mca-air-blast{0%{opacity:0;transform:scaleX(.2) translateY(0)}40%{opacity:.8}100%{opacity:0;transform:scaleX(1.8) translateY(-22px)}}
+ @keyframes mca-welcome-in{0%{opacity:0;transform:translateY(22px) scale(.92);filter:blur(12px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes mca-title-shine{to{background-position:220% center}}
+ .mca-splash.mca-splash-exit{animation:mca-splash-out .7s ease forwards}@keyframes mca-splash-out{to{opacity:0;visibility:hidden;pointer-events:none}}
+ @media(prefers-reduced-motion:reduce){.mca-fan,.mca-fan-rotor,.mca-air,.mca-welcome,.mca-welcome strong,.mca-splash:before{animation:none!important}.mca-fan{opacity:0}.mca-welcome{opacity:1;transform:none}}
  @media(max-width:560px){.mca-dock{right:6px;padding:6px;gap:6px}.mca-dock.left{left:6px}.mca-dock button{width:46px;height:46px;border-radius:15px;font-size:18px}.mca-grid{grid-template-columns:1fr}.mca-clock{top:6px;right:7px;font-size:11px}.mca-panel{padding:14px;border-radius:20px}.mca-appgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
  `;
  const style=document.createElement('style');style.id='mca-pro-style';style.textContent=css;document.head.appendChild(style);
  const apply=()=>{document.documentElement.style.setProperty('--mca-accent',cfg.accent);document.documentElement.style.setProperty('--mca-bright',cfg.brightness+'%');document.documentElement.style.setProperty('--mca-font',cfg.font+'%');document.documentElement.style.setProperty('--mca-contrast',cfg.contrast);document.documentElement.style.setProperty('--mca-dock-size',cfg.dockSize+'px');document.body.classList.toggle('mca-dark',cfg.theme==='dark'||(cfg.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches));document.body.classList.toggle('mca-light',cfg.theme==='light');document.body.classList.toggle('mca-animate',!!cfg.animations);document.querySelectorAll('.mca-dock,.mca-reopen').forEach(x=>x.classList.toggle('left',cfg.dock==='left'));if(!cfg.clock&&clock)clock.hidden=true;else if(clock)clock.hidden=false;save()};
- // opening splash: once per tab, not on every internal page navigation
- if(!sessionStorage.getItem('mca-pro-splash')){sessionStorage.setItem('mca-pro-splash','1');const sp=document.createElement('div');sp.className='mca-splash';sp.innerHTML='<div><strong>MY CLOUD AI</strong><small>Smart tools. One workspace.</small></div>';document.body.appendChild(sp);setTimeout(()=>sp.remove(),1900)}
+ // Cinematic welcome intro: once per tab. Respects the animation setting.
+ if(cfg.animations && !sessionStorage.getItem('mca-pro-splash')){
+  sessionStorage.setItem('mca-pro-splash','1');
+  const sp=document.createElement('div');sp.className='mca-splash';
+  sp.innerHTML='<div class="mca-intro-scene"><div class="mca-air a"></div><div class="mca-air b"></div><div class="mca-fan"><div class="mca-fan-head"><div class="mca-fan-rotor"><i></i><i></i><i></i><b class="mca-fan-hub"></b></div></div><div class="mca-fan-neck"></div><div class="mca-fan-base"></div></div><div class="mca-welcome"><strong>WELCOME TO MY CLOUD AI</strong><small>YOUR AI WORKSPACE</small></div></div>';
+  document.body.appendChild(sp);setTimeout(()=>sp.classList.add('mca-splash-exit'),4700);setTimeout(()=>sp.remove(),5450);
+ }
  const clock=document.createElement('div');clock.className='mca-clock';document.body.appendChild(clock);const tick=()=>{clock.textContent=new Intl.DateTimeFormat(cfg.lang||'en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date())};tick();setInterval(tick,1000);
  // Ripple/touch effect on interactive elements
  document.addEventListener('pointerdown',e=>{if(!cfg.touch)return;const el=e.target.closest('button,a,[role=button],input[type=submit]');if(!el)return;el.classList.add('mca-ripple');const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height)*1.6,w=document.createElement('span');w.className='mca-ripple-wave';w.style.width=w.style.height=d+'px';w.style.left=(e.clientX-r.left-d/2)+'px';w.style.top=(e.clientY-r.top-d/2)+'px';el.appendChild(w);setTimeout(()=>w.remove(),700)}, {passive:true});
@@ -70,76 +96,53 @@
  const button=(icon,label,fn)=>{const b=document.createElement('button');b.type='button';b.title=label;b.setAttribute('aria-label',label);b.innerHTML=`<i>${icon}</i><span>${esc(label)}</span>`;b.addEventListener('click',fn);return b};
  const dock=document.createElement('nav');dock.className='mca-dock';dock.setAttribute('aria-label','MY CLOUD AI quick controls');const reopen=document.createElement('button');reopen.className='mca-reopen';reopen.textContent='☰';reopen.title='Open controls';document.body.append(dock,reopen);
  const go=url=>{if(url)location.href=url};
- dock.append(button('⌂','Home',()=>go('index.html')),button('↥','Scroll Up',()=>window.scrollTo({top:0,behavior:cfg.animations?'smooth':'auto'})),button('↧','Scroll Down',()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:cfg.animations?'smooth':'auto'})),button('▦','All Apps',apps),button('◉','Assistant',assistant),button('⚙','Settings',settings),button('←','Back',()=>history.length>1?history.back():go('index.html')),button('×','Hide',()=>{dock.style.display='none';reopen.classList.add('show')}));reopen.addEventListener('click',()=>{dock.style.display='flex';reopen.classList.remove('show')});
- function apps(){const o=overlay(`<section class="mca-panel" role="dialog" aria-modal="true"><div class="mca-head"><div><h2>MY CLOUD AI Apps</h2><div class="mca-sub">Website के सभी उपलब्ध pages</div></div><button class="mca-close">✕</button></div><div class="mca-appgrid">${pages.map(p=>`<a class="mca-app" href="${p[1]}"><b>${p[2]}</b><small>${esc(p[0])}</small></a>`).join('')}</div></section>`);$('.mca-close',o).onclick=()=>o.remove()}
- // Website-only knowledge: visible current page text + known page/tool directory. Never invent unsupported capabilities.
- const guide=[['chat','AI Chat Studio में उपलब्ध Chat पेज से बातचीत करें। पेज पर दिए गए मॉडल/इनपुट विकल्पों के अनुसार सवाल भेजें।'],['image','AI Image Studio खोलें। वहाँ उपलब्ध prompt और generate controls का उपयोग करें। उपलब्धता आपके configured service पर निर्भर है।'],['video','AI Video Studio में उपलब्ध video generation विकल्प देखें। यदि सेवा या model error दे, तो status/error message पढ़ें; हर browser में generation उपलब्ध होना जरूरी नहीं।'],['voice','AI Voice Studio में Text-to-Speech, Speech Recognition और audio tools पेज पर उपलब्ध controls के अनुसार उपयोग करें। आवाज़ों की उपलब्धता आपके browser/device पर निर्भर है।'],['file','My All Files में अपनी उपलब्ध cloud files देखें। Cloud storage के लिए login और सही Supabase configuration आवश्यक हो सकती है।'],['workspace','AI Workspace में उपलब्ध workspace tools और panels का उपयोग करें।'],['coding','AI Coding Studio code लिखने/समझने के लिए है; पेज पर उपलब्ध controls ही supported हैं।'],['prompt','AI Prompt Studio में prompt तैयार करें और उपलब्ध save/download विकल्प इस्तेमाल करें।'],['setting','Floating ⚙ Settings से theme, colour, brightness, font, contrast, navigation, animations, touch effects और assistant voice बदलें।'],['scroll','Floating ↥ से ऊपर और ↧ से नीचे जाएँ। ← से पिछले page पर लौटें। ▦ से apps खोलें।'],['login','Private cloud features के लिए Login/Signup page पर जाएँ। Cloud access project configuration और account permissions पर निर्भर करता है।'],['help','Help page और MY-CLOUD-AI-MANUAL में उपलब्ध निर्देश देखें।']];
- function answer(q){const question=q.toLowerCase();const match=guide.find(x=>x[0].split('|').some(k=>question.includes(k))||question.includes(x[0]));if(match)return match[1];const body=(document.body.innerText||'').replace(/\s+/g,' ').slice(0,6500);const terms=question.split(/\s+/).filter(w=>w.length>3);const relevant=terms.length?body.split(/(?<=[.!?।])\s+/).filter(s=>terms.some(t=>s.toLowerCase().includes(t))).slice(0,4):[];if(relevant.length)return 'इस पेज पर मिली जानकारी के अनुसार:\n'+relevant.join('\n');const page=pages.find(p=>p[1]===pageNow);return `मैं MY CLOUD AI का Website Guide हूँ। अभी आप ${page?page[0]:'इस page'} पर हैं। मैं वेबसाइट के Tools, Pages, Features और Settings के बारे में मदद कर सकता हूँ। कृपया किसी खास Tool या सुविधा का नाम पूछें। अगर जानकारी इस वेबसाइट में उपलब्ध नहीं है, तो मैं अनुमान नहीं लगाऊँगा।`}
- function assistant(){const o=overlay(`<section class="mca-panel" role="dialog" aria-modal="true" aria-label="MY CLOUD AI Assistant"><div class="mca-head"><div><h2>✨ MY CLOUD AI Assistant</h2><div class="mca-sub">पूरी वेबसाइट का Guide • Hindi / English / Hinglish</div></div><button class="mca-close">✕</button></div><div class="mca-chatlog" id="mca-log"><div class="mca-msg bot">नमस्ते! मैं MY CLOUD AI का Website Assistant हूँ। Tools, Pages, Features, Buttons और Settings के बारे में पूछें। मैं केवल वेबसाइट से जुड़ी जानकारी दूँगा।</div></div><div class="mca-chatrow"><input id="mca-question" type="text" maxlength="600" placeholder="अपना सवाल लिखें…"><button class="mca-action" id="mca-send">Send</button></div><div class="mca-actions"><button class="mca-action alt" id="mca-mic">🎙️ बोलकर पूछें</button><button class="mca-action alt" id="mca-stop">■ Stop Voice</button></div><div class="mca-small">Voice features आपके browser की Speech Recognition और Speech Synthesis support पर निर्भर हैं। यह site guide है, बाहरी Google Assistant या AI server नहीं।</div></section>`);
- const log=$('#mca-log',o),inp=$('#mca-question',o);$('.mca-close',o).onclick=()=>{if(window.speechSynthesis) speechSynthesis.cancel();o.remove()};const add=(t,who)=>{const d=document.createElement('div');d.className='mca-msg '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight};const send=()=>{const q=inp.value.trim();if(!q)r
-eturn;
-inp.value='';
-add(q,'user');
-const a=answer(q);
-add(a,'bot');
-if(cfg.voice&&window.speechSynthesis){
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(a);
- u.lang=/[\u0900-\u097F]/.test(a)||cfg.lang==='hi-IN'?'hi-IN':cfg.lang;
- u.rate=cfg.rate;
- const vs=speechSynthesis.getVoices();
- const v=vs.find(x=>x.lang.toLowerCase().startsWith(u.lang.toLowerCase().slice(0,2)));
- if(v)u.voice=v;
- speechSynthesis.speak(u);
-}
-};
-$('#mca-send',o).onclick=send;
-inp.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-$('#mca-stop',o).onclick=()=>{if(window.speechSynthesis)speechSynthesis.cancel()};
-$('#mca-mic',o).onclick=()=>{
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){
-  add('इस browser में Voice Input उपलब्ध नहीं है। कृपया सवाल टाइप करें।','bot');
-  return;
- }
- const rec=new SR();
- rec.lang=cfg.lang;
- rec.interimResults=false;
- rec.maxAlternatives=1;
- $('#mca-mic',o).disabled=true;
- rec.onresult=e=>{
-  inp.value=e.results[0][0].transcript;
-  send();
- };
- rec.onerror=e=>add('Voice Input समस्या: '+e.error+'. सवाल टाइप करके पूछ सकते हैं।','bot');
- rec.onend=()=>$('#mca-mic',o).disabled=false;
- rec.start();
-};
-setTimeout(()=>inp.focus(),100);
-}
-// keyboard Escape closes the topmost overlay
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){
-  const o=$('.mca-overlay');
-  if(o)o.remove();
- }
-});
-// simple page transition for same-site navigation
-document.addEventListener('click',e=>{
- const a=e.target.closest('a[href]');
- if(!a||!cfg.animations||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
- const u=new URL(a.href,location.href);
- if(u.origin!==location.origin||u.hash||a.target==='_blank'||a.hasAttribute('download'))return;
- document.body.style.transition='opacity .16s ease';
- document.body.style.opacity='.72';
-},true);
-apply();
-window.MYCloudSettings={
- open:settings,
- setTheme:t=>{cfg.theme=t;apply()},
- setTextScale:v=>{cfg.font=+v;apply()},
- getSettings:()=>({...cfg}),
- reset:()=>{cfg={...defaults};apply()}
-};
-document.addEventListener('mycloud:open-settings',settings);
+ dock.append(button('⌂','Home',()=>go('index.html')),button('↥','Scroll Up',()=>window.scrollTo({top:0,behavior:cfg.animations?'smooth':'auto'})),button('↧','Scroll Down',()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:cfg.animations?'smooth':'auto'})),button('▦','All Apps',apps),button('◉','Assistant',assistant),button('⚙','Settings',settings),button('←','Back',()=>history.leng
+  // Complete remaining initialization and safety checks
+  function startApp(){
+    try{
+      apply();
+
+      // Ensure navigation dock is visible and correctly positioned
+      dock.style.display='flex';
+      reopen.classList.remove('show');
+
+      // Close overlay when Escape is pressed
+      document.addEventListener('keydown',e=>{
+        if(e.key==='Escape'){
+          const active=$('.mca-overlay');
+          if(active) active.remove();
+        }
+      });
+
+      // Prevent duplicate initialization
+      window.MYCloudSettings={
+        open:settings,
+        openAssistant:assistant,
+        openApps:apps,
+        setTheme:t=>{
+          if(!['system','light','dark'].includes(t))return;
+          cfg.theme=t;
+          apply();
+        },
+        setTextScale:v=>{
+          cfg.font=Math.min(125,Math.max(85,Number(v)||100));
+          apply();
+        },
+        getSettings:()=>({...cfg}),
+        reset:()=>{
+          cfg={...defaults};
+          apply();
+          toast('Default settings लागू हो गईं।');
+        }
+      };
+
+      document.dispatchEvent(new CustomEvent('mycloud:ready'));
+    }catch(error){
+      console.error('MY CLOUD AI initialization error:',error);
+      toast('कुछ सुविधाएँ शुरू नहीं हो सकीं। Page refresh करें।');
+    }
+  }
+
+  startApp();
+
 })();
