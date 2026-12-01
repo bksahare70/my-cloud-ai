@@ -12,7 +12,7 @@
   const defaults = {
     theme: 'system', accent: '#5b7cfa', brightness: 100, font: 100,
     contrast: 1, animations: true, touch: true, dock: 'right',
-    dockSize: 48, lang: 'hi-IN', clock: true, intro: true, assistantVoice: true
+    dockSize: 54, lang: 'hi-IN', clock: true, intro: true
   };
   let cfg = {...defaults};
   try { cfg = {...cfg, ...JSON.parse(localStorage.getItem('mca-pro-settings') || '{}')}; } catch (_) {}
@@ -31,14 +31,9 @@
   style.textContent = `
   :root{--mca-accent:${cfg.accent};--mca-bright:${cfg.brightness}%;--mca-font:${cfg.font}%;--mca-contrast:${cfg.contrast};--mca-dock-size:${cfg.dockSize}px}
   html{font-size:calc(100% * var(--mca-font,100)/100)}
-  body{transition:background-color .35s,color .35s,filter .35s;background-color:transparent!important;isolation:isolate}
-  html{background:#091329}
-  #mca-bg{position:fixed;inset:-18%;z-index:-1;pointer-events:none;overflow:hidden;opacity:.82;background:radial-gradient(ellipse at 18% 22%,#2764c455 0,transparent 38%),radial-gradient(ellipse at 82% 68%,#7536b855 0,transparent 40%),radial-gradient(ellipse at 50% 100%,#087f9a33 0,transparent 45%),linear-gradient(135deg,#071126,#101c3a 48%,#090f25);background-size:160% 160%;animation:mca-bg-drift 22s ease-in-out infinite alternate}
-  #mca-bg:before,#mca-bg:after{content:'';position:absolute;inset:-20%;border-radius:50%;filter:blur(55px);opacity:.42;background:conic-gradient(from 0deg,transparent,#6e9dff55,transparent,#b46aff44,transparent);animation:mca-bg-orbit 34s linear infinite}
-  #mca-bg:after{inset:15% -15%;opacity:.25;animation-duration:46s;animation-direction:reverse}
-  @keyframes mca-bg-drift{0%{background-position:0% 20%;transform:scale(1)}100%{background-position:100% 80%;transform:scale(1.08)}}
-  @keyframes mca-bg-orbit{to{transform:rotate(360deg)}}
-  body.mca-no-bg #mca-bg{animation:none;opacity:.18}
+  body{transition:background-color .35s,color .35s,filter .35s;background-size:220% 220%;background-image:radial-gradient(ellipse at 12% 18%,rgba(70,120,255,.16),transparent 38%),radial-gradient(ellipse at 88% 76%,rgba(0,210,190,.11),transparent 40%),linear-gradient(135deg,#f3f6fc,#e8efff,#f7f9ff);animation:mca-bg-drift 28s ease-in-out infinite alternate;background-attachment:fixed}
+  @keyframes mca-bg-drift{0%{background-position:0% 0%}50%{background-position:100% 45%}100%{background-position:25% 100%}}
+  body.mca-dark{background-image:radial-gradient(ellipse at 12% 18%,rgba(70,120,255,.22),transparent 38%),radial-gradient(ellipse at 88% 76%,rgba(0,210,190,.13),transparent 40%),linear-gradient(135deg,#080e20,#101b35,#080e20)!important}
   body.mca-dark{background:#0b1020!important;color:#eef2ff!important;color-scheme:dark}
   body.mca-light{color-scheme:light}
   html.mca-filter{filter:brightness(var(--mca-bright,100%)) contrast(var(--mca-contrast,1))}
@@ -49,16 +44,12 @@
   @keyframes mca-enter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
   @keyframes mca-pop{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
   body.mca-animate main,body.mca-animate .container,body.mca-animate .app-container{animation:mca-enter .45s ease both}
-  .mca-dock{position:fixed;z-index:99990;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;padding:9px;border:1px solid #ffffff30;border-radius:24px;background:rgba(13,20,42,.9);backdrop-filter:blur(16px);box-shadow:0 12px 40px #0005;max-height:82vh;overflow:auto}
-  .mca-dock.left{right:auto;left:12px}
-  .mca-dock.top{top:8px;bottom:auto;transform:none}
-  .mca-dock.bottom{top:auto;bottom:8px;left:50%;right:auto;transform:translateX(-50%);flex-direction:row;max-width:calc(100vw - 16px);max-height:none;overflow-x:auto;overflow-y:hidden}
-  .mca-dock.top.horizontal{left:50%;right:auto;transform:translateX(-50%);flex-direction:row;max-width:calc(100vw - 16px);max-height:none;overflow-x:auto;overflow-y:hidden}
-  .mca-dock.bottom button,.mca-dock.top.horizontal button{flex:0 0 auto}
-  .mca-dock button,.mca-reopen{width:var(--mca-dock-size,54px);height:var(--mca-dock-size,54px);min-width:44px;border:1px solid #ffffff26;border-radius:17px;background:linear-gradient(145deg,#344d83,#141e3d);color:white;font-size:21px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:transform .18s,box-shadow .2s;position:relative}
-  .mca-dock button:active{transform:scale(.88)}.mca-dock button span{font-size:9px;line-height:1.1;position:absolute;bottom:3px;opacity:.9}.mca-dock button i{font-style:normal;transform:translateY(-4px)}
+  body.mca-no-motion{animation:none!important;background-image:none!important}
+  .mca-dock{position:fixed;z-index:99990;left:var(--mca-nav-x,auto);right:var(--mca-nav-r,12px);top:var(--mca-nav-y,50%);transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;padding:7px;border:1px solid #ffffff30;border-radius:19px;background:rgba(13,20,42,.88);backdrop-filter:blur(18px);box-shadow:0 12px 40px #0005;max-height:78vh;overflow:auto}
+  .mca-dock button,.mca-reopen{width:42px;height:42px;min-width:42px;border:1px solid #ffffff26;border-radius:13px;background:linear-gradient(145deg,#344d83,#141e3d);color:white;font-size:18px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:transform .18s,box-shadow .2s;position:relative}
+  .mca-dock button:active{transform:scale(.92)}.mca-dock button span{font-size:8px;line-height:1.05;position:absolute;bottom:2px;opacity:.9}.mca-dock button i{font-style:normal;transform:translateY(-4px)}
   .mca-clock{position:fixed;z-index:99980;top:10px;right:12px;padding:7px 12px;border-radius:14px;background:#101a36e8;color:#fff;font:600 13px system-ui;backdrop-filter:blur(12px);pointer-events:none}
-  .mca-reopen{position:fixed;z-index:99991;right:10px;top:50%;transform:translateY(-50%);display:none;background:#263e82}.mca-reopen.left{right:auto;left:10px}.mca-reopen.top.horizontal{top:8px;left:50%;right:auto;transform:translateX(-50%)}.mca-reopen.bottom{top:auto;bottom:8px;left:50%;right:auto;transform:translateX(-50%)}.mca-reopen.show{display:grid;animation:mca-pop .25s ease}
+  .mca-reopen{position:fixed;z-index:99995;right:12px;top:50%;transform:none;display:grid;background:#263e82;border-radius:50%;width:48px;height:48px;font-size:22px;box-shadow:0 8px 28px #0006;touch-action:none;user-select:none}.mca-reopen.show{display:grid;animation:mca-pop .25s ease}.mca-dock[hidden]{display:none!important}
   .mca-overlay{position:fixed;inset:0;z-index:100000;background:#050914c7;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:14px;animation:mca-pop .2s ease}
   .mca-panel{width:min(680px,100%);max-height:90dvh;overflow:auto;background:#101a32;color:#f5f7ff;border:1px solid #ffffff26;border-radius:25px;padding:18px;box-shadow:0 24px 80px #0009;font:14px system-ui}
   .mca-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.mca-panel h2{font-size:21px;margin:0 0 5px}.mca-sub{color:#bac7e8;font-size:12px;margin-bottom:15px}.mca-close{border:0;border-radius:12px;background:#ffffff20;color:white;padding:9px 13px;font-size:18px;cursor:pointer}
@@ -88,8 +79,8 @@
   @keyframes mca-welcome-in{0%{opacity:0;transform:translateY(22px) scale(.92);filter:blur(12px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes mca-title-shine{to{background-position:220% center}}
   .mca-splash.mca-splash-exit{animation:mca-splash-out .75s ease forwards}@keyframes mca-splash-out{to{opacity:0;visibility:hidden;pointer-events:none}}
   @media(max-width:560px){.mca-dock{right:6px;padding:6px;gap:6px}.mca-dock.left{left:6px}.mca-dock button{width:46px;height:46px;border-radius:15px;font-size:18px}.mca-grid{grid-template-columns:1fr}.mca-clock{top:6px;right:7px;font-size:11px}.mca-panel{padding:14px;border-radius:20px}.mca-appgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media(max-width:560px){.mca-dock{right:6px;padding:5px;gap:5px}.mca-dock.left{left:6px}.mca-dock button{width:44px;height:44px;border-radius:13px;font-size:17px}.mca-dock.bottom button,.mca-dock.top.horizontal button{width:43px;height:43px}.mca-grid{grid-template-columns:1fr}.mca-clock{top:6px;right:7px;font-size:11px}.mca-panel{padding:14px;border-radius:20px}.mca-appgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media(prefers-reduced-motion:reduce){#mca-bg,.mca-fan,.mca-fan-rotor,.mca-air,.mca-welcome,.mca-welcome strong,.mca-splash:before{animation:none!important}.mca-fan{opacity:0}.mca-welcome{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){body{animation:none!important}.mca-fan,.mca-fan-rotor,.mca-air,.mca-welcome,.mca-welcome strong,.mca-splash:before{animation:none!important}.mca-fan{opacity:0}.mca-welcome{opacity:1;transform:none}}
+  @media(max-width:600px){.mca-dock{gap:5px;padding:6px}.mca-dock button{width:39px;height:39px;min-width:39px}.mca-reopen{width:46px;height:46px}}
   `;
   document.head.appendChild(style);
 
@@ -107,12 +98,12 @@
     root.style.setProperty('--mca-font', cfg.font + '%');
     root.style.setProperty('--mca-contrast', cfg.contrast);
     root.style.setProperty('--mca-dock-size', cfg.dockSize + 'px');
-    document.body.classList.toggle('mca-no-bg', !cfg.animations);
-    document.querySelectorAll('.mca-dock,.mca-reopen').forEach(el => { el.classList.remove('left','top','bottom','horizontal'); if (cfg.dock === 'left') el.classList.add('left'); if (cfg.dock === 'top') el.classList.add('top','horizontal'); if (cfg.dock === 'bottom') el.classList.add('bottom'); });
     root.classList.add('mca-filter');
     document.body.classList.toggle('mca-dark', cfg.theme === 'dark' || (cfg.theme === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches));
     document.body.classList.toggle('mca-light', cfg.theme === 'light');
     document.body.classList.toggle('mca-animate', !!cfg.animations);
+    document.body.classList.toggle('mca-no-motion', !cfg.animations);
+    document.querySelectorAll('.mca-dock,.mca-reopen').forEach(el => el.classList.toggle('left', cfg.dock === 'left'));
     if (clockEl) clockEl.hidden = !cfg.clock;
     saveCfg();
   };
@@ -163,7 +154,7 @@
       <div class="mca-field"><label for="m-bright">Brightness <output id="m-bright-v"></output></label><input id="m-bright" type="range" min="70" max="120"></div>
       <div class="mca-field"><label for="m-font">Font Size <output id="m-font-v"></output></label><input id="m-font" type="range" min="85" max="125"></div>
       <div class="mca-field"><label for="m-contrast">Text Contrast</label><select id="m-contrast"><option value="1">Normal</option><option value="1.12">High</option><option value="1.25">Extra High</option></select></div>
-      <div class="mca-field"><label for="m-dock">Navigation Position</label><select id="m-dock"><option value="right">Right side</option><option value="left">Left side</option><option value="top">Top bar</option><option value="bottom">Bottom bar</option></select></div>
+      <div class="mca-field"><label for="m-dock">Navigation Position</label><select id="m-dock"><option value="right">Right</option><option value="left">Left</option></select></div>
       <div class="mca-field"><label for="m-size">Floating Button Size</label><input id="m-size" type="range" min="44" max="64"></div>
       <div class="mca-field"><label for="m-lang">Clock Language</label><select id="m-lang"><option value="hi-IN">Hindi</option><option value="en-IN">English (India)</option><option value="en-US">English (US)</option></select></div>
       <div class="mca-field"><label for="m-anim">Animations</label><select id="m-anim"><option value="on">ON</option><option value="off">OFF</option></select></div>
@@ -172,7 +163,7 @@
       <div class="mca-field"><label for="m-intro">Welcome Intro</label><select id="m-intro"><option value="on">Show once per tab</option><option value="off">Off</option></select></div>
       </div>
       <div class="mca-actions"><button type="button" class="mca-action" id="m-save">Save Settings</button><button type="button" class="mca-action alt" id="m-reset">Reset Defaults</button></div>
-      <div class="mca-small">Save दबाने पर सेटिंग इसी browser/device में सेव होगी। Navigation को स्क्रीन के किनारे या ऊपर/नीचे रखें। Animations बंद करने पर background motion भी रुक जाएगा।</div>
+      <div class="mca-small">Save दबाने पर सेटिंग इसी browser/device में सेव होगी। Voice assistant controls हटा दिए गए हैं।</div>
     </section>`);
     const q = id => $('#' + id, o);
     q('m-theme').value = cfg.theme; q('m-accent').value = cfg.accent; q('m-bright').value = cfg.brightness;
@@ -240,39 +231,25 @@ const answerQuestion = question => {
 };
 
 const assistant = () => {
-  const o = overlay(`<section class="mca-panel" role="dialog" aria-modal="true" aria-label="MY CLOUD AI Website Assistant"><div class="mca-head"><div><h2>◉ MY CLOUD AI Assistant</h2><div class="mca-sub">पूरी वेबसाइट की मदद · Text + Voice</div></div><button type="button" class="mca-close" data-close>✕</button></div><div class="mca-chatlog" id="mca-chatlog"><div class="mca-msg bot">नमस्ते! मैं MY CLOUD AI वेबसाइट के tools, pages, settings और उपलब्ध सुविधाओं के बारे में मदद कर सकता हूँ। आप लिखकर पूछें या Mic दबाकर बोलें।</div></div><form class="mca-chatrow" id="mca-chatform"><input id="mca-question" type="text" autocomplete="off" placeholder="अपना सवाल लिखें..." aria-label="अपना सवाल लिखें" required><button class="mca-action" type="submit" id="mca-send">Send</button></form><div class="mca-voice-tools"><button type="button" class="mca-action alt" id="mca-mic">🎙️ बोलकर पूछें</button><button type="button" class="mca-action alt" id="mca-speak">🔊 आवाज़ चालू</button><button type="button" class="mca-action alt" id="mca-stop">■ आवाज़ रोकें</button></div><div class="mca-small" id="mca-voice-status">Voice सुविधा आपके Android/browser में Speech Recognition और Speech Synthesis support पर निर्भर है। कोई paid API या API key नहीं चाहिए।</div></section>`);
+  const o = overlay(`<section class="mca-panel" role="dialog" aria-modal="true" aria-label="MY CLOUD AI Website Assistant"><div class="mca-head"><div><h2>◉ MY CLOUD AI Assistant</h2><div class="mca-sub">Website guide · केवल हिंदी / English text replies</div></div><button type="button" class="mca-close" data-close>✕</button></div><div class="mca-chatlog" id="mca-chatlog"><div class="mca-msg bot">नमस्ते! मैं MY CLOUD AI वेबसाइट के tools, pages, settings और उपलब्ध सुविधाओं के बारे में मदद कर सकता हूँ। अपना सवाल लिखें।</div></div><form class="mca-chatrow" id="mca-chatform"><input id="mca-question" type="text" autocomplete="off" placeholder="अपना सवाल लिखें..." aria-label="अपना सवाल लिखें" required><button class="mca-action" type="submit" id="mca-send">Send</button><button class="mca-action alt" type="button" id="mca-mic" aria-label="बोलकर पूछें">🎙️</button></form><div class="mca-actions"><button class="mca-action alt" type="button" id="mca-stop-voice">🔇 आवाज़ रोकें</button></div><div class="mca-small">बोलकर पूछने और जवाब सुनने के लिए आपके ब्राउज़र की Speech सुविधाओं का उपयोग होगा।</section>`);
   const log = $('#mca-chatlog', o), input = $('#mca-question', o), form = $('#mca-chatform', o), send = $('#mca-send', o);
-  const mic = $('#mca-mic', o), speakBtn = $('#mca-speak', o), stopBtn = $('#mca-stop', o), status = $('#mca-voice-status', o);
-  let lastReply = 'नमस्ते! वेबसाइट के किसी tool या button के बारे में पूछिए।';
-  let speakReplies = true;
-  let recognition = null;
+  const speak = text => { if (!('speechSynthesis' in window)) { add('इस browser में बोलकर जवाब सुनने की सुविधा उपलब्ध नहीं है।','bot'); return; } speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang=/[\u0900-\u097F]/.test(text)?'hi-IN':'en-IN'; speechSynthesis.speak(u); };
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const mic=$('#mca-mic',o);
+  if(!SR){mic.disabled=true;mic.title='इस browser में Speech Recognition उपलब्ध नहीं है';}
+  else mic.addEventListener('click',()=>{try{const r=new SR();r.lang='hi-IN';r.interimResults=false;r.onresult=e=>{input.value=e.results[0][0].transcript;input.focus();};r.onerror=()=>toast('Microphone अनुमति और browser support जाँचें।');r.start();}catch(e){toast('Microphone शुरू नहीं हो पाया।');}});
+  $('#mca-stop-voice',o).addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();});
   const add = (text, type) => { const m = document.createElement('div'); m.className = 'mca-msg ' + type; m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; };
-  const speak = text => {
-    if (!speakReplies || !('speechSynthesis' in window)) return;
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = cfg.lang || 'hi-IN'; u.rate = 0.96; u.pitch = 1; speechSynthesis.speak(u); } catch (_) { status.textContent = 'इस browser में आवाज़ चल नहीं सकी।'; }
-  };
-  const ask = value => {
+  form.addEventListener('submit', e => {
+    e.preventDefault(); e.stopPropagation();
+    const value = input.value.trim(); if (!value) { input.focus(); return; }
     add(value, 'user'); input.value = ''; send.disabled = true; send.textContent = '...';
-    const reply = answerQuestion(value); lastReply = reply;
-    setTimeout(() => { add(reply, 'bot'); send.disabled = false; send.textContent = 'Send'; input.focus(); speak(reply); }, 120);
-  };
-  form.addEventListener('submit', e => { e.preventDefault(); e.stopPropagation(); const value = input.value.trim(); if (value) ask(value); });
-  speakBtn.addEventListener('click', () => { speakReplies = !speakReplies; speakBtn.textContent = speakReplies ? '🔊 आवाज़ चालू' : '🔇 आवाज़ बंद'; if (speakReplies) speak(lastReply); else if ('speechSynthesis' in window) speechSynthesis.cancel(); });
-  stopBtn.addEventListener('click', () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); status.textContent = 'Assistant की आवाज़ रोक दी गई।'; });
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (SR) {
-    recognition = new SR(); recognition.lang = cfg.lang || 'hi-IN'; recognition.interimResults = false; recognition.maxAlternatives = 1;
-    recognition.onstart = () => { mic.textContent = '🎙️ सुन रहा हूँ…'; status.textContent = 'अब अपना सवाल बोलें।'; };
-    recognition.onresult = e => { const heard = e.results?.[0]?.[0]?.transcript || ''; if (heard) { input.value = heard; ask(heard); } };
-    recognition.onerror = e => { status.textContent = 'Mic error: ' + (e.error || 'कृपया microphone permission जाँचें।'); };
-    recognition.onend = () => { mic.textContent = '🎙️ बोलकर पूछें'; };
-    mic.addEventListener('click', () => { try { recognition.lang = cfg.lang || 'hi-IN'; recognition.start(); } catch (_) { status.textContent = 'Mic पहले से चालू है या browser ने अनुमति नहीं दी।'; } });
-  } else {
-    mic.addEventListener('click', () => { status.textContent = 'इस browser में voice input support नहीं है। Chrome में साइट खोलकर microphone permission दें।'; });
-  }
-  o.addEventListener('click', e => { if (e.target.closest('[data-close]')) { if (recognition) try { recognition.stop(); } catch (_) {} if ('speechSynthesis' in window) speechSynthesis.cancel(); o.remove(); } });
+    setTimeout(() => { const answer=answerQuestion(value); add(answer, 'bot'); speak(answer); send.disabled = false; send.textContent = 'Send'; input.focus(); }, 120);
+  });
+  o.addEventListener('click', e => { if (e.target.closest('[data-close]')) o.remove(); });
   setTimeout(() => input.focus(), 80);
 };
+
 const makeButton = (icon, label, fn) => {
   const b = document.createElement('button'); b.type = 'button'; b.title = label; b.setAttribute('aria-label', label);
   b.innerHTML = `<i>${esc(icon)}</i><span>${esc(label)}</span>`;
@@ -280,43 +257,32 @@ const makeButton = (icon, label, fn) => {
   return b;
 };
 
-const bgLayer = document.createElement('div');
-bgLayer.id = 'mca-bg';
-bgLayer.setAttribute('aria-hidden','true');
-document.body.prepend(bgLayer);
-
 const dock = document.createElement('nav');
 dock.className = 'mca-dock';
+dock.hidden = true;
 dock.setAttribute('aria-label','MY CLOUD AI quick controls');
 const reopen = document.createElement('button');
-reopen.type = 'button';
-reopen.className = 'mca-reopen';
-reopen.textContent = '☰';
-reopen.title = 'Open controls';
-reopen.setAttribute('aria-label','Open controls');
+reopen.type = 'button'; reopen.className = 'mca-reopen'; reopen.textContent = '☰';
+reopen.title = 'खींचकर कहीं भी रखें · टैप करके मेन्यू खोलें';
+reopen.setAttribute('aria-label','Move or open navigation');
 const go = url => { if (url) location.href = url; };
-
 dock.append(
-  makeButton('⌂','Home',() => go('index.html')),
-  makeButton('↥','Scroll Up',() => window.scrollTo({top:0,behavior:cfg.animations?'smooth':'auto'})),
-  makeButton('↧','Scroll Down',() => window.scrollTo({top:document.documentElement.scrollHeight,behavior:cfg.animations?'smooth':'auto'})),
-  makeButton('▦','All Apps',apps),
-  makeButton('◉','Assistant',assistant),
-  makeButton('⚙','Settings',settings),
-  makeButton('←','Back',() => history.length > 1 ? history.back() : go('index.html'))
+  makeButton('↑','Scroll Up',() => window.scrollTo({top:0,behavior:cfg.animations?'smooth':'auto'})),
+  makeButton('↓','Scroll Down',() => window.scrollTo({top:document.documentElement.scrollHeight,behavior:cfg.animations?'smooth':'auto'})),
+  makeButton('▦','All Apps',apps), makeButton('◉','Assistant',assistant),
+  makeButton('⚙','Settings',settings), makeButton('←','Back',() => history.length > 1 ? history.back() : go('index.html'))
 );
-
-document.body.append(dock, reopen);
-reopen.addEventListener('click', () => {
-  dock.hidden = false;
-  reopen.classList.remove('show');
-});
-
-const hideDock = makeButton('×','Hide Controls',() => {
-  dock.hidden = true;
-  reopen.classList.add('show');
-});
-dock.appendChild(hideDock);
+const savedPos=(()=>{try{return JSON.parse(localStorage.getItem('mca-nav-position')||'null')}catch(_){return null}})();
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+function setNavPos(x,y){const w=48,h=48; x=clamp(x,4,innerWidth-w-4); y=clamp(y,4,innerHeight-h-4); reopen.style.left=x+'px';reopen.style.right='auto';reopen.style.top=y+'px';dock.style.left=(x<innerWidth/2?x:x-52)+'px';dock.style.right='auto';dock.style.top=clamp(y,8,innerHeight-320)+'px';dock.style.transform='none';try{localStorage.setItem('mca-nav-position',JSON.stringify({x,y}))}catch(_){}}
+if(savedPos&&Number.isFinite(savedPos.x)&&Number.isFinite(savedPos.y))setNavPos(savedPos.x,savedPos.y);
+let drag=null, moved=false;
+reopen.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox:reopen.getBoundingClientRect().left,oy:reopen.getBoundingClientRect().top};moved=false;reopen.setPointerCapture(e.pointerId);});
+reopen.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>7)moved=true;if(moved)setNavPos(drag.ox+dx,drag.oy+dy);});
+reopen.addEventListener('pointerup',()=>{if(!moved){dock.hidden=!dock.hidden;reopen.classList.toggle('show',!dock.hidden);}drag=null;});
+reopen.addEventListener('pointercancel',()=>{drag=null;});
+document.body.append(dock,reopen);
+const hideDock=makeButton('×','Hide Menu',()=>{dock.hidden=true;reopen.classList.add('show');});dock.appendChild(hideDock);
 apply();
 })();
              
