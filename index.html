@@ -84,10 +84,10 @@ transition:.15s;box-shadow:var(--shadow)
 .fav-btn,.pin-btn{
 position:absolute;top:10px;border:1px solid var(--line);
 border-radius:9px;background:var(--bg);color:var(--ink);
-font-size:18px;width:32px;height:32px
+font-size:14px;width:26px;height:26px;display:grid;place-items:center;z-index:5;cursor:pointer;touch-action:manipulation;padding:0;line-height:1
 }
-.fav-btn{right:10px}
-.pin-btn{right:47px}
+.fav-btn{right:8px}
+.pin-btn{right:39px}
 .fav-btn.selected{color:#e5a000}
 .pin-btn.selected{color:#2563eb}
 .quick-card{
@@ -124,9 +124,9 @@ main{padding:15px 11px}
 .card{padding:11px 73px 11px 11px;min-height:115px}
 .card b{font-size:14px}
 .card small{font-size:12px}
-.fav-btn,.pin-btn{top:6px;width:29px;height:29px;font-size:16px}
-.fav-btn{right:5px}
-.pin-btn{right:38px}
+.fav-btn,.pin-btn{top:6px;width:24px;height:24px;font-size:13px}
+.fav-btn{right:6px}
+.pin-btn{right:34px}
 .welcome{padding:15px}
 .stats{gap:7px}
 .stat{padding:10px 5px}
@@ -292,8 +292,8 @@ MY CLOUD AI © 2026<br>
     }catch(e){return [];}
   }
   function write(key,value){
-    try{localStorage.setItem(key,JSON.stringify(value));}
-    catch(e){console.warn("MY CLOUD AI: dashboard data could not be saved.",e);}
+    try{localStorage.setItem(key,JSON.stringify(value));return true;}
+    catch(e){console.warn("MY CLOUD AI: dashboard data could not be saved.",e);return false;}
   }
   function readTheme(){
     try{return localStorage.getItem("mycloud-theme");}
@@ -357,12 +357,13 @@ MY CLOUD AI © 2026<br>
     const wrap=card.parentElement;
     const fav=wrap.querySelector(".fav-btn");
     const pin=wrap.querySelector(".pin-btn");
+    if(!fav||!pin)return;
     const isFav=favorites.includes(href);
     const isPinned=pinned.includes(href);
     fav.textContent=isFav?"★":"☆";
     fav.classList.toggle("selected",isFav);
     fav.setAttribute("aria-label",isFav?"Remove favorite":"Add favorite");
-    pin.textContent=isPinned?"📌":"📍";
+    pin.textContent=isPinned?"●":"⌖";
     pin.classList.toggle("selected",isPinned);
     pin.setAttribute("aria-label",isPinned?"Unpin studio":"Pin studio");
   }
@@ -430,21 +431,23 @@ MY CLOUD AI © 2026<br>
     wrap.appendChild(card);
 
     const fav=document.createElement("button");
-    fav.type="button"; fav.className="fav-btn"; fav.textContent="☆";
+    fav.type="button"; fav.className="fav-btn"; fav.textContent="☆"; fav.title="Favourite";
     fav.setAttribute("aria-label","Add favorite");
     wrap.appendChild(fav);
 
     const pin=document.createElement("button");
-    pin.type="button"; pin.className="pin-btn"; pin.textContent="📍";
+    pin.type="button"; pin.className="pin-btn"; pin.textContent="⌖"; pin.title="Pin";
     pin.setAttribute("aria-label","Pin studio");
     wrap.appendChild(pin);
 
-    fav.addEventListener("click",()=>{
+    fav.addEventListener("click",e=>{
+      e.preventDefault();e.stopPropagation();loadAccountData();
       const href=card.getAttribute("href");
       favorites=favorites.includes(href)?favorites.filter(x=>x!==href):[...favorites,href];
       saveData(); updateButtons(card); updateStats(); filterCards();
     });
-    pin.addEventListener("click",()=>{
+    pin.addEventListener("click",e=>{
+      e.preventDefault();e.stopPropagation();loadAccountData();
       const href=card.getAttribute("href");
       pinned=pinned.includes(href)?pinned.filter(x=>x!==href):[...pinned,href];
       saveData(); updateButtons(card); updateStats(); renderQuickSections(); filterCards();
