@@ -274,251 +274,224 @@ MY CLOUD AI © 2026<br>
 
 <script>
 (function(){
-"use strict";
-
-const root=document.documentElement;
-const search=document.getElementById("search");
-const empty=document.getElementById("empty");
-const count=document.getElementById("resultCount");
-const filters=[...document.querySelectorAll(".filter-btn")];
-const cards=[...document.querySelectorAll(".card[data-category]")];
-
-function readList(key){
-try{
-const v=JSON.parse(localStorage.getItem(key)||"[]");
-return Array.isArray(v)?v.filter(x=>typeof x==="string"):[];
-}catch(e){return [];}
-}
-function write(key,value){
-try{localStorage.setItem(key,JSON.stringify(value));}
-catch(e){}
-}
-function readTheme(){
-try{return localStorage.getItem("mycloud-theme");}
-catch(e){return null;}
-}
-function saveTheme(value){
-try{localStorage.setItem("mycloud-theme",value);}
-catch(e){}
-}
-
-if(readTheme()==="dark")root.dataset.theme="dark";
-
-document.getElementById("theme").addEventListener("click",()=>{
-const dark=root.dataset.theme!=="dark";
-root.dataset.theme=dark?"dark":"light";
-saveTheme(dark?"dark":"light");
-});
-
-let favorites=readList("mycloud-dashboard-favorites");
-let pinned=readList("mycloud-dashboard-pinned");
-let recent=readList("mycloud-dashboard-recent");
-let activeFilter="all";
-
-const validHrefs=cards.map(c=>c.getAttribute("href"));
-favorites=favorites.filter(x=>validHrefs.includes(x));
-pinned=pinned.filter(x=>validHrefs.includes(x));
-recent=recent.filter(x=>validHrefs.includes(x));
-
-function saveData(){
-write("mycloud-dashboard-favorites",favorites);
-write("mycloud-dashboard-pinned",pinned);
-write("mycloud-dashboard-recent",recent);
-}
-
-function cardInfo(href){
-const card=cards.find(c=>c.getAttribute("href")===href);
-if(!card)return null;
-return{
-href,
-title:card.querySelector("b")?.textContent||href,
-description:card.querySelector("small")?.textContent||"",
-emoji:card.querySelector(".emoji")?.textContent||"✨"
-};
-}
-
-function updateStats(){
-document.getElementById("totalCount").textContent=cards.length;
-document.getElementById("favoriteCount").textContent=favorites.length;
-document.getElementById("pinnedCount").textContent=pinned.length;
-}
-
-function updateButtons(card){
-const href=card.getAttribute("href");
-const wrap=card.parentElement;
-const fav=wrap.querySelector(".fav-btn");
-const pin=wrap.querySelector(".pin-btn");
-const isFav=favorites.includes(href);
-const isPinned=pinned.includes(href);
-fav.textContent=isFav?"★":"☆";
-fav.classList.toggle("selected",isFav);
-fav.setAttribute("aria-label",isFav?"Remove favorite":"Add favorite");
-pin.textContent=isPinned?"📌":"📍";
-pin.classList.toggle("selected",isPinned);
-pin.setAttribute("aria-label",isPinned?"Unpin studio":"Pin studio");
-}
-
-function recordRecent(href){
-recent=recent.filter(x=>x!==href);
-recent.unshift(href);
-recent=recent.slice(0,8);
-saveData();
-renderQuickSections();
-}
-
-function renderQuickSections(){
-const recentGrid=document.getElementById("recentGrid");
-const pinnedGrid=document.getElementById("pinnedGrid");
-recentGrid.replaceChildren();
-pinnedGrid.replaceChildren();
-
-function addQuick(grid,href){
-const info=cardInfo(href);
-if(!info)return;
-const a=document.createElement("a");
-a.className="quick-card";
-a.href=info.href;
-const b=document.createElement("b");
-b.textContent=info.emoji+" "+info.title;
-const small=document.createElement("small");
-small.textContent=info.description;
-a.append(b,small);
-a.addEventListener("click",()=>recordRecent(href));
-grid.appendChild(a);
-}
-recent.forEach(href=>addQuick(recentGrid,href));
-pinned.forEach(href=>addQuick(pinnedGrid,href));
-
-document.getElementById("recentSection").hidden=recent.length===0;
-document.getElementById("pinnedSection").hidden=pinned.length===0;
-}
-
-function filterCards(){
-const q=search.value.toLowerCase().trim();
-let shown=0;
-
-cards.forEach(card=>{
-const href=card.getAttribute("href");
-const text=(card.dataset.search+" "+card.innerText).toLowerCase();
-const categoryMatch=
-activeFilter==="all"||
-(activeFilter==="favorites"&&favorites.includes(href))||
-(activeFilter==="pinned"&&pinned.includes(href))||
-card.dataset.category===activeFilter;
-const visible=categoryMatch&&text.includes(q);
-card.parentElement.hidden=!visible;
-if(visible)shown++;
-});
-
-empty.style.display=shown===0?"block":"none";
-count.textContent="दिखाए जा रहे हैं: "+shown+" | Favorites: "+favorites.length+" | Pinned: "+pinned.length;
-}
-
-cards.forEach(card=>{
-const wrap=document.createElement("div");
-wrap.className="card-wrap";
-card.parentNode.insertBefore(wrap,card);
-wrap.appendChild(card);
-
-const fav=document.createElement("button");
-fav.type="button";
-fav.className="fav-btn";
-fav.textContent="☆";
-wrap.appendChild(fav);
-
-const pin=document.createElement("button");
-pin.type="button";
-pin.className="pin-btn";
-pin.textContent="📍";
-wrap.appendChild(pin);
-
-fav.addEventListener("click",()=>{
-const href=card.getAttribute("href");
-favorites=favorites.includes(href)?
-favorites.filter(x=>x!==href):[...favorites,href];
-saveData();
-updateButtons(card);
-updateStats();
-filterCards();
-});
-
-pin.addEventListener("click",()=>{
-const href=card.getAttribute("href");
-pinned=pinned.includes(href)?
-pinned.filter(x=>x!==href):[...pinned,href];
-saveData();
-updateButtons(card);
-updateStats();
-renderQuickSections();
-filterCards();
-});
-
-card.addEventListener("click",()=>{
-recordRecent(card.getAttribute("href"));
-});
-
-updateButtons(card);
-});
-
-filters.forEach(btn=>{
-btn.addEventListener("click",()=>{
-activeFilter=btn.dataset.filter;
-filters.forEach(b=>b.classList.toggle("active",b===btn));
-filterCards();
-});
-});
-
-search.addEventListener("input",filterCards);
-
-document.getElementById("clearSearch").addEventListener("click",()=>{
-search.value="";
-activeFilter="all";
-filters.forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));
-filterCards();
-search.focus();
-});
-
-document.getElementById("clearRecent").addEventListener("click",()=>{
-if(confirm("क्या आप Recently Opened की पूरी हिस्ट्री हटाना चाहते हैं?")){
-recent=[];
-saveData();
-renderQuickSections();
-}
-});
-
-saveData();
-renderQuickSections();
-updateStats();
-filterCards();
-})();
-</script>
-
-<script>
-(function(){
   "use strict";
-  const panel=document.createElement("section");
-  panel.style.cssText="margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel)";
-  panel.innerHTML=`
-    <h2>📁 My All Files — Shared Storage</h2>
-    <p>Chat, Image, Video, Voice और Workspace की फाइलों के लिए एक जगह।</p>
-    <p id="myCloudStorageStatus" role="status" aria-live="polite">Cloud कनेक्शन जाँच रहे हैं...</p>
-    <p><a href="My-Files.html">📁 My All Files</a> | <a href="Login.html">🔐 Login</a> | <a href="AI-Workspace.html">🧠 Workspace</a></p>`;
-  const welcome=document.querySelector(".welcome");
-  if(welcome)welcome.insertAdjacentElement("afterend",panel);
-  function updateCloudStatus(){
-    const status=document.getElementById("myCloudStorageStatus");
-    if(!status)return;
-    const cloud=window.MY_CLOUD;
-    if(!cloud||!cloud.ready){status.textContent="Cloud setup उपलब्ध नहीं है। config.js और Cloud connection जाँचें।";return;}
-    status.textContent=cloud.user?"✓ Cloud connected — आप Login हैं।":"Login required — Private Storage इस्तेमाल करने के लिए Login करें।";
+
+  const root=document.documentElement;
+  const search=document.getElementById("search");
+  const empty=document.getElementById("empty");
+  const count=document.getElementById("resultCount");
+  const filters=[...document.querySelectorAll(".filter-btn")];
+  const cards=[...document.querySelectorAll(".card[data-category]")];
+  const validHrefs=cards.map(c=>c.getAttribute("href"));
+  let favorites=[], pinned=[], recent=[], activeFilter="all", activeScope=null;
+
+  function readList(key){
+    try{
+      const v=JSON.parse(localStorage.getItem(key)||"[]");
+      return Array.isArray(v)?v.filter(x=>typeof x==="string"):[];
+    }catch(e){return [];}
   }
-  document.addEventListener("mycloud-ready",updateCloudStatus);
-  document.addEventListener("mycloud-auth-change",updateCloudStatus);
-  document.addEventListener("DOMContentLoaded",updateCloudStatus);
-  window.addEventListener("focus",updateCloudStatus);
-  window.setTimeout(updateCloudStatus,1500);
+  function write(key,value){
+    try{localStorage.setItem(key,JSON.stringify(value));}
+    catch(e){console.warn("MY CLOUD AI: dashboard data could not be saved.",e);}
+  }
+  function readTheme(){
+    try{return localStorage.getItem("mycloud-theme");}
+    catch(e){return null;}
+  }
+  function saveTheme(value){
+    try{localStorage.setItem("mycloud-theme",value);}
+    catch(e){}
+  }
+
+  // Personal dashboard data is namespaced by the authenticated Supabase user.
+  // Guest data has its own namespace and is never copied into an account.
+  function getAccountScope(){
+    const user=window.MY_CLOUD && window.MY_CLOUD.user;
+    const id=user && user.id ? String(user.id).trim() : "";
+    return id ? "user:"+encodeURIComponent(id) : "guest";
+  }
+  function storageKey(kind){
+    return "mycloud-dashboard-"+kind+":v2:"+activeScope;
+  }
+  function saveData(){
+    if(!activeScope)return;
+    write(storageKey("favorites"),favorites);
+    write(storageKey("pinned"),pinned);
+    write(storageKey("recent"),recent);
+  }
+  function loadAccountData(){
+    const nextScope=getAccountScope();
+    if(activeScope===nextScope)return;
+    activeScope=nextScope;
+    favorites=readList(storageKey("favorites")).filter(x=>validHrefs.includes(x));
+    pinned=readList(storageKey("pinned")).filter(x=>validHrefs.includes(x));
+    recent=readList(storageKey("recent")).filter(x=>validHrefs.includes(x)).slice(0,8);
+    updateAll();
+  }
+
+  if(readTheme()==="dark")root.dataset.theme="dark";
+  document.getElementById("theme").addEventListener("click",()=>{
+    const dark=root.dataset.theme!=="dark";
+    root.dataset.theme=dark?"dark":"light";
+    saveTheme(dark?"dark":"light");
+  });
+
+  function cardInfo(href){
+    const card=cards.find(c=>c.getAttribute("href")===href);
+    if(!card)return null;
+    return{
+      href,
+      title:card.querySelector("b")?.textContent||href,
+      description:card.querySelector("small")?.textContent||"",
+      emoji:card.querySelector(".emoji")?.textContent||"✨"
+    };
+  }
+  function updateStats(){
+    document.getElementById("totalCount").textContent=cards.length;
+    document.getElementById("favoriteCount").textContent=favorites.length;
+    document.getElementById("pinnedCount").textContent=pinned.length;
+  }
+  function updateButtons(card){
+    const href=card.getAttribute("href");
+    const wrap=card.parentElement;
+    const fav=wrap.querySelector(".fav-btn");
+    const pin=wrap.querySelector(".pin-btn");
+    const isFav=favorites.includes(href);
+    const isPinned=pinned.includes(href);
+    fav.textContent=isFav?"★":"☆";
+    fav.classList.toggle("selected",isFav);
+    fav.setAttribute("aria-label",isFav?"Remove favorite":"Add favorite");
+    pin.textContent=isPinned?"📌":"📍";
+    pin.classList.toggle("selected",isPinned);
+    pin.setAttribute("aria-label",isPinned?"Unpin studio":"Pin studio");
+  }
+  function recordRecent(href){
+    if(!activeScope)return;
+    recent=recent.filter(x=>x!==href);
+    recent.unshift(href);
+    recent=recent.slice(0,8);
+    saveData();
+    renderQuickSections();
+  }
+  function renderQuickSections(){
+    const recentGrid=document.getElementById("recentGrid");
+    const pinnedGrid=document.getElementById("pinnedGrid");
+    recentGrid.replaceChildren();
+    pinnedGrid.replaceChildren();
+    function addQuick(grid,href){
+      const info=cardInfo(href);
+      if(!info)return;
+      const a=document.createElement("a");
+      a.className="quick-card";
+      a.href=info.href;
+      const b=document.createElement("b");
+      b.textContent=info.emoji+" "+info.title;
+      const small=document.createElement("small");
+      small.textContent=info.description;
+      a.append(b,small);
+      a.addEventListener("click",()=>recordRecent(href));
+      grid.appendChild(a);
+    }
+    recent.forEach(href=>addQuick(recentGrid,href));
+    pinned.forEach(href=>addQuick(pinnedGrid,href));
+    document.getElementById("recentSection").hidden=recent.length===0;
+    document.getElementById("pinnedSection").hidden=pinned.length===0;
+  }
+  function filterCards(){
+    const q=search.value.toLowerCase().trim();
+    let shown=0;
+    cards.forEach(card=>{
+      const href=card.getAttribute("href");
+      const text=(card.dataset.search+" "+card.innerText).toLowerCase();
+      const categoryMatch=
+        activeFilter==="all"||
+        (activeFilter==="favorites"&&favorites.includes(href))||
+        (activeFilter==="pinned"&&pinned.includes(href))||
+        card.dataset.category===activeFilter;
+      const visible=categoryMatch&&text.includes(q);
+      card.parentElement.hidden=!visible;
+      if(visible)shown++;
+    });
+    empty.style.display=shown===0?"block":"none";
+    count.textContent="दिखाए जा रहे हैं: "+shown+" | Favorites: "+favorites.length+" | Pinned: "+pinned.length;
+  }
+  function updateAll(){
+    cards.forEach(updateButtons);
+    updateStats();
+    renderQuickSections();
+    filterCards();
+  }
+
+  cards.forEach(card=>{
+    const wrap=document.createElement("div");
+    wrap.className="card-wrap";
+    card.parentNode.insertBefore(wrap,card);
+    wrap.appendChild(card);
+
+    const fav=document.createElement("button");
+    fav.type="button"; fav.className="fav-btn"; fav.textContent="☆";
+    fav.setAttribute("aria-label","Add favorite");
+    wrap.appendChild(fav);
+
+    const pin=document.createElement("button");
+    pin.type="button"; pin.className="pin-btn"; pin.textContent="📍";
+    pin.setAttribute("aria-label","Pin studio");
+    wrap.appendChild(pin);
+
+    fav.addEventListener("click",()=>{
+      const href=card.getAttribute("href");
+      favorites=favorites.includes(href)?favorites.filter(x=>x!==href):[...favorites,href];
+      saveData(); updateButtons(card); updateStats(); filterCards();
+    });
+    pin.addEventListener("click",()=>{
+      const href=card.getAttribute("href");
+      pinned=pinned.includes(href)?pinned.filter(x=>x!==href):[...pinned,href];
+      saveData(); updateButtons(card); updateStats(); renderQuickSections(); filterCards();
+    });
+    card.addEventListener("click",()=>recordRecent(card.getAttribute("href")));
+  });
+
+  filters.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      activeFilter=btn.dataset.filter;
+      filters.forEach(b=>b.classList.toggle("active",b===btn));
+      filterCards();
+    });
+  });
+
+  search.addEventListener("input",filterCards);
+
+  document.getElementById("clearSearch").addEventListener("click",()=>{
+    search.value="";
+    activeFilter="all";
+    filters.forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));
+    filterCards();
+    search.focus();
+  });
+
+  document.getElementById("clearRecent").addEventListener("click",()=>{
+    if(confirm("क्या आप इस अकाउंट की Recently Opened सूची हटाना चाहते हैं?")){
+      recent=[];
+      saveData();
+      renderQuickSections();
+    }
+  });
+
+  // अकाउंट बदलने पर उसी अकाउंट का निजी डेटा लोड करें।
+  document.addEventListener("mycloud-ready",loadAccountData);
+  document.addEventListener("mycloud-auth-change",loadAccountData);
+
+  // शुरुआती लोड और Auth की देरी होने पर दोबारा जाँच।
+  loadAccountData();
+  window.setTimeout(loadAccountData,1200);
+
+  updateAll();
+
 })();
 </script>
+
 <script src="ui-enhancements.js" defer></script>
+
 </body>
 </html>
