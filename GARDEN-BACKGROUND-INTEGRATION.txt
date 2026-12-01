@@ -1,0 +1,47 @@
+MY CLOUD AI — Ambient Garden Background Integration
+
+Added to all active site HTML pages (legacy index backups excluded).
+Assets are local; no third-party request or new dependency is used.
+
+Performance behavior:
+- Desktop: 720p WebM where supported; otherwise MP4 fallback.
+- Mobile: lighter 480p MP4.
+- Muted, inline, looping background; no audio.
+- Pauses while tab is hidden and on pagehide.
+- Honors prefers-reduced-motion; the toggle can disable it.
+- Toggle preference stored locally when browser storage is available.
+- Fixed video and overlay are click-through; toggle is accessible.
+- If autoplay is unavailable, poster image remains as fallback.
+
+Note: the source clip is short and looping. The loop is optimized, but a subtle seam may be visible; it is not claimed to be a mathematically seamless loop.
+
+Pages updated:
+- Help.html
+- My-Files.html
+- Integration-Center.html
+- Privacy.html
+- AI-Chat-Studio.html
+- AI-Voice-Studio.html
+- AI-Audio-Studio.html
+- index.html
+- AI-Workspace.html
+- Profile.html
+- Settings.html
+- GPU-Cloud.html
+- AI-Productivity.html
+- AI-Coding-Studio.html
+- AI-Design-Studio.html
+- AI-Image-Studio.html
+- AI-Prompt-Studio.html
+- AI-Video-Studio.html
+- Login.html
+- Signup.html
+- Cloud-Notebook.html
+- Terms.html
+- Automation-Hub.html
+- Storage-Cloud.html
+- About.html
+- MY-CLOUD-AI-Video-Studio.html
+- index(3).html
+- MY-CLOUD-AI-MANUAL.html
+- Downloads.html

@@ -1,6 +1,8 @@
 /* MY CLOUD AI — performance-first ambient garden background */
 :root { --mc-garden-overlay: rgba(7, 16, 35, .22); }
 html, body { min-height: 100%; }
+/* Ensure the document canvas does not paint over the video layer. */
+html { background: transparent !important; }
 body { background: transparent !important; isolation: isolate; }
 #mc-garden-background {
   position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%;
