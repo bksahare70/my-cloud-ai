@@ -1,0 +1,20 @@
+MY CLOUD AI — WEBSITE NAVIGATION + VOICE ASSISTANT + ANIMATED BACKGROUND UPDATE
+
+इस अपडेट में:
+1. वेबसाइट के उन सभी पेजों पर Floating Navigation Controls उपलब्ध हैं जो ui-enhancements.js लोड करते हैं।
+2. Navigation को Right, Left, Top या Bottom पर रखा जा सकता है। फोन पर बटन छोटे और scrollable रखे गए हैं ताकि पेज के शब्द/बटन कम ढकें।
+3. Assistant में Text के साथ Voice Input (बोलकर सवाल) और Voice Output (जवाब सुनना) जोड़ा गया है। यह browser/device की Speech Recognition और Speech Synthesis सुविधाओं पर निर्भर है। Chrome में microphone permission Allow करें। सभी Android/browser में voice input उपलब्ध होना जरूरी नहीं है।
+4. वेबसाइट के पीछे animated gradient background जोड़ा गया है। Settings में Animations OFF करने पर background motion रुक जाएगा।
+5. कोई paid API, API key या नया cloud service नहीं जोड़ा गया। मौजूदा config.js, cloud-client.js, mycloud-files.js और storage logic को नहीं बदला गया।
+
+GITHUB पर लगाने का तरीका:
+1. पहले अपने मौजूदा GitHub repository का backup रख लें।
+2. ZIP को extract करें। अंदर my-cloud-ai-main folder की फाइलें मिलेंगी।
+3. GitHub repository में मौजूदा फाइलों को इस ZIP की updated फाइलों से replace/upload करें। विशेष रूप से ui-enhancements.js और UPDATE-GUIDE-HI.txt शामिल हैं।
+4. सभी मौजूदा HTML pages और config/storage files भी ZIP में शामिल हैं; पूरा folder replace करना हो तो अपने मौजूदा Supabase config.js को सुरक्षित रखें और जाँच लें कि उसमें आपके सही project URL तथा anon key ही हैं।
+5. Commit changes करें और GitHub Pages update होने दें। फिर वेबसाइट को Android Chrome में खोलकर refresh करें।
+
+जाँच:
+- ui-enhancements.js और HTML के inline JavaScript की syntax जाँची गई है।
+- यह syntax validation है; Android Chrome और live GitHub Pages पर वास्तविक device test नहीं किया गया।
+- Voice input browser support/permission पर निर्भर है; voice output device में उपलब्ध voices पर निर्भर है।
