@@ -15,7 +15,7 @@
   video.setAttribute('autoplay', ''); video.setAttribute('loop', '');
   video.setAttribute('playsinline', ''); video.playsInline = true;
   video.setAttribute('preload', 'none');
-  video.poster = 'garden-bg/garden-poster.jpg';
+  video.poster = 'garden-poster.jpg';
   video.disablePictureInPicture = true;
   video.controls = false;
 
@@ -29,9 +29,9 @@
 
   let activeSrc = '';
   function chooseSource() {
-    if (mobileQuery.matches) return 'garden-bg/flower-garden-mobile-480.mp4';
-    if (video.canPlayType('video/webm; codecs="vp9"')) return 'garden-bg/flower-garden-desktop-720.webm';
-    return 'garden-bg/flower-garden-desktop-720.mp4';
+    if (mobileQuery.matches) return 'flower-garden-mobile-480.mp4';
+    if (video.canPlayType('video/webm; codecs="vp9"')) return 'flower-garden-desktop-720.webm';
+    return 'flower-garden-desktop-720.mp4';
   }
   function updateButton() {
     const enabled = userEnabled && !reduceMotion.matches;

@@ -1,7 +1,7 @@
 MY CLOUD AI — Ambient Garden Background Integration
 
 Added to all active site HTML pages (legacy index backups excluded).
-Assets and CSS/JS are stored in the repository root; all HTML references now use matching root-relative paths. Assets are local; no third-party request or new dependency is used.
+Assets are local; no third-party request or new dependency is used.
 
 Performance behavior:
 - Desktop: 720p WebM where supported; otherwise MP4 fallback.
