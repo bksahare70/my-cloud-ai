@@ -3,7 +3,7 @@
   'use strict';
   if (document.getElementById('mc-garden-background')) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const mobileQuery = window.matchMedia('(max-width: 600px)');
+  const mobileQuery = window.matchMedia('(max-width: 768px)');
   let userEnabled = true;
   try { userEnabled = localStorage.getItem('mcGardenEnabled') !== '0'; } catch (_) {}
 
@@ -29,7 +29,7 @@
 
   let activeSrc = '';
   function chooseSource() {
-    if (mobileQuery.matches) return 'flower-garden-mobile-480.mp4';
+    if (mobileQuery.matches) return 'flower-garden-mobile-360.mp4';
     if (video.canPlayType('video/webm; codecs="vp9"')) return 'flower-garden-desktop-720.webm';
     return 'flower-garden-desktop-720.mp4';
   }
