@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#14285a">
-<title>MY CLOUD AI - Chat Studio</title>
+<title>MY CLOUD AI - Smart Chat Assistant</title>
 
 <script src="./config.js"></script>
 <script src="./cloud-client.js" defer></script>
@@ -61,6 +61,9 @@ background:var(--panel);color:var(--ink)
 .welcome{text-align:center;padding:30px 12px;color:var(--muted)}
 .welcome strong{display:block;color:var(--ink);font-size:19px;margin-bottom:8px}
 .composer{padding:12px;border-top:1px solid var(--line);background:var(--panel)}
+.mode-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.mode-row label{font-size:12px;color:var(--muted)}
+#assistantMode{padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:13px}
 .inputrow{display:flex;gap:8px;max-width:100%}
 textarea{flex:1;min-width:0;resize:none;min-height:48px;max-height:130px;border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--bg);color:var(--ink);font-size:15px;font-family:inherit}
 .send-btn{min-width:75px}
@@ -89,8 +92,8 @@ header h1{font-size:19px}
 <body>
 <header>
 <div class="header-inner">
-<h1>🤖 MY CLOUD AI — Chat Studio</h1>
-<p>Powered by Gemini AI · हिंदी और English Chat</p>
+<h1>🤖 MY CLOUD AI — Smart Assistant</h1>
+<p>Gemini AI · Smart Chat · हिंदी और English Assistant</p>
 <nav>
 <a href="index.html">⌂ Dashboard</a>
 <a href="AI-Workspace.html">🧠 Workspace</a>
@@ -126,14 +129,20 @@ header h1{font-size:19px}
 <div id="chat">
 <div class="welcome">
 <strong>नमस्ते! 👋</strong>
-MY CLOUD AI में आपका स्वागत है।<br>
-अपना सवाल हिंदी या English में लिखें।
+MY CLOUD AI में आपका स्वागत है।
 </div>
 </div>
 
-<div class="status" id="status">Ready</div>
+<div class="status" id="status">Account जाँचा जा रहा है...</div>
 
 <div class="composer">
+<div class="mode-row">
+<label for="assistantMode">Chat Mode:</label>
+<select id="assistantMode">
+<option value="assistant">🤖 Smart MY CLOUD AI Assistant</option>
+<option value="normal">💬 Normal AI Chat</option>
+</select>
+</div>
 <div class="inputrow">
 <textarea id="message" placeholder="अपना सवाल लिखें..." rows="1"></textarea>
 <button class="send-btn" id="send" type="button">Send</button>
@@ -150,7 +159,8 @@ MY CLOUD AI में आपका स्वागत है।<br>
 'use strict';
 
 const FUNCTION_URL="https://qxmgcywzdzbfrhmcdclf.supabase.co/functions/v1/Gemini-chat";
-const STORAGE_KEY="my_cloud_chat_sessions";
+const STORAGE_PREFIX="my_cloud_chat_sessions_v2:";
+const LEGACY_KEY="my_cloud_chat_sessions";
 const THEME_KEY="mycloud-theme";
 
 const chat=document.getElementById("chat");
@@ -159,21 +169,41 @@ const send=document.getElementById("send");
 const historyList=document.getElementById("historyList");
 const historySearch=document.getElementById("historySearch");
 const status=document.getElementById("status");
+const mode=document.getElementById("assistantMode");
 
 let sessions=[];
 let currentId=null;
 let lastReply="";
 let busy=false;
+let activeStorageKey=null;
+let initialized=false;
 
 function setStatus(text){
 status.textContent=text;
 }
 
-function save(){
+function getUserId(){
+return window.MY_CLOUD?.user?.id || null;
+}
+
+function getStorageKey(){
+const uid=getUserId();
+return STORAGE_PREFIX+(uid ? "user:"+uid : "guest");
+}
+
+function persist(key,list){
 try{
-localStorage.setItem(STORAGE_KEY,JSON.stringify(sessions));
+localStorage.setItem(key,JSON.stringify(list));
+return true;
 }catch(e){
-setStatus("History सेव नहीं हो पाई।");
+return false;
+}
+}
+
+function save(){
+if(!activeStorageKey)return;
+if(!persist(activeStorageKey,sessions)){
+setStatus("History सेव नहीं हो पाई। फोन की Storage जाँचें।");
 }
 }
 
@@ -188,18 +218,6 @@ return Date.now().toString()+"-"+Math.random().toString(36).slice(2,8);
 function getTitle(session){
 const first=session.messages.find(m=>m.type==="user");
 return first?first.text.slice(0,45):"नई Chat";
-}
-
-function newSession(){
-if(busy)return;
-const session={id:makeId(),messages:[],createdAt:Date.now()};
-sessions.unshift(session);
-currentId=session.id;
-lastReply="";
-save();
-render();
-renderHistory();
-input.focus();
 }
 
 function addSystem(text){
@@ -231,15 +249,20 @@ return div;
 function render(){
 chat.innerHTML="";
 const session=currentSession();
-document.getElementById("chatTitle").textContent=session?"💬 "+getTitle(session):"💬 New Chat";
+document.getElementById("chatTitle").textContent=
+session?"💬 "+getTitle(session):"💬 New Chat";
 
 if(!session||session.messages.length===0){
 const welcome=document.createElement("div");
 welcome.className="welcome";
+
 const title=document.createElement("strong");
 title.textContent="नमस्ते! 👋";
+
 const description=document.createElement("span");
-description.textContent="MY CLOUD AI में आपका स्वागत है। अपना सवाल हिंदी या English में लिखें।";
+description.textContent=
+"मैं MY CLOUD AI Assistant हूँ। आप हिंदी, English या Hinglish में सवाल पूछ सकते हैं।";
+
 welcome.append(title,description);
 chat.appendChild(welcome);
 lastReply="";
@@ -271,7 +294,8 @@ return title.includes(query)||messages.includes(query);
 if(filtered.length===0){
 const empty=document.createElement("div");
 empty.className="history-empty";
-empty.textContent=sessions.length?"कोई Chat नहीं मिली।":"अभी कोई पुरानी Chat नहीं है।";
+empty.textContent=sessions.length?
+"कोई Chat नहीं मिली।":"अभी कोई पुरानी Chat नहीं है।";
 historyList.appendChild(empty);
 return;
 }
@@ -279,7 +303,8 @@ return;
 filtered.forEach(session=>{
 const button=document.createElement("button");
 button.type="button";
-button.className="history-item"+(session.id===currentId?" active":"");
+button.className="history-item"+
+(session.id===currentId?" active":"");
 
 const title=document.createElement("strong");
 title.textContent="💬 "+getTitle(session);
@@ -294,12 +319,79 @@ currentId=session.id;
 render();
 renderHistory();
 });
+
 historyList.appendChild(button);
 });
 }
 
+function newSession(){
+if(busy)return;
+
+const session={
+id:makeId(),
+messages:[],
+createdAt:Date.now()
+};
+
+sessions.unshift(session);
+currentId=session.id;
+lastReply="";
+save();
+render();
+renderHistory();
+input.focus();
+}
+
+function loadAccountHistory(){
+const key=getStorageKey();
+
+if(key===activeStorageKey&&initialized)return;
+
+activeStorageKey=key;
+sessions=[];
+currentId=null;
+lastReply="";
+
+try{
+const saved=JSON.parse(localStorage.getItem(key)||"[]");
+sessions=Array.isArray(saved)?saved:[];
+}catch(e){
+sessions=[];
+}
+
+sessions=sessions.filter(s=>
+s&&typeof s==="object"&&Array.isArray(s.messages)
+);
+
+sessions.forEach(s=>{
+if(!s.id)s.id=makeId();
+});
+
+initialized=true;
+
+if(sessions.length){
+currentId=sessions[0].id;
+render();
+renderHistory();
+}else{
+newSession();
+}
+
+if(getUserId()){
+setStatus("✓ आपका निजी Account Chat History लोड हो गया।");
+}else{
+setStatus("Guest Mode: Login करने पर आपकी Account History अलग रहेगी।");
+}
+}
+
+function handleAuthChange(){
+if(!window.MY_CLOUD?.client)return;
+loadAccountHistory();
+}
+
 function deleteCurrent(){
 if(busy)return;
+
 const session=currentSession();
 if(!session)return;
 
@@ -320,6 +412,7 @@ renderHistory();
 
 function clearCurrent(){
 if(busy)return;
+
 const session=currentSession();
 if(!session)return;
 
@@ -333,7 +426,6 @@ renderHistory();
 setStatus("Chat साफ हो गई।");
 }
 
-/* Chat को TXT फाइल में बदलना */
 function createChatFile(){
 const session=currentSession();
 
@@ -368,11 +460,11 @@ return String(name||"Chat")
 .slice(0,45)||"Chat";
 }
 
-/* Chat Download */
 document.getElementById("downloadChat").addEventListener("click",()=>{
 try{
 const blob=createChatFile();
-const filename="MY-CLOUD-Chat-"+safeFilename(getTitle(currentSession()))+".txt";
+const filename="MY-CLOUD-Chat-"+
+safeFilename(getTitle(currentSession()))+".txt";
 
 if(window.MYCloudFiles&&window.MYCloudFiles.download){
 window.MYCloudFiles.download(blob,filename);
@@ -393,7 +485,6 @@ setStatus(error.message);
 }
 });
 
-/* Chat को Private Cloud में Save करना */
 document.getElementById("saveChat").addEventListener("click",async()=>{
 const button=document.getElementById("saveChat");
 
@@ -401,7 +492,7 @@ try{
 const blob=createChatFile();
 
 if(!window.MYCloudFiles){
-throw new Error("Cloud Storage अभी लोड नहीं हुआ। कुछ सेकंड बाद कोशिश करें।");
+throw new Error("Cloud Storage अभी लोड नहीं हुआ।");
 }
 
 if(!window.MYCloudFiles.ready()){
@@ -411,9 +502,10 @@ throw new Error("पहले MY CLOUD AI में Login करें।");
 button.disabled=true;
 setStatus("My All Files में Chat सेव हो रही है...");
 
-const filename="MY-CLOUD-Chat-"+safeFilename(getTitle(currentSession()))+".txt";
+const filename="MY-CLOUD-Chat-"+
+safeFilename(getTitle(currentSession()))+".txt";
 
-const result=await window.MYCloudFiles.save(blob,{
+await window.MYCloudFiles.save(blob,{
 filename:filename,
 category:"Chat"
 });
@@ -426,11 +518,42 @@ button.disabled=false;
 }
 });
 
+const ASSISTANT_INSTRUCTIONS=`
+You are the official MY CLOUD AI Smart Assistant.
+
+Your job:
+- Help users understand and use the MY CLOUD AI website.
+- Reply naturally in Hindi, English or Hinglish according to the user's language.
+- Explain website tools, pages, buttons, settings and common problems clearly.
+- Give step-by-step instructions when the user needs help.
+- Be polite, practical and concise.
+- Never invent a feature, button, setting, result or website capability.
+- If you do not know whether a feature exists, clearly say that you are not sure.
+- Do not claim you have clicked buttons, changed settings, uploaded files or performed actions unless an actual connected feature confirms it.
+- You may also answer general questions, help with writing, ideas, explanations and learning.
+
+Known MY CLOUD AI areas include:
+Dashboard, AI Chat Studio, AI Image Studio, AI Video Studio,
+AI Voice Studio, AI Workspace, AI Coding Studio,
+AI Prompt Studio and My All Files.
+
+Important:
+Some tools run inside the website and some may open external websites in the browser.
+Do not claim that every external service is operated by MY CLOUD AI.
+Do not ask users to share passwords, secret API keys or private credentials.
+`;
+
 async function sendMessage(){
 const message=input.value.trim();
 if(!message||busy)return;
 
+if(!initialized||!activeStorageKey){
+setStatus("Account लोड हो रहा है। कृपया कुछ सेकंड बाद भेजें।");
+return;
+}
+
 const config=window.MY_CLOUD_CONFIG;
+
 if(!config||!config.supabaseAnonKey){
 addSystem("Error: Supabase configuration नहीं मिली।");
 setStatus("Configuration Error");
@@ -438,6 +561,10 @@ return;
 }
 
 if(!currentSession())newSession();
+
+const requestKey=activeStorageKey;
+const requestSessions=sessions;
+const requestSession=currentSession();
 
 addMessage(message,"user",true);
 input.value="";
@@ -451,27 +578,40 @@ setStatus("Gemini जवाब तैयार कर रहा है...");
 const waiting=addMessage("AI जवाब तैयार कर रहा है...","ai",false);
 
 try{
+const prior=requestSession.messages
+.slice(0,-1)
+.slice(-8);
+
+const transcript=prior.map(item=>{
+const role=item.type==="user"?"User":"Assistant";
+return role+": "+String(item.text||"").slice(0,1800);
+}).join("\n\n");
+
+let prompt;
+
+if(mode.value==="assistant"){
+prompt=
+ASSISTANT_INSTRUCTIONS+
+"\n\nRecent conversation:\n"+transcript+
+"\n\nLatest user message:\n"+message;
+}else{
+prompt=transcript?
+"Continue this conversation using the recent context below. Reply to the latest user message.\n\n"+
+transcript+"\n\nLatest user message:\n"+message:
+message;
+}
+
 const response=await fetch(FUNCTION_URL,{
 method:"POST",
 headers:{
 "Content-Type":"application/json",
 "apikey":config.supabaseAnonKey
 },
-body:JSON.stringify({
-message:(()=>{
-const activeSession=currentSession();
-const prior=(activeSession?.messages||[]).slice(0,-1).slice(-8);
-if(!prior.length)return message;
-const transcript=prior.map(item=>{
-const role=item.type==="user"?"User":"Assistant";
-return role+": "+String(item.text||"").slice(0,1800);
-}).join("\n\n");
-return "Continue this conversation using the recent context below. Reply to the latest user message.\n\nRecent conversation:\n"+transcript+"\n\nLatest user message:\n"+message;
-})()
-})
+body:JSON.stringify({message:prompt})
 });
 
 let data;
+
 try{
 data=await response.json();
 }catch(e){
@@ -481,31 +621,44 @@ throw new Error("Server से सही जवाब नहीं मिला�
 if(!response.ok){
 throw new Error(data.error||data.message||("HTTP "+response.status));
 }
+
 if(!data.success||!data.reply){
 throw new Error(data.error||"AI से जवाब नहीं मिला।");
 }
 
 waiting.textContent=data.reply;
-const session=currentSession();
-if(session){
-session.messages.push({text:data.reply,type:"ai"});
-save();
-}
+
+requestSession.messages.push({
+text:data.reply,
+type:"ai"
+});
+
+persist(requestKey,requestSessions);
+
+if(activeStorageKey===requestKey){
 lastReply=data.reply;
 setStatus("जवाब मिल गया ✓");
 renderHistory();
+render();
+}
 
 }catch(error){
 const errorText="समस्या: "+error.message;
 waiting.textContent=errorText;
-const session=currentSession();
-if(session){
-session.messages.push({text:errorText,type:"ai"});
-save();
-}
+
+requestSession.messages.push({
+text:errorText,
+type:"ai"
+});
+
+persist(requestKey,requestSessions);
+
+if(activeStorageKey===requestKey){
 lastReply=errorText;
 setStatus("जवाब प्राप्त नहीं हुआ।");
 renderHistory();
+render();
+}
 
 }finally{
 busy=false;
@@ -524,6 +677,7 @@ if(!lastReply){
 addSystem("कॉपी करने के लिए कोई जवाब नहीं है।");
 return;
 }
+
 try{
 await navigator.clipboard.writeText(lastReply);
 setStatus("AI का जवाब कॉपी हो गया ✓");
@@ -557,29 +711,24 @@ localStorage.setItem(THEME_KEY,dark?"dark":"light");
 
 function applyTheme(){
 const saved=localStorage.getItem(THEME_KEY);
-document.documentElement.dataset.theme=saved==="dark"?"dark":"light";
+document.documentElement.dataset.theme=
+saved==="dark"?"dark":"light";
 }
-
-try{
-const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-sessions=Array.isArray(saved)?saved:[];
-}catch(e){
-sessions=[];
-}
-
-sessions=sessions.filter(s=>s&&typeof s==="object"&&Array.isArray(s.messages));
-sessions.forEach(s=>{
-if(!s.id)s.id=makeId();
-});
 
 applyTheme();
 
-if(sessions.length){
-currentId=sessions[0].id;
-render();
-renderHistory();
-}else{
-newSession();
+/* Cloud client is loaded with defer, so wait for its ready event. */
+document.addEventListener("mycloud-ready",()=>{
+handleAuthChange();
+});
+
+document.addEventListener("mycloud-auth-change",()=>{
+handleAuthChange();
+});
+
+/* Safety check in case the cloud client was already initialized. */
+if(window.MY_CLOUD?.client){
+handleAuthChange();
 }
 
 })();
@@ -587,4 +736,5 @@ newSession();
 
 <script src="ui-enhancements.js" defer></script>
 </body>
-</html>
+  </html>
+  
