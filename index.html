@@ -81,15 +81,10 @@ transition:.15s;box-shadow:var(--shadow)
 .card b{display:block;font-size:16px;margin-bottom:5px}
 .card small{color:var(--muted)}
 .card .emoji{font-size:23px;display:block;margin-bottom:6px}
-.fav-btn,.pin-btn{
-position:absolute;top:10px;border:1px solid var(--line);
-border-radius:9px;background:var(--bg);color:var(--ink);
-font-size:14px;width:26px;height:26px;display:grid;place-items:center;z-index:5;cursor:pointer;touch-action:manipulation;padding:0;line-height:1
-}
-.fav-btn{right:8px}
-.pin-btn{right:39px}
-.fav-btn.selected{color:#e5a000}
-.pin-btn.selected{color:#2563eb}
+.card-controls{position:absolute;top:8px;right:8px;z-index:30;display:flex;gap:5px;align-items:center;isolation:isolate;pointer-events:auto}
+.fav-btn,.pin-btn{position:relative;inset:auto;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-size:12px;width:22px;height:22px;min-width:22px;display:grid;place-items:center;z-index:31;cursor:pointer;touch-action:manipulation;padding:0;line-height:1;pointer-events:auto;-webkit-user-select:none;user-select:none}
+.fav-btn.selected{color:#e5a000;border-color:#e5a000}
+.pin-btn.selected{color:#2563eb;border-color:#2563eb}
 .quick-card{
 display:block;padding:12px;background:var(--panel);
 border:1px solid var(--line);border-radius:12px;
@@ -124,9 +119,8 @@ main{padding:15px 11px}
 .card{padding:11px 73px 11px 11px;min-height:115px}
 .card b{font-size:14px}
 .card small{font-size:12px}
-.fav-btn,.pin-btn{top:6px;width:24px;height:24px;font-size:13px}
-.fav-btn{right:6px}
-.pin-btn{right:34px}
+.card-controls{top:6px;right:6px;gap:4px}
+.fav-btn,.pin-btn{width:21px;height:21px;min-width:21px;font-size:11px}
 .welcome{padding:15px}
 .stats{gap:7px}
 .stat{padding:10px 5px}
@@ -430,24 +424,39 @@ MY CLOUD AI © 2026<br>
     card.parentNode.insertBefore(wrap,card);
     wrap.appendChild(card);
 
+    const controls=document.createElement("div");
+    controls.className="card-controls";
+    controls.setAttribute("role","group");
+    controls.setAttribute("aria-label","Page actions");
+
     const fav=document.createElement("button");
     fav.type="button"; fav.className="fav-btn"; fav.textContent="☆"; fav.title="Favourite";
     fav.setAttribute("aria-label","Add favorite");
-    wrap.appendChild(fav);
+    controls.appendChild(fav);
 
     const pin=document.createElement("button");
     pin.type="button"; pin.className="pin-btn"; pin.textContent="⌖"; pin.title="Pin";
     pin.setAttribute("aria-label","Pin studio");
-    wrap.appendChild(pin);
+    controls.appendChild(pin);
+    wrap.appendChild(controls);
+
+    // The two action buttons are independent of the page link, including touch events.
+    controls.addEventListener("pointerdown",e=>{
+      if(e.target.closest(".fav-btn,.pin-btn"))e.stopPropagation();
+    },true);
+    controls.addEventListener("click",e=>{
+      // Cancel link-like default behavior but let the actual button handler run.
+      if(e.target.closest(".fav-btn,.pin-btn"))e.preventDefault();
+    },true);
 
     fav.addEventListener("click",e=>{
-      e.preventDefault();e.stopPropagation();loadAccountData();
+      e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();loadAccountData();
       const href=card.getAttribute("href");
       favorites=favorites.includes(href)?favorites.filter(x=>x!==href):[...favorites,href];
       saveData(); updateButtons(card); updateStats(); filterCards();
     });
     pin.addEventListener("click",e=>{
-      e.preventDefault();e.stopPropagation();loadAccountData();
+      e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();loadAccountData();
       const href=card.getAttribute("href");
       pinned=pinned.includes(href)?pinned.filter(x=>x!==href):[...pinned,href];
       saveData(); updateButtons(card); updateStats(); renderQuickSections(); filterCards();
