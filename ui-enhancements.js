@@ -33,6 +33,13 @@
   html{font-size:calc(100% * var(--mca-font,100)/100)}
   body{transition:background-color .35s,color .35s,filter .35s;background-size:220% 220%;background-image:radial-gradient(ellipse at 12% 18%,rgba(70,120,255,.16),transparent 38%),radial-gradient(ellipse at 88% 76%,rgba(0,210,190,.11),transparent 40%),linear-gradient(135deg,#f3f6fc,#e8efff,#f7f9ff);animation:mca-bg-drift 28s ease-in-out infinite alternate;background-attachment:fixed}
   @keyframes mca-bg-drift{0%{background-position:0% 0%}50%{background-position:100% 45%}100%{background-position:25% 100%}}
+  body{position:relative;isolation:isolate}
+  #mca-animated-backdrop{position:fixed;inset:-18%;z-index:-1;pointer-events:none;overflow:hidden;opacity:.9;will-change:transform;transform:translate3d(0,0,0);background:radial-gradient(ellipse at 18% 25%,rgba(70,120,255,.22),transparent 34%),radial-gradient(ellipse at 78% 70%,rgba(0,210,190,.17),transparent 36%),radial-gradient(ellipse at 52% 48%,rgba(155,90,255,.12),transparent 42%);animation:mca-ultra-float 34s ease-in-out infinite alternate}
+  #mca-animated-backdrop:after{content:'';position:absolute;inset:0;background:linear-gradient(125deg,transparent 20%,rgba(255,255,255,.055) 48%,transparent 72%);background-size:220% 220%;animation:mca-ultra-shimmer 24s linear infinite}
+  @keyframes mca-ultra-float{0%{transform:translate3d(-2.5%, -1.5%,0) scale(1)}50%{transform:translate3d(2%,1.5%,0) scale(1.045)}100%{transform:translate3d(-1%,2%,0) scale(1.02)}}
+  @keyframes mca-ultra-shimmer{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+  body.mca-dark #mca-animated-backdrop{opacity:.7;background:radial-gradient(ellipse at 18% 25%,rgba(55,105,255,.28),transparent 34%),radial-gradient(ellipse at 78% 70%,rgba(0,210,190,.18),transparent 36%),radial-gradient(ellipse at 52% 48%,rgba(155,90,255,.16),transparent 42%)}
+  @media(max-width:600px){#mca-animated-backdrop{inset:-10%;opacity:.72;animation-duration:42s}#mca-animated-backdrop:after{animation-duration:32s}}
   body.mca-dark{background-image:radial-gradient(ellipse at 12% 18%,rgba(70,120,255,.22),transparent 38%),radial-gradient(ellipse at 88% 76%,rgba(0,210,190,.13),transparent 40%),linear-gradient(135deg,#080e20,#101b35,#080e20)!important}
   body.mca-dark{background:#0b1020!important;color:#eef2ff!important;color-scheme:dark}
   body.mca-light{color-scheme:light}
@@ -44,7 +51,7 @@
   @keyframes mca-enter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
   @keyframes mca-pop{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
   body.mca-animate main,body.mca-animate .container,body.mca-animate .app-container{animation:mca-enter .45s ease both}
-  body.mca-no-motion{animation:none!important;background-image:none!important}
+  body.mca-no-motion{animation:none!important} body.mca-no-motion #mca-animated-backdrop{animation-play-state:running!important}
   .mca-dock{position:fixed;z-index:99990;left:var(--mca-nav-x,auto);right:var(--mca-nav-r,12px);top:var(--mca-nav-y,50%);transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;padding:7px;border:1px solid #ffffff30;border-radius:19px;background:rgba(13,20,42,.88);backdrop-filter:blur(18px);box-shadow:0 12px 40px #0005;max-height:78vh;overflow:auto}
   .mca-dock button,.mca-reopen{width:42px;height:42px;min-width:42px;border:1px solid #ffffff26;border-radius:13px;background:linear-gradient(145deg,#344d83,#141e3d);color:white;font-size:18px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:transform .18s,box-shadow .2s;position:relative}
   .mca-dock button:active{transform:scale(.92)}.mca-dock button span{font-size:8px;line-height:1.05;position:absolute;bottom:2px;opacity:.9}.mca-dock button i{font-style:normal;transform:translateY(-4px)}
@@ -83,6 +90,14 @@
   @media(max-width:600px){.mca-dock{gap:5px;padding:6px}.mca-dock button{width:39px;height:39px;min-width:39px}.mca-reopen{width:46px;height:46px}}
   `;
   document.head.appendChild(style);
+
+  // Dedicated low-cost animated layer: independent from page content and page-specific backgrounds.
+  if (!document.getElementById('mca-animated-backdrop')) {
+    const backdrop = document.createElement('div');
+    backdrop.id = 'mca-animated-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.prepend(backdrop);
+  }
 
   let clockEl = null;
   const toast = message => {
