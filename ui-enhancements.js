@@ -29,17 +29,13 @@
   const style = document.createElement('style');
   style.id = 'mca-pro-style';
   style.textContent = `
-  :root{--mca-accent:${cfg.accent};--mca-bright:${cfg.brightness}%;--mca-font:${cfg.font}%;--mca-contrast:${cfg.contrast};--mca-dock-size:${cfg.dockSize}px}
-  html{font-size:calc(100% * var(--mca-font,100)/100)}
-  body{transition:background-color .35s,color .35s,filter .35s;background-size:220% 220%;background-image:radial-gradient(ellipse at 12% 18%,rgba(70,120,255,.16),transparent 38%),radial-gradient(ellipse at 88% 76%,rgba(0,210,190,.11),transparent 40%),linear-gradient(135deg,#f3f6fc,#e8efff,#f7f9ff);animation:mca-bg-drift 28s ease-in-out infinite alternate;background-attachment:fixed}
-  @keyframes mca-bg-drift{0%{background-position:0% 0%}50%{background-position:100% 45%}100%{background-position:25% 100%}}
+  :root{--mca-accent:${cfg.accent};--mca-bright:${cfg.brightness}%;--mca-font:${cfg.font};--mca-contrast:${cfg.contrast};--mca-dock-size:${cfg.dockSize}px}
+  html{font-size:calc(1% * var(--mca-font,100))}
+  body{transition:background-color .35s,color .35s;background-image:radial-gradient(ellipse at 12% 18%,rgba(70,120,255,.16),transparent 38%),radial-gradient(ellipse at 88% 76%,rgba(0,210,190,.11),transparent 40%),linear-gradient(135deg,#f3f6fc,#e8efff,#f7f9ff)}
   body{position:relative;isolation:isolate}
-  #mca-animated-backdrop{position:fixed;inset:-18%;z-index:-1;pointer-events:none;overflow:hidden;opacity:.9;will-change:transform;transform:translate3d(0,0,0);background:radial-gradient(ellipse at 18% 25%,rgba(70,120,255,.22),transparent 34%),radial-gradient(ellipse at 78% 70%,rgba(0,210,190,.17),transparent 36%),radial-gradient(ellipse at 52% 48%,rgba(155,90,255,.12),transparent 42%);animation:mca-ultra-float 34s ease-in-out infinite alternate}
-  #mca-animated-backdrop:after{content:'';position:absolute;inset:0;background:linear-gradient(125deg,transparent 20%,rgba(255,255,255,.055) 48%,transparent 72%);background-size:220% 220%;animation:mca-ultra-shimmer 24s linear infinite}
-  @keyframes mca-ultra-float{0%{transform:translate3d(-2.5%, -1.5%,0) scale(1)}50%{transform:translate3d(2%,1.5%,0) scale(1.045)}100%{transform:translate3d(-1%,2%,0) scale(1.02)}}
-  @keyframes mca-ultra-shimmer{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+  #mca-animated-backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.9;background:radial-gradient(ellipse at 18% 25%,rgba(70,120,255,.22),transparent 34%),radial-gradient(ellipse at 78% 70%,rgba(0,210,190,.17),transparent 36%),radial-gradient(ellipse at 52% 48%,rgba(155,90,255,.12),transparent 42%)}
   body.mca-dark #mca-animated-backdrop{opacity:.7;background:radial-gradient(ellipse at 18% 25%,rgba(55,105,255,.28),transparent 34%),radial-gradient(ellipse at 78% 70%,rgba(0,210,190,.18),transparent 36%),radial-gradient(ellipse at 52% 48%,rgba(155,90,255,.16),transparent 42%)}
-  @media(max-width:600px){#mca-animated-backdrop{inset:-10%;opacity:.72;animation-duration:42s}#mca-animated-backdrop:after{animation-duration:32s}}
+  @media(max-width:600px){#mca-animated-backdrop{opacity:.72}}
   body.mca-dark{background-image:radial-gradient(ellipse at 12% 18%,rgba(70,120,255,.22),transparent 38%),radial-gradient(ellipse at 88% 76%,rgba(0,210,190,.13),transparent 40%),linear-gradient(135deg,#080e20,#101b35,#080e20)!important}
   body.mca-dark{background:#0b1020!important;color:#eef2ff!important;color-scheme:dark}
   body.mca-light{color-scheme:light}
@@ -51,7 +47,7 @@
   @keyframes mca-enter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
   @keyframes mca-pop{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
   body.mca-animate main,body.mca-animate .container,body.mca-animate .app-container{animation:mca-enter .45s ease both}
-  body.mca-no-motion{animation:none!important} body.mca-no-motion #mca-animated-backdrop{animation-play-state:running!important}
+  body.mca-no-motion{animation:none!important}
   .mca-dock{position:fixed;z-index:99990;left:var(--mca-nav-x,auto);right:var(--mca-nav-r,12px);top:var(--mca-nav-y,50%);transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;padding:7px;border:1px solid #ffffff30;border-radius:19px;background:rgba(13,20,42,.88);backdrop-filter:blur(18px);box-shadow:0 12px 40px #0005;max-height:78vh;overflow:auto}
   .mca-dock button,.mca-reopen{width:42px;height:42px;min-width:42px;border:1px solid #ffffff26;border-radius:13px;background:linear-gradient(145deg,#344d83,#141e3d);color:white;font-size:18px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:transform .18s,box-shadow .2s;position:relative}
   .mca-dock button:active{transform:scale(.92)}.mca-dock button span{font-size:8px;line-height:1.05;position:absolute;bottom:2px;opacity:.9}.mca-dock button i{font-style:normal;transform:translateY(-4px)}
@@ -68,7 +64,7 @@
   .mca-splash:before{content:'';position:absolute;inset:-35%;background:conic-gradient(from 0deg,transparent,#9ccaff24,transparent,#d9e8ff18,transparent);animation:mca-light-spin 8s linear infinite;pointer-events:none}
   .mca-splash:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 22%,#000b 100%);pointer-events:none}
   .mca-intro-scene{position:relative;z-index:2;width:min(92vw,560px);height:min(82vh,580px);display:flex;flex-direction:column;align-items:center;justify-content:center;transform-style:preserve-3d}
-  .mca-fan{position:relative;width:190px;height:230px;transform-style:preserve-3d;filter:drop-shadow(0 22px 25px #000b);animation:mca-fan-charge 2.15s cubic-bezier(.16,.78,.18,1) forwards}
+  .mca-fan{position:relative;width:190px;height:230px;transform-style:preserve-3d;filter:drop-shadow(0 22px 25px #000b);animation:mca-fan-charge 1.1s cubic-bezier(.16,.78,.18,1) forwards}
   .mca-fan-head{position:absolute;top:0;left:15px;width:160px;height:160px;border-radius:50%;border:7px solid #c5d6f2;background:radial-gradient(circle,#17294b 0 45%,#9bb0d2 46% 48%,#17243d 50% 100%);box-shadow:inset 0 0 18px #d6e5ff66,0 0 32px #9dc3ff88;display:grid;place-items:center}
   .mca-fan-head:before,.mca-fan-head:after{content:'';position:absolute;inset:8px;border:2px solid #e3efff99;border-radius:50%}.mca-fan-head:after{inset:17px;border-color:#d8e5fa66}
   .mca-fan-rotor{position:relative;width:112px;height:112px;border-radius:50%;animation:mca-rotor-spin .105s linear infinite;transform-style:preserve-3d}
@@ -76,17 +72,17 @@
   .mca-fan-rotor i:nth-child(2){transform:rotate(120deg)}.mca-fan-rotor i:nth-child(3){transform:rotate(240deg)}
   .mca-fan-hub{position:absolute;left:48px;top:48px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8ca6ce 45%,#263b60 80%);box-shadow:0 0 12px #fff}
   .mca-fan-neck{position:absolute;top:151px;left:86px;width:18px;height:47px;border-radius:10px;background:linear-gradient(90deg,#344967,#e0eaff,#526a8e)}.mca-fan-base{position:absolute;bottom:0;left:42px;width:106px;height:17px;border-radius:50%;background:linear-gradient(#e8f0ff,#516987 55%,#172640);box-shadow:0 10px 22px #0009}
-  .mca-air{position:absolute;top:45px;width:250px;height:125px;border-top:2px solid #d8edffbb;border-radius:50%;filter:blur(1px);opacity:0;animation:mca-air-blast 1s ease 1.18s both}.mca-air.a{transform:rotate(12deg)}.mca-air.b{transform:rotate(-12deg);animation-delay:1.28s}
-  .mca-welcome{position:absolute;top:69%;width:100%;text-align:center;opacity:0;transform:translateY(22px) scale(.92);animation:mca-welcome-in 1s cubic-bezier(.2,.8,.2,1) 2.18s forwards;text-shadow:0 4px 25px #8dbbff99}
-  .mca-welcome strong{display:block;font:900 clamp(24px,7vw,48px)/1.15 system-ui,sans-serif;letter-spacing:clamp(1px,.8vw,5px);background:linear-gradient(100deg,#fff,#a9caff 35%,#fff 65%,#85aaff);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:mca-title-shine 2.2s linear 3s infinite}
+  .mca-air{position:absolute;top:45px;width:250px;height:125px;border-top:2px solid #d8edffbb;border-radius:50%;filter:blur(1px);opacity:0;animation:mca-air-blast .6s ease .55s both}.mca-air.a{transform:rotate(12deg)}.mca-air.b{transform:rotate(-12deg);animation-delay:.63s}
+  .mca-welcome{position:absolute;top:69%;width:100%;text-align:center;opacity:0;transform:translateY(22px) scale(.92);animation:mca-welcome-in .7s cubic-bezier(.2,.8,.2,1) .95s forwards;text-shadow:0 4px 25px #8dbbff99}
+  .mca-welcome strong{display:block;font:900 clamp(24px,7vw,48px)/1.15 system-ui,sans-serif;letter-spacing:clamp(1px,.8vw,5px);background:linear-gradient(100deg,#fff,#a9caff 35%,#fff 65%,#85aaff);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:mca-title-shine 1.2s linear 1.5s 1}
   .mca-welcome small{display:block;margin-top:12px;color:#d5e4ff;font:600 11px system-ui;letter-spacing:3px;text-transform:uppercase}
   @keyframes mca-rotor-spin{to{transform:rotate(360deg)}}@keyframes mca-light-spin{to{transform:rotate(360deg)}}
   @keyframes mca-fan-charge{0%{opacity:0;transform:translateZ(-900px) translateY(90px) scale(.08) rotateX(18deg)}32%{opacity:1;transform:translateZ(80px) translateY(0) scale(1.08)}57%{transform:translateZ(160px) scale(1.2)}100%{opacity:0;transform:translateZ(1100px) scale(4.8) rotateX(-8deg);filter:blur(12px)}}
   @keyframes mca-air-blast{0%{opacity:0;transform:scaleX(.15) translateY(0)}38%{opacity:.9}100%{opacity:0;transform:scaleX(1.9) translateY(-25px)}}
   @keyframes mca-welcome-in{0%{opacity:0;transform:translateY(22px) scale(.92);filter:blur(12px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes mca-title-shine{to{background-position:220% center}}
-  .mca-splash.mca-splash-exit{animation:mca-splash-out .75s ease forwards}@keyframes mca-splash-out{to{opacity:0;visibility:hidden;pointer-events:none}}
-  @media(max-width:560px){.mca-dock{right:6px;padding:6px;gap:6px}.mca-dock.left{left:6px}.mca-dock button{width:46px;height:46px;border-radius:15px;font-size:18px}.mca-grid{grid-template-columns:1fr}.mca-clock{top:6px;right:7px;font-size:11px}.mca-panel{padding:14px;border-radius:20px}.mca-appgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media(prefers-reduced-motion:reduce){body{animation:none!important}.mca-fan,.mca-fan-rotor,.mca-air,.mca-welcome,.mca-welcome strong,.mca-splash:before{animation:none!important}.mca-fan{opacity:0}.mca-welcome{opacity:1;transform:none}}
+  .mca-splash{cursor:pointer}.mca-splash.mca-splash-exit{animation:mca-splash-out .75s ease forwards}@keyframes mca-splash-out{to{opacity:0;visibility:hidden;pointer-events:none}}
+  @media(max-width:560px){.mca-dock{right:6px;padding:6px;gap:6px}.mca-dock.left{left:6px}.mca-dock button{width:46px;height:46px;border-radius:15px;font-size:18px}.mca-grid{grid-template-columns:1fr}.mca-clock{top:auto;bottom:max(10px,env(safe-area-inset-bottom));right:8px;font-size:11px}.mca-panel{padding:14px;border-radius:20px}.mca-appgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(prefers-reduced-motion:reduce){body{animation:none!important}body.mca-animate main,body.mca-animate .container,body.mca-animate .app-container{animation:none!important}.mca-fan,.mca-fan-rotor,.mca-air,.mca-welcome,.mca-welcome strong,.mca-splash:before{animation:none!important}.mca-fan{opacity:0}.mca-welcome{opacity:1;transform:none}}
   @media(max-width:600px){.mca-dock{gap:5px;padding:6px}.mca-dock button{width:39px;height:39px;min-width:39px}.mca-reopen{width:46px;height:46px}}
   `;
   document.head.appendChild(style);
@@ -100,6 +96,31 @@
   }
 
   let clockEl = null;
+  // ---- Shared theme: pages own html[data-theme] / body.dark / localStorage 'mycloud-theme'; this script follows them ----
+  const rootEl = document.documentElement;
+  const sysDark = () => !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  const storedSiteTheme = () => { try { const v = localStorage.getItem('mycloud-theme'); return (v === 'dark' || v === 'light') ? v : null; } catch (_) { return null; } };
+  const pageTheme = () => {
+    const dt = rootEl.dataset.theme;
+    if (dt === 'dark' || dt === 'light') return dt;
+    if (document.body.classList.contains('dark')) return 'dark';
+    return storedSiteTheme();
+  };
+  const effectiveTheme = () => pageTheme() || (cfg.theme === 'system' ? (sysDark() ? 'dark' : 'light') : cfg.theme);
+  const paintTheme = () => {
+    const t = effectiveTheme();
+    document.body.classList.toggle('mca-dark', t === 'dark');
+    document.body.classList.toggle('mca-light', t === 'light');
+    if (!rootEl.dataset.theme) rootEl.dataset.theme = t;
+  };
+  const setSiteTheme = v => {
+    if (v === 'system') v = sysDark() ? 'dark' : 'light';
+    if (v !== 'dark' && v !== 'light') return;
+    try { localStorage.setItem('mycloud-theme', v); } catch (_) {}
+    rootEl.dataset.theme = v;
+    document.body.classList.toggle('dark', v === 'dark');
+    paintTheme();
+  };
   const toast = message => {
     let n = $('#mca-toast');
     if (!n) { n = document.createElement('div'); n.id = 'mca-toast'; n.className = 'mca-toast'; document.body.appendChild(n); }
@@ -110,35 +131,46 @@
     const root = document.documentElement;
     root.style.setProperty('--mca-accent', cfg.accent);
     root.style.setProperty('--mca-bright', cfg.brightness + '%');
-    root.style.setProperty('--mca-font', cfg.font + '%');
+    root.style.setProperty('--mca-font', String(cfg.font));
     root.style.setProperty('--mca-contrast', cfg.contrast);
     root.style.setProperty('--mca-dock-size', cfg.dockSize + 'px');
-    root.classList.add('mca-filter');
-    document.body.classList.toggle('mca-dark', cfg.theme === 'dark' || (cfg.theme === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches));
-    document.body.classList.toggle('mca-light', cfg.theme === 'light');
+    root.classList.toggle('mca-filter', Number(cfg.brightness) !== 100 || Number(cfg.contrast) !== 1);
+    paintTheme();
     document.body.classList.toggle('mca-animate', !!cfg.animations);
     document.body.classList.toggle('mca-no-motion', !cfg.animations);
     document.querySelectorAll('.mca-dock,.mca-reopen').forEach(el => el.classList.toggle('left', cfg.dock === 'left'));
-    if (clockEl) clockEl.hidden = !cfg.clock;
+    if (clockEl) { clockEl.hidden = !cfg.clock; cfg.clock ? startClock() : stopClock(); }
     saveCfg();
   };
 
-  // Intro is shown once per tab session. Disable it from Settings if not wanted.
+  // Intro: once per tab session, ~2.4s, tap to skip, never shown with reduced-motion.
   try {
-    if (cfg.intro && cfg.animations && !sessionStorage.getItem('mca-pro-splash')) {
+    const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (cfg.intro && cfg.animations && !reduced && !sessionStorage.getItem('mca-pro-splash')) {
       sessionStorage.setItem('mca-pro-splash', '1');
       const splash = document.createElement('div');
       splash.className = 'mca-splash';
+      splash.setAttribute('aria-hidden', 'true');
       splash.innerHTML = '<div class="mca-intro-scene"><div class="mca-air a"></div><div class="mca-air b"></div><div class="mca-fan"><div class="mca-fan-head"><div class="mca-fan-rotor"><i></i><i></i><i></i><b class="mca-fan-hub"></b></div></div><div class="mca-fan-neck"></div><div class="mca-fan-base"></div></div><div class="mca-welcome"><strong>WELCOME TO MY CLOUD AI</strong><small>YOUR AI WORKSPACE</small></div></div>';
       document.body.appendChild(splash);
-      setTimeout(() => splash.classList.add('mca-splash-exit'), 4700);
-      setTimeout(() => splash.remove(), 5500);
+      let t1, t2;
+      const finish = fast => {
+        clearTimeout(t1); clearTimeout(t2);
+        splash.classList.add('mca-splash-exit');
+        t2 = setTimeout(() => splash.remove(), fast ? 300 : 750);
+      };
+      t1 = setTimeout(() => finish(false), 1650);
+      splash.addEventListener('click', () => finish(true), { once: true });
     }
   } catch (_) {}
 
   clockEl = document.createElement('div'); clockEl.className = 'mca-clock'; document.body.appendChild(clockEl);
   const updateClock = () => { try { clockEl.textContent = new Intl.DateTimeFormat(cfg.lang || 'en-IN', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date()); } catch (_) { clockEl.textContent = new Date().toLocaleTimeString(); } };
-  updateClock(); setInterval(updateClock, 1000);
+  let clockTimer = null;
+  function startClock() { if (clockTimer || document.hidden || !cfg.clock) return; updateClock(); clockTimer = setInterval(updateClock, 1000); }
+  function stopClock() { clearInterval(clockTimer); clockTimer = null; }
+  document.addEventListener('visibilitychange', () => { document.hidden ? stopClock() : startClock(); });
+  startClock();
 
   document.addEventListener('pointerdown', e => {
     if (!cfg.touch) return;
@@ -181,7 +213,7 @@
       <div class="mca-small">Save दबाने पर सेटिंग इसी browser/device में सेव होगी। Voice assistant controls हटा दिए गए हैं।</div>
     </section>`);
     const q = id => $('#' + id, o);
-    q('m-theme').value = cfg.theme; q('m-accent').value = cfg.accent; q('m-bright').value = cfg.brightness;
+    q('m-theme').value = pageTheme() || cfg.theme; q('m-accent').value = cfg.accent; q('m-bright').value = cfg.brightness;
     q('m-font').value = cfg.font; q('m-contrast').value = String(cfg.contrast); q('m-dock').value = cfg.dock;
     q('m-size').value = cfg.dockSize; q('m-lang').value = cfg.lang; q('m-anim').value = cfg.animations ? 'on' : 'off';
     q('m-touch').value = cfg.touch ? 'on' : 'off'; q('m-clock').value = cfg.clock ? 'on' : 'off'; q('m-intro').value = cfg.intro ? 'on' : 'off';
@@ -201,11 +233,11 @@
 'on', touch:q('m-touch').value === 'on',
 clock:q('m-clock').value === 'on', intro:q('m-intro').value === 'on'
 };
-apply(); o.remove(); toast('Settings सेव और लागू हो गईं।'); return;
+setSiteTheme(cfg.theme); apply(); o.remove(); toast('Settings सेव और लागू हो गईं।'); return;
 }
 if (target.id === 'm-reset') {
-  cfg = {...defaults};
-  apply(); o.remove(); toast('Default settings लागू हो गईं।'); settings();
+  cfg = {...defaults}; cfg.theme = 'light';
+  setSiteTheme('light'); apply(); o.remove(); toast('Default settings लागू हो गईं।'); settings();
 }
 });
 };
@@ -299,5 +331,27 @@ reopen.addEventListener('pointercancel',()=>{drag=null;});
 document.body.append(dock,reopen);
 const hideDock=makeButton('×','Hide Menu',()=>{dock.hidden=true;reopen.classList.add('show');});dock.appendChild(hideDock);
 apply();
+
+// Follow theme changes made by the page's own toggle or by another tab.
+try {
+  const mo = new MutationObserver(paintTheme);
+  mo.observe(rootEl, { attributes: true, attributeFilter: ['data-theme'] });
+  mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+} catch (_) {}
+window.addEventListener('storage', e => { if (e.key === 'mycloud-theme') { const v = storedSiteTheme(); if (v) { rootEl.dataset.theme = v; document.body.classList.toggle('dark', v === 'dark'); paintTheme(); } } });
+if (window.matchMedia) {
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const onSys = () => { if (!pageTheme()) paintTheme(); };
+  mq.addEventListener ? mq.addEventListener('change', onSys) : mq.addListener && mq.addListener(onSys);
+}
+
+// Public API used by Settings.html (it checks window.MYCloudSettings).
+window.MYCloudSettings = {
+  setTheme(v) { if (v === 'system' || v === 'light' || v === 'dark') { cfg.theme = v; setSiteTheme(v); saveCfg(); } },
+  setTextScale(v) { const n = Number(v); if (Number.isFinite(n) && n >= 70 && n <= 160) { cfg.font = n; apply(); } },
+  open: settings,
+  openAssistant: assistant,
+  getConfig: () => ({ ...cfg })
+};
+document.addEventListener('mycloud:open-settings', settings);
 })();
-             

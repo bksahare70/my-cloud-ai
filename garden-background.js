@@ -6,6 +6,11 @@
   const mobileQuery = window.matchMedia('(max-width: 768px)');
   let userEnabled = true;
   try { userEnabled = localStorage.getItem('mcGardenEnabled') !== '0'; } catch (_) {}
+  // Data Saver: keep the poster only, unless the person turned the garden on themselves.
+  try {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn && conn.saveData && localStorage.getItem('mcGardenEnabled') === null) userEnabled = false;
+  } catch (_) {}
 
   const video = document.createElement('video');
   video.id = 'mc-garden-background';
