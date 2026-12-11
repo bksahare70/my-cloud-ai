@@ -270,6 +270,7 @@ const themeBtn=document.getElementById("themeBtn");
 
 function setTheme(mode){
 document.body.classList.toggle("dark",mode==="dark");
+document.documentElement.dataset.theme=mode==="dark"?"dark":"light";
 themeBtn.textContent=mode==="dark"?"☀️ Light":"🌙 Dark";
 try{
 localStorage.setItem("mycloud-theme",mode);

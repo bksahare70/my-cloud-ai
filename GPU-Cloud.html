@@ -20,7 +20,7 @@ nav a{color:white;text-decoration:none;border:1px solid #ffffff66;padding:7px 10
 .controls{display:flex;gap:9px;flex-wrap:wrap}
 input,select{padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
 input{flex:1;min-width:180px}
-button{padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:var(--accent);color:white;font:inherit;cursor:pointer}
+button{padding:11px 14px;border:1px solid var(--line);border-radius:9px;background:var(--accent);color:var(--on-accent,#fff);font:inherit;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}
 .gpu-card{margin:0;display:flex;flex-direction:column}
 .gpu-card[hidden]{display:none!important} 
@@ -29,7 +29,7 @@ button{padding:11px 14px;border:1px solid var(--line);border-radius:9px;backgrou
 .tag{display:inline-block;width:max-content;padding:4px 9px;border-radius:20px;background:var(--bg);color:var(--muted);font-size:12px}
 .free{color:#16834b}
 .paid{color:#c47b13}
-.open{display:block;text-align:center;margin-top:12px;padding:10px;background:var(--accent);color:white;text-decoration:none;border-radius:9px}
+.open{display:block;text-align:center;margin-top:12px;padding:10px;background:var(--accent);color:var(--on-accent,#fff);text-decoration:none;border-radius:9px}
 .muted{color:var(--muted)}
 .notice{padding:12px;background:var(--bg);border-radius:10px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);padding:22px}

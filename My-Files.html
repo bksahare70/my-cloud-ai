@@ -9,6 +9,7 @@
 <script src="config.js"></script>
 <script src="cloud-client.js" defer></script>
 
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("mycloud-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
 :root{--bg:#071326;--panel:#101f38;--panel2:#172b49;--line:#294363;--ink:#f3f7ff;--muted:#a9bdd8;--accent:#5b9cff;--good:#31d0a0}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at top,#15345b 0,#071326 58%);color:var(--ink);min-height:100vh}
@@ -29,6 +30,29 @@ input,button,select{padding:12px;border-radius:12px;border:1px solid #35516f;fon
 .upload-studio .progress-box{background:#091a30;border-color:#355578}
 @media(max-width:560px){#filesDrop{min-height:125px}.upload-studio{border-radius:17px}}
 @media(max-width:560px){header{display:block;padding:13px 14px}nav{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav a{text-align:center}main{margin:12px auto;padding:0 10px 24px}.panel{padding:14px;border-radius:18px}.file{display:block}.file button{margin-top:9px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:19px}.toolbar button{flex:1}}
+/* Light theme (readable palette; dark stays the default look) */
+html[data-theme="light"]{--bg:#f3f6fc;--panel:#fff;--panel2:#eef3fb;--line:#d5dff0;--ink:#17233d;--muted:#475569;--accent:#2563eb}
+html[data-theme="light"] header{background:#fffffff2}
+html[data-theme="light"] a{color:#1d4ed8}
+html[data-theme="light"] nav a{background:#eef3fb;border-color:#c7d5ec}
+html[data-theme="light"] .panel{background:#fff;box-shadow:0 10px 30px #1e3a8a14}
+html[data-theme="light"] .notice{background:#eaf2ff;border-color:#bcd2f5;color:#1e3a5f}
+html[data-theme="light"] input,html[data-theme="light"] select{background:#fff;color:#17233d;border-color:#b6c4dc}
+html[data-theme="light"] button{background:#2563eb;color:#fff;border-color:#1d4ed8}
+html[data-theme="light"] .file,html[data-theme="light"] .stat,html[data-theme="light"] .upload-item{background:#f3f7fd;border-color:#d5dff0}
+html[data-theme="light"] .empty{border-color:#b6c4dc}
+html[data-theme="light"] #files{background:#fff;color:#17233d;border-color:#8aa6d0}
+html[data-theme="light"] .progress-box,html[data-theme="light"] .upload-studio .progress-box{background:#f3f7fd;border-color:#d5dff0}
+html[data-theme="light"] .progress-track{background:#dbe5f5}
+html[data-theme="light"] .progress-label{color:#1e3a5f}
+html[data-theme="light"] .upload-studio{background:linear-gradient(145deg,#eaf2ff,#f5f8ff);border-color:#bcd2f5;box-shadow:0 10px 28px #1e3a8a14}
+html[data-theme="light"] .upload-studio h3{color:#17233d}
+html[data-theme="light"] .upload-studio .upload-subtitle{color:#334155}
+html[data-theme="light"] #filesDrop{background:#fff;border-color:#6b94d6;color:#17233d}
+html[data-theme="light"] #filesDrop.drag{background:#e3eeff;border-color:#2563eb}
+html[data-theme="light"] #filesDrop span,html[data-theme="light"] .selected-file small{color:#475569}
+html[data-theme="light"] #filesDrop input{background:#f3f7fd;color:#17233d;border-color:#b6c4dc}
+html[data-theme="light"] .selected-file{background:#fff;border-color:#d5dff0}
 </style>
 
 <link rel="stylesheet" href="garden-background.css">
@@ -467,13 +491,9 @@ location.href='Login.html';
 };
 
 function applyTheme(){
-const theme=localStorage.getItem('mycloud-theme');
-
-if(theme==='light'){
-document.body.style.background='#f1f5f9';
-document.body.style.color='#172033';
-document.querySelector('.panel').style.background='#fff';
-}
+let theme=null;
+try{theme=localStorage.getItem('mycloud-theme');}catch(e){}
+document.documentElement.dataset.theme=theme==='light'?'light':'dark';
 }
 
 applyTheme();
